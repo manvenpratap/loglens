@@ -22,3 +22,7 @@ __pycache__/
 scratch/
 
 graphify-out/
+
+# Universal Pipeline local resources
+tests/screenshots/
+e2e-tests/screenshots/

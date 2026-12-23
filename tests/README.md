@@ -112,3 +112,7 @@ Injects 20 `main` thread events (every 5th marked as `ERROR`) and 10 `worker` th
 - **Never delete existing tests**: If UI behaviors change, update the expected selectors or assertions rather than deleting tests.
 - **Run the full suite before shipping**: Always execute `./run_tests.sh` to confirm all 95 tests pass.
 - **Automated shipping**: Run `./ship.sh "<commit message>"` to synchronize `dist/index.html`, commit, and push upstream.
+
+
+---
+**Total Active Test Modules:** 6
