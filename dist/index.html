@@ -151,14 +151,14 @@
   --t2: oklch(35% 0.015 55);
   --t3: oklch(45% 0.015 55);
   --t4: oklch(58% 0.012 55);
-  /* Accent colors */
-  --amber: oklch(60% 0.18 55);
-  --amber-g: oklch(60% 0.18 55 / 0.15);
-  --amber-d: oklch(60% 0.18 55 / 0.08);
-  --blue: oklch(55% 0.16 250);
-  --blue-g: oklch(55% 0.16 250 / 0.15);
-  --green: oklch(55% 0.16 140);
-  --green-g: oklch(55% 0.16 140 / 0.15);
+  /* Accent colors (WCAG AA >=4.5:1 on --bg-0/--bg-1/--bg-2) */
+  --amber: oklch(46% 0.17 55);
+  --amber-g: oklch(46% 0.17 55 / 0.15);
+  --amber-d: oklch(46% 0.17 55 / 0.08);
+  --blue: oklch(44% 0.16 250);
+  --blue-g: oklch(44% 0.16 250 / 0.15);
+  --green: oklch(42% 0.15 140);
+  --green-g: oklch(42% 0.15 140 / 0.15);
   --red: oklch(50% 0.18 25);
   --red-g: oklch(50% 0.18 25 / 0.15);
   --yellow: oklch(65% 0.18 85);
@@ -255,13 +255,13 @@
   --t2: oklch(34% 0.030 235);
   --t3: oklch(48% 0.025 235);
   --t4: oklch(62% 0.020 235);
-  --amber: oklch(56% 0.18 215); /* Drafting Cyan / Cobalt */
-  --amber-g: oklch(56% 0.18 215 / 0.16);
-  --amber-d: oklch(56% 0.18 215 / 0.08);
-  --blue: oklch(46% 0.20 240);
-  --blue-g: oklch(46% 0.20 240 / 0.15);
-  --green: oklch(50% 0.18 160);
-  --green-g: oklch(50% 0.18 160 / 0.15);
+  --amber: oklch(43% 0.16 215); /* Drafting Cyan / Cobalt (WCAG AA) */
+  --amber-g: oklch(43% 0.16 215 / 0.16);
+  --amber-d: oklch(43% 0.16 215 / 0.08);
+  --blue: oklch(42% 0.19 240);
+  --blue-g: oklch(42% 0.19 240 / 0.15);
+  --green: oklch(41% 0.16 160);
+  --green-g: oklch(41% 0.16 160 / 0.15);
   --red: oklch(50% 0.22 25);
   --red-g: oklch(50% 0.22 25 / 0.15);
   --yellow: oklch(64% 0.18 85);
@@ -2841,9 +2841,28 @@ body.tree-col-resizing {
   border: 1px solid var(--red) !important;
 }
 .tbadge-outlier {
-  background: var(--red) !important;
+  background: #b91c1c !important;
   color: #fff !important;
   font-weight: 800 !important;
+}
+[data-theme-type=light] .tree-thr-badge,
+[data-theme-type=light] .g-thr-group-row .g-lt,
+[data-theme-type=light] .g-thr-group-row .g-li,
+[data-theme-type=light] .tree-thr-group-row .tree-thr-badge,
+.tree-thr-badge {
+  color: var(--t0) !important;
+}
+@media (pointer: coarse), (max-width: 480px) {
+  #hdr-more-btn, #btn-hdr-cfg, #btn-hdr-hlp, #btn-theme, #btn-exp-menu, #btn-mob-search-toggle {
+    min-width: 44px; min-height: 44px;
+  }
+  .tchev, .tree-depth-btn, .tree-payload-btn, #gantt-crit-chk, #btn-search-clear {
+    position: relative;
+  }
+  .tchev::after, .tree-depth-btn::after, #gantt-crit-chk::after, #btn-search-clear::after {
+    content: ''; position: absolute; inset: -12px;
+  }
+  .tree-payload-btn { min-height: 32px; }
 }
 .tbadge-critical {
   background: color-mix(in srgb, var(--amber) 15%, transparent) !important;
@@ -4964,10 +4983,53 @@ body.focus-mode #res {
   .hdr-more { display: inline-flex }
 }
 
-/* ── 768px: overlay sidebar, hide search, stack layout ── */
+/* ── 768px: overlay sidebar, compact search toggle, stack layout ── */
+.mob-view-badge, .mob-search-btn { display: none; }
+#active-filter-strip {
+  display: none; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 4px 12px; background: var(--bg-1); border-bottom: 1px solid var(--bdr);
+  font-size: 12px; color: var(--t2);
+}
+#active-filter-strip.vis { display: flex; }
+.af-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 99px;
+  background: var(--bg-2); border: 1px solid var(--bdr-h); color: var(--t1);
+  font-size: 11px; font-weight: 600;
+}
+.af-chip button {
+  background: none; border: none; color: var(--t3); cursor: pointer;
+  padding: 0 2px; font-size: 12px; line-height: 1;
+}
+.af-chip button:hover { color: var(--t1); }
+.af-clear-all {
+  background: none; border: 1px solid var(--bdr); border-radius: var(--rounded-sm);
+  color: var(--amber); cursor: pointer; font-size: 11px; font-weight: 600;
+  padding: 2px 8px; margin-left: auto;
+}
+.af-clear-all:hover { border-color: var(--amber); background: var(--amber-d); }
 @media (max-width: 768px) {
   :root { --hh: 48px }
 
+  .mob-view-badge {
+    display: inline-flex; align-items: center; font-size: 11px; font-weight: 700;
+    color: var(--amber); background: var(--amber-d); border: 1px solid var(--amber);
+    border-radius: 99px; padding: 2px 8px; white-space: nowrap; flex-shrink: 0;
+  }
+  .mob-search-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg-2); border: 1px solid var(--bdr); color: var(--t2);
+    border-radius: var(--rounded-sm); padding: 4px 8px; cursor: pointer;
+    min-width: 36px; min-height: 36px; flex-shrink: 0;
+  }
+  #action-bar #hdr-search-container { display: none; }
+  #action-bar.mob-search-open { flex-wrap: wrap; }
+  #action-bar.mob-search-open #hdr-search-container {
+    display: flex !important; width: 100%; order: 10; margin-top: 4px;
+  }
+  #action-bar.mob-search-open #hdr-search {
+    display: block !important; width: 100% !important; max-width: none !important;
+  }
   #hdr-search { display: none }
   .hsub { display: none }
   .hdr-slot-badges .badge { font-size: 12px; padding: 3px 8px }
@@ -5031,7 +5093,8 @@ body.focus-mode #res {
   #btn-exp-menu .hdr-exp-label { display: none }  /* hide "Export" text */
   .vtabs, .hdr .vtabs.on { display: none !important }  /* hide view tabs on tiny screens; exposed in ⋯ menu */
   .hdr-slot-actions { gap: 4px }
-  #hdr-search-container { display: none !important }
+  #hdr-search-container { display: none }
+  #action-bar.mob-search-open #hdr-search-container { display: flex !important; }
   #theme-lbl { display: none }
   #toast-r { bottom: 62px !important; right: 10px !important; left: 10px !important; align-items: stretch !important; }
 }
@@ -6019,7 +6082,7 @@ body.focus-mode #res {
 /* Search bar: absolute-positioned icon, clear button, shortcut */
 .hdr-search-container {
   position: relative !important;
-  display: flex !important;
+  display: flex;
   align-items: center !important;
   margin-left: 16px !important;
 }
@@ -9161,21 +9224,11 @@ h1, h2, h3, h4, .m-title, .emp-guide-title, .onb-title {
 #gantt-crit-chk, #tree-crit-chk, input[type="checkbox"] {
   accent-color: var(--amber);
 }
-/* Ivory / Light theme waterfall & swimlane bar label contrast floor */
-[data-theme-type="light"] .g-bar,
-[data-theme-type="light"] .g-bl,
+/* Dynamic JS auto-contrast handles .g-bl per bar luminance; keep swim-bar-label crisp */
+#rule-modal .g2 { align-items: start; }
 [data-theme-type="light"] .swim-bar-label,
-[data-theme-type=light] .g-bar,
-[data-theme-type=light] .g-bl,
-[data-theme-type=light] .swim-bar-label,
-[data-theme="ivory"] .g-bar,
-[data-theme="ivory"] .g-bl,
 [data-theme="ivory"] .swim-bar-label,
-[data-theme="paper"] .g-bar,
-[data-theme="paper"] .g-bl,
 [data-theme="paper"] .swim-bar-label,
-[data-theme="blueprint"] .g-bar,
-[data-theme="blueprint"] .g-bl,
 [data-theme="blueprint"] .swim-bar-label {
   color: #ffffff !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
@@ -9347,7 +9400,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 
 
-  <div class="vtabs" id="vtabs">
+  <nav aria-label="Views" style="display:contents;"><div class="vtabs" id="vtabs">
     <!-- Tier 1: Core Forensic Views -->
     <div class="vt-core-group" role="tablist" aria-label="Core Forensic Views">
       <div class="vt active" data-v="split" role="tab" tabindex="0" data-tip="Split Panel View (Alt+1 / 1)" title="Split Panel View (Alt+1 / 1)">
@@ -9413,7 +9466,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
       </div>
     </div>
-  </div>
+  </div></nav>
 
   <!-- Right-side slot system: A=live · B=status badges · C=state chips · D=actions · E=overflow -->
   <div class="hr">
@@ -9480,7 +9533,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       </div>
     </div>
 
-    <!-- Slot F: overflow ⋯ button — displayed via responsive CSS at narrow widths -->
+    <!-- Slot F: mobile active view badge + overflow ⋯ button -->
+    <span class="mob-view-badge" id="mob-view-badge" aria-live="polite">Split</span>
     <button class="hdr-more" id="hdr-more-btn" aria-label="More options" aria-haspopup="true" title="More">⋯</button>
   </div>
 
@@ -9523,7 +9577,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             <!-- Card: Element Rules (Full Width) -->
             <div class="dashboard-card" style="grid-column: 1 / -1;">
-              <div class="rules-section-hdr" id="hdr-rules" tabindex="0" onclick="if(!event.target.closest('.rules-hdr-actions')) $('rules-list').classList.toggle('hidden')" style="margin:0;">
+              <div class="rules-section-hdr" id="hdr-rules" role="button" aria-expanded="true" aria-controls="rules-list" tabindex="0" onclick="if(!event.target.closest('.rules-hdr-actions')){const h=$('rules-list').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h));}" style="margin:0;">
                 <div class="rules-hdr-top">
                   <div class="rules-hdr-left">
                     <span class="rules-hdr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
@@ -9621,7 +9675,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
               <!-- Sub-section: Community Packs -->
               <div class="f" style="border-top:1px solid var(--bdr);padding-top:8px;margin-top:4px;">
                 <div class="fl">Community Rule Packs</div>
-                <select class="inp" id="pack-registry" style="font-size: 12px;padding:4px 6px;">
+                <select class="inp" id="pack-registry" aria-label="Rule pack registry" style="font-size: 12px;padding:4px 6px;">
                   <option value="">-- Select a pack --</option>
                   <option value="nginx">Nginx Access Log Patterns</option>
                   <option value="log4j">Log4j Standard Patterns</option>
@@ -9688,7 +9742,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             <!-- Card: Real-Time Log Stream -->
             <div class="dashboard-card">
-              <div class="dashboard-card-title" id="hdr-stream" style="cursor:pointer;" tabindex="0" onclick="$('p-stream-body').classList.toggle('hidden')">
+              <div class="dashboard-card-title" id="hdr-stream" role="button" aria-expanded="false" aria-controls="p-stream-body" style="cursor:pointer;" tabindex="0" onclick="const h=$('p-stream-body').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h));">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></span>
                 Real-Time Log Stream
                 <span class="mla" style="font-size: 12px;color:var(--t3);margin-left:auto;font-weight:normal;">Toggle</span>
@@ -9708,7 +9762,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             <!-- Card: Directory Watcher -->
             <div class="dashboard-card">
-              <div class="dashboard-card-title" id="hdr-watch" style="cursor:pointer;" tabindex="0" onclick="$('p-watch-body').classList.toggle('hidden')">
+              <div class="dashboard-card-title" id="hdr-watch" role="button" aria-expanded="false" aria-controls="p-watch-body" style="cursor:pointer;" tabindex="0" onclick="const h=$('p-watch-body').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h));">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
                 Directory Watcher
                 <span class="mla" style="font-size: 12px;color:var(--t3);margin-left:auto;font-weight:normal;">Toggle</span>
@@ -9814,7 +9868,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             <!-- Card: Git Configuration Sync -->
             <div class="dashboard-card">
-              <div class="dashboard-card-title" id="hdr-git" style="cursor:pointer;" tabindex="0" onclick="$('p-git-body').classList.toggle('hidden')">
+              <div class="dashboard-card-title" id="hdr-git" role="button" aria-expanded="false" aria-controls="p-git-body" style="cursor:pointer;" tabindex="0" onclick="const h=$('p-git-body').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h));">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
                 Git Configuration Sync
                 <span class="mla" style="font-size: 12px;color:var(--t3);margin-left:auto;font-weight:normal;">Toggle</span>
@@ -9917,7 +9971,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             <!-- Card: Custom Plugins -->
             <div class="dashboard-card">
-              <div class="dashboard-card-title" id="hdr-plugins" style="cursor:pointer;" tabindex="0" onclick="$('p-plugins-body').classList.toggle('hidden')">
+              <div class="dashboard-card-title" id="hdr-plugins" role="button" aria-expanded="false" aria-controls="p-plugins-body" style="cursor:pointer;" tabindex="0" onclick="const h=$('p-plugins-body').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h));">
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg></span>
                 Custom Plugins
                 <span class="mla" style="font-size: 12px;color:var(--t3);margin-left:auto;font-weight:normal;">Toggle</span>
@@ -9961,13 +10015,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
       <!-- Internal tab bar -->
       <div class="hlp-tabs" role="tablist" aria-label="Help topics">
-        <button class="hlp-tab active" data-hlp="guide" role="tab" aria-selected="true">📘 Guide &amp; Architecture</button>
-        <button class="hlp-tab" data-hlp="fields" role="tab" aria-selected="false">🖥️ Screen &amp; Field Reference</button>
-        <button class="hlp-tab" data-hlp="views" role="tab" aria-selected="false">📊 Views &amp; Visualizers</button>
-        <button class="hlp-tab" data-hlp="rules" role="tab" aria-selected="false">⚙️ Rules &amp; Stack Engine</button>
-        <button class="hlp-tab" data-hlp="capture" role="tab" aria-selected="false">Capture Groups</button>
-        <button class="hlp-tab" data-hlp="lql" role="tab" aria-selected="false">LQL Query Cookbook</button>
-        <button class="hlp-tab" data-hlp="shortcuts" role="tab" aria-selected="false">Shortcuts &amp; Gestures</button>
+        <button class="hlp-tab active" data-hlp="guide" role="tab" aria-selected="true" aria-controls="hlp-guide">Guide &amp; Architecture</button>
+        <button class="hlp-tab" data-hlp="fields" role="tab" aria-selected="false" aria-controls="hlp-fields">Screen &amp; Field Reference</button>
+        <button class="hlp-tab" data-hlp="views" role="tab" aria-selected="false" aria-controls="hlp-views">Views &amp; Visualizers</button>
+        <button class="hlp-tab" data-hlp="rules" role="tab" aria-selected="false" aria-controls="hlp-rules">Rules &amp; Stack Engine</button>
+        <button class="hlp-tab" data-hlp="capture" role="tab" aria-selected="false" aria-controls="hlp-capture">Capture Groups</button>
+        <button class="hlp-tab" data-hlp="lql" role="tab" aria-selected="false" aria-controls="hlp-lql">LQL Query Cookbook</button>
+        <button class="hlp-tab" data-hlp="shortcuts" role="tab" aria-selected="false" aria-controls="hlp-shortcuts">Shortcuts &amp; Gestures</button>
       </div>
 
       <!-- ════════════════════════════════ 1. GUIDE & ARCHITECTURE ════════════════════════════════ -->
@@ -10658,7 +10712,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             <div class="kb-row"><div class="kb-keys"><span class="kbd">F</span></div><div class="kb-desc">Toggle Focus Mode (maximize canvas space)</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">Esc</span></div><div class="kb-desc">Close active modal, Inspector drawer, or clear search filter</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">/</span></div><div class="kb-desc">Focus Global Search input</div></div>
-            <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘⇧E</span><span class="kbd">Ctrl+Shift+E</span></div><div class="kb-desc">Open Export Dialog (SVG, PNG, HTML report, JSON, CSV)</div></div>
+            <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘⇧E</span><span class="kbd">Ctrl+Shift+E</span></div><div class="kb-desc">Open Export Menu (SVG, PNG, HTML report, JSON, CSV)</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘Z</span><span class="kbd">Ctrl+Z</span></div><div class="kb-desc">Undo rule change / restore deleted rule</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘Y</span><span class="kbd">Ctrl+Y</span></div><div class="kb-desc">Redo rule change</div></div>
           </div>
@@ -10739,14 +10793,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <input class="inp" id="trace-filter" placeholder="Trace ID Filter" title="Filter timeline by trace correlation ID" style="display:none;" tabindex="-1" aria-hidden="true"/>
   </div>
   <div class="action-bar-right">
+    <button class="mob-search-btn" id="btn-mob-search-toggle" type="button" aria-label="Toggle search bar" aria-expanded="false" aria-controls="hdr-search-container">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
     <div class="hdr-search-container" id="hdr-search-container">
       <span class="hdr-search-icon ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
       <input class="inp hdr-search" id="hdr-search" placeholder="Filter events (ID, rule, payload…)" aria-label="Filter parsed events" autocomplete="off" spellcheck="false"/>
       <span class="hdr-search-shortcut" id="hdr-search-shortcut">/</span>
-      <button id="btn-search-clear" class="btn-search-clear" type="button" style="display:none;" title="Clear search">✕</button>
+      <button id="btn-search-clear" class="btn-search-clear" type="button" style="display:none;" title="Clear search" aria-label="Clear search">✕</button>
     </div>
   </div>
 </div>
+<div id="active-filter-strip" role="region" aria-label="Active filters"></div>
 
 
   <div id="prog-wrap">
@@ -10836,7 +10894,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <div class="g2">
       <div class="f">
         <label class="fl" for="e-name">Rule Name <span class="ca">*</span></label>
-        <input class="inp" id="e-name" placeholder="e.g. Transaction Start"/>
+        <input class="inp" id="e-name" placeholder="e.g. Transaction Start" aria-describedby="err-e-name"/>
+        <div class="field-err" id="err-e-name" role="alert" style="display:none;color:var(--red);font-size:12px;margin-top:3px;"></div>
       </div>
       <div class="f">
         <label class="fl" for="e-beh">Stack Behavior <span class="ca">*</span><button class="htip-btn" data-htip="behavior" aria-label="Help: Stack Behavior" type="button" style="margin-left:6px;">?</button></label>
@@ -10940,7 +10999,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
     <!-- Collapsible Accordion: Manual Override (Format & Keywords) -->
     <div class="ovr-section-wrap" style="margin-top: 8px;">
-      <div class="ovr-section-hdr" id="ovr-hdr" tabindex="0">
+      <div class="ovr-section-hdr" id="ovr-hdr" role="button" aria-expanded="false" aria-controls="ovr-body" tabindex="0">
         <div style="display:flex;align-items:center;gap:6px;">
           <span>🛠</span>
           <span>Manual Override (Format &amp; Keywords)</span>
@@ -10994,7 +11053,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
     <!-- Collapsible Advanced Section -->
     <div class="adv-section-wrap" style="margin-top: 8px;">
-      <div class="adv-section-hdr" id="adv-hdr" tabindex="0">
+      <div class="adv-section-hdr" id="adv-hdr" role="button" aria-expanded="false" aria-controls="adv-body" tabindex="0">
         <div style="display:flex;align-items:center;gap:6px;">
           <span>⚙</span>
           <span>Customize Regex Pattern &amp; Mappings (Advanced)</span>
@@ -11039,7 +11098,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
               <button class="btn btn-xs btn-g" id="btn-rex-explain" type="button" style="padding:2px 6px;">Explain Regex</button>
             </div>
           </div>
-          <textarea class="inp inp-m" id="e-rx" rows="3" placeholder="Regex pattern..."></textarea>
+          <textarea class="inp inp-m" id="e-rx" rows="3" placeholder="Regex pattern..." aria-describedby="err-e-rx"></textarea>
+          <div class="field-err" id="err-e-rx" role="alert" style="display:none;color:var(--red);font-size:12px;margin-top:3px;"></div>
           <div id="rex-explain-results" class="hidden"></div>
         </div>
 
@@ -11058,7 +11118,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         <!-- Capture mappings -->
         <div class="map-section-wrap" style="margin-top: 8px;">
-          <div class="map-section-hdr open" id="map-hdr" tabindex="0">
+          <div class="map-section-hdr open" id="map-hdr" role="button" aria-expanded="true" aria-controls="map-body" tabindex="0">
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span>
               <span>Capture Group → Field Mapping</span>
@@ -11125,7 +11185,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
     <!-- Collapsible Visual Style & SLA Settings Section -->
     <div class="vis-section-wrap" style="margin-top: 8px;">
-      <div class="vis-section-hdr" id="vis-hdr" tabindex="0">
+      <div class="vis-section-hdr" id="vis-hdr" role="button" aria-expanded="false" aria-controls="vis-body" tabindex="0">
         <div style="display:flex;align-items:center;gap:6px;">
           <span>🎨</span>
           <span>Appearance &amp; SLA Settings (Optional)</span>
@@ -11233,7 +11293,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
 
     <!-- Headline -->
-    <h1 class="ob-headline">Analyze logs.<br><em>Instantly. Privately.</em></h1>
+    <h2 class="ob-headline">Analyze logs.<br><em>Instantly. Privately.</em></h2>
     <p class="ob-sub">A zero-install, browser-native log analyzer with Gantt timelines, execution trees, and LQL queries. Your logs never leave your machine.</p>
 
     <!-- CTAs -->
@@ -11341,12 +11401,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 <!-- ================================================================ COMMAND PALETTE -->
 <div class="cmd-ov hidden" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
-  <div class="cmd-box" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+  <div class="cmd-box">
     <div class="cmd-search-row">
       <div class="cmd-search-ic" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </div>
       <input class="cmd-inp" id="cmd-input" type="text"
+        role="combobox"
+        aria-expanded="false"
+        aria-haspopup="listbox"
         placeholder="Search commands, views, exports…"
         aria-label="Command search"
         aria-autocomplete="list"
@@ -11943,9 +12006,13 @@ const Theme={
     const next=ids[(idx+1)%ids.length];
     this.apply(next,true);
   },
-  setFilter(type){
+  setFilter(type, restoreFocus = false){
     this._filterType=type;
     this.renderPicker();
+    if (restoreFocus) {
+      const btn = $('theme-picker-menu')?.querySelector(`.tp-tab-btn[data-filter="${type}"]`);
+      if (btn) btn.focus();
+    }
   },
   apply(t,anim){
     const ALIASES = {
@@ -11999,13 +12066,13 @@ const Theme={
           </div>
           <span class="tp-sub">${this.THEMES.length} Themes</span>
         </div>
-        <button class="tp-close-btn" aria-label="Close theme studio" onclick="Theme.closePicker()">×</button>
+        <button class="tp-close-btn" aria-label="Close theme studio" onclick="Theme.closePicker();$('btn-theme')?.focus();">×</button>
       </div>
 
-      <div class="tp-filter-bar" role="tablist">
-        <button class="tp-tab-btn${this._filterType==='all'?' active':''}" data-filter="all" onclick="Theme.setFilter('all')">All (${this.THEMES.length})</button>
-        <button class="tp-tab-btn${this._filterType==='dark'?' active':''}" data-filter="dark" onclick="Theme.setFilter('dark')">Dark (${darkCount})</button>
-        <button class="tp-tab-btn${this._filterType==='light'?' active':''}" data-filter="light" onclick="Theme.setFilter('light')">Light (${lightCount})</button>
+      <div class="tp-filter-bar" role="tablist" aria-label="Theme categories">
+        <button class="tp-tab-btn${this._filterType==='all'?' active':''}" role="tab" aria-selected="${this._filterType==='all'}" tabindex="${this._filterType==='all'?'0':'-1'}" data-filter="all" onclick="Theme.setFilter('all',true)">All (${this.THEMES.length})</button>
+        <button class="tp-tab-btn${this._filterType==='dark'?' active':''}" role="tab" aria-selected="${this._filterType==='dark'}" tabindex="${this._filterType==='dark'?'0':'-1'}" data-filter="dark" onclick="Theme.setFilter('dark',true)">Dark (${darkCount})</button>
+        <button class="tp-tab-btn${this._filterType==='light'?' active':''}" role="tab" aria-selected="${this._filterType==='light'}" tabindex="${this._filterType==='light'?'0':'-1'}" data-filter="light" onclick="Theme.setFilter('light',true)">Light (${lightCount})</button>
       </div>
 
       <div class="tp-grid" role="listbox" aria-label="Available themes">
@@ -12137,7 +12204,7 @@ const LJP={
       throw new Error('XML DTD/entity declarations are blocked for safety.');
     const doc=new DOMParser().parseFromString(xml,'application/xml');
     if(doc.querySelector('parsererror'))
-      throw new Error(doc.querySelector('parsererror').textContent.slice(0,100));
+      throw new Error('Invalid XML syntax. Check for unclosed tags or unescaped special characters (&, <, >) and try again.');
     const res=[];const seen=new Set();
 
     // Log4j 1.x: <appender><layout class="PatternLayout"><param name="ConversionPattern" value="…"/>
@@ -13142,16 +13209,17 @@ const CFG={
     $('gs-name').value=gs.appName||'';$('gs-ts').value=gs.globalTimestampPattern||'';$('gs-desc').value=gs.description||'';
     const chkMl=$('gs-multiline');if(chkMl)chkMl.checked=gs.multilinePayloads!==false;
   },
-  saveGs(){
+  async saveGs(){
     if(!S.cfg)return;
     const chkMl=$('gs-multiline');
     S.cfg.globalSettings={...S.cfg.globalSettings,appName:$('gs-name').value.trim(),
       globalTimestampPattern:$('gs-ts').value.trim(),description:$('gs-desc').value.trim(),
       multilinePayloads:chkMl?chkMl.checked:true};
-    this.pers();toast('Settings saved.','success');
+    await this.pers();toast('Settings saved.','success');
   },
   up(rule){
     if(!S.cfg)return;
+    if(typeof UNDO!=='undefined')UNDO.push((S.cfg.elementRules.some(r=>r.id===rule.id)?'Edit rule: ':'Add rule: ')+(rule.name||''));
     const isNew=!S.cfg.elementRules.some(r=>r.id===rule.id);
     const i=S.cfg.elementRules.findIndex(r=>r.id===rule.id);
     if(i>=0)S.cfg.elementRules[i]=rule;else S.cfg.elementRules.push(rule);
@@ -13163,9 +13231,10 @@ const CFG={
     if(!r)return;
     window._llConfirm(`Delete rule "${r.name}"?`, 'Delete', 'Cancel').then(ok => {
       if (!ok) return;
+      if(typeof UNDO!=='undefined')UNDO.push('Delete rule: '+r.name);
       S.cfg.elementRules.splice(idx,1);this.pers();this.rl();
       VER.bump('Deleted rule: '+r.name);
-      toast('Rule deleted.','info');
+      toast(`Rule "${r.name}" deleted. Press Cmd/Ctrl+Z to undo.`,'info',5000);
     });
   },
   async pers(){
@@ -13176,6 +13245,8 @@ const CFG={
         if(p==='granted'||p===undefined){
           const w=await S.cfgHandle.createWritable();await w.write(json);await w.close();
           this.stLive(S.cfgHandle.name);
+        }else if(p==='denied'){
+          toast('Write permission denied for linked config file — use Export to save.','warn');
         }
       }catch(e){console.warn('[LL]',e);toast('Live sync failed — use Export.','warn');}
     }
@@ -13192,6 +13263,10 @@ const CFG={
           await w.close();
           this.stLive(S.cfgHandle.name);
           toast(`Saved to file: ${S.cfgHandle.name}`,'success');
+          return;
+        }else if(p==='denied'){
+          toast('Linked file permission denied — downloading a copy instead.','warn');
+          this.exp();
           return;
         }
       }catch(e){console.warn('[CFG]',e);}
@@ -13214,6 +13289,7 @@ const CFG={
       }catch(e){
         if(e.name==='AbortError')return;
         console.warn('[CFG]',e);
+        toast('Could not write via file picker — downloading a copy instead.','warn');
       }
     }
     // Fallback: download/export file
@@ -13362,7 +13438,7 @@ const GIT = {
   async sync() {
     const url = $('git-url').value.trim();
     const token = $('git-token').value.trim();
-    if (!url) return toast('Please enter a Git Raw URL.', 'warn');
+    if (!url) return toast('Enter a Git Raw URL.', 'warn');
     
     toast('Syncing configuration from Git...', 'info');
     $('btn-git-sync').disabled = true;
@@ -13533,11 +13609,42 @@ const GR={
       let inlineTooltip = `${esc(n.ruleName)}: ${esc(n.payload||n.elementName)}`;
       if (S.annotations && S.annotations[n.id]) inlineTooltip += ` \nNote: ${esc(getAnnotationText(S.annotations[n.id]))}`;
 
-      const barOpacity = il ? 1 : Math.min(1, 0.4 + (wp / 50) * 0.6).toFixed(2);
+      const barOpacity = il ? 1 : Math.min(1, 0.78 + (wp / 50) * 0.22).toFixed(2);
+      const _barFg = (() => {
+        try {
+          if (!GR._lumProbe) {
+            const p = document.createElement('span');
+            p.style.cssText = 'position:fixed;left:-9999px;top:-9999px;pointer-events:none;visibility:hidden;';
+            document.body.appendChild(p);
+            GR._lumProbe = p;
+          }
+          const toRgb = (cssVal) => {
+            const p = GR._lumProbe;
+            p.style.color = '';
+            p.style.color = cssVal;
+            const comp = getComputedStyle(p).color;
+            const m = comp && comp.match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/);
+            return m ? [parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]), m[4] != null ? parseFloat(m[4]) : 1] : null;
+          };
+          const bg = toRgb('var(--bg-1)') || [17, 17, 17, 1];
+          const fg = toRgb(col);
+          if (!fg) return '#ffffff';
+          const a = Math.max(0, Math.min(1, Number(barOpacity) * fg[3]));
+          const r = fg[0] * a + bg[0] * (1 - a);
+          const g = fg[1] * a + bg[1] * (1 - a);
+          const b = fg[2] * a + bg[2] * (1 - a);
+          const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+          const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+          const Ldark = 0.004, Lwhite = 1.0;
+          const crDark = (Math.max(L, Ldark) + 0.05) / (Math.min(L, Ldark) + 0.05);
+          const crWhite = (Math.max(L, Lwhite) + 0.05) / (Math.min(L, Lwhite) + 0.05);
+          return crDark >= crWhite ? '#0b0b0c' : '#ffffff';
+        } catch (_) { return '#ffffff'; }
+      })();
       const bar=il
         ?`<div class="g-tick" data-idx="${idx}" style="left:calc(${sp.toFixed(2)}% - 1.5px);background:${col};" data-gtooltip="${inlineTooltip}"></div>`
         :wp>0?`<div class="${barCls}" data-idx="${idx}" style="left:${sp.toFixed(2)}%;width:${wp.toFixed(2)}%;background:${col};opacity:${barOpacity};--hover-glow:${col};" data-gtooltip="${tooltip}">
-          <span class="g-bl">${n._isSlaBreach ? '⚠ ' : ''}${esc(dur)}</span>
+          <span class="g-bl" style="color:${_barFg};text-shadow:none;">${n._isSlaBreach ? '⚠ ' : ''}${esc(dur)}</span>
           ${sfp>0&&sfp<98?`<div class="g-self" style="width:${sfp.toFixed(1)}%;"></div>`:''}
         </div>`:'';
 
@@ -13563,7 +13670,7 @@ const GR={
     el.innerHTML=`<div class="gw">
       <div class="pt g-toolbar" style="display:flex; align-items:center; gap:6px; padding:6px 12px; background:var(--bg-2); border-bottom:1px solid var(--bdr); min-height:38px; height:38px; box-sizing:border-box; white-space:nowrap; overflow:hidden;">
         <span style="font-weight:600; font-size:12px; display:inline-flex; align-items:center; gap:4px; flex-shrink:0;"><span>▤</span> Waterfall</span>
-        <button class="btn btn-g btn-xs" id="btn-swim-toggle" style="flex-shrink:0;">Swimlane</button>
+        <button class="btn btn-g btn-xs" id="btn-swim-toggle" title="Switch to multi-thread Swimlane view" style="flex-shrink:0;">Swimlane</button>
         <span class="badge b-gray" style="font-size: 12px; flex-shrink:0;">${esc(fmtMs(rd))} · ${rows.length} spans${thrSuffix}</span>
         
         <div style="flex:1; min-width:6px;"></div>
@@ -14559,7 +14666,7 @@ const TR={
     
     const chevMargin = d === 0 ? 8 : (d * step + 4);
     const chev = kids 
-      ? `<button class="tchev ${n.expanded ? 'expanded' : ''}" style="margin-left:${chevMargin}px;" aria-label="${n.expanded ? 'Collapse' : 'Expand'}">▼</button>` 
+      ? `<button class="tchev ${n.expanded ? 'expanded' : ''}" tabindex="-1" style="margin-left:${chevMargin}px;" aria-label="${n.expanded ? 'Collapse' : 'Expand'}">▼</button>` 
       : `<span class="tchev-leaf" style="margin-left:${chevMargin}px;"></span>`;
 
     const thrDot = (n.thread && S.threads && S.threads.length > 1) 
@@ -14593,7 +14700,7 @@ const TR={
     const selClass = (this._selectedIndices && this._selectedIndices.has(idx)) ? ' tree-row-selected' : '';
 
     return `
-      <div class="tree-row${critClass}${kbFocusClass}${selClass}" data-idx="${idx}" data-thread="${esc(thr)}" style="height:${this._rowHeight}px; --thr-col:${tCol.col}; --thr-bg:${tCol.bg}; --thr-bdr:${tCol.bdr};" role="treeitem" aria-expanded="${kids ? (n.expanded ? 'true' : 'false') : 'undefined'}">
+      <div class="tree-row${critClass}${kbFocusClass}${selClass}" data-idx="${idx}" data-thread="${esc(thr)}" tabindex="${KBN._idx === idx || (KBN._idx < 0 && idx === 0) ? '0' : '-1'}" style="height:${this._rowHeight}px; --thr-col:${tCol.col}; --thr-bg:${tCol.bg}; --thr-bdr:${tCol.bdr};" role="treeitem"${kids ? ` aria-expanded="${n.expanded ? 'true' : 'false'}"` : ''}>
         <div class="tree-spine">
           ${guideLines}
           ${chev}
@@ -14763,10 +14870,13 @@ const TR={
       copyBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         try {
-          navigator.clipboard.writeText(n.payload);
-          if (typeof toast === 'function') toast('Payload copied to clipboard', 'success');
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+          navigator.clipboard.writeText(n.payload).then(
+            () => { if (typeof toast === 'function') toast('Payload copied to clipboard', 'success'); },
+            () => { if (typeof toast === 'function') toast('Failed to copy payload — check clipboard permissions.', 'error'); }
+          );
         } catch (err) {
-          if (typeof toast === 'function') toast('Failed to copy', 'error');
+          if (typeof toast === 'function') toast('Failed to copy payload — check clipboard permissions.', 'error');
         }
       });
     }
@@ -14957,6 +15067,7 @@ const TR={
       }
     }
 
+    UI._mmSnap = UI._ruleFormSnap();
     toast(`Rule creator populated for ${nodes.length} selected row${nodes.length > 1 ? 's' : ''}`, 'success');
   },
 
@@ -15026,7 +15137,7 @@ const UI={
       document.querySelectorAll('.vt').forEach(t => t.classList.toggle('active', t.dataset.v === 'split'));
       const searchWrap = $('hdr-search-container');
       if (searchWrap) {
-        searchWrap.style.setProperty('display', 'flex', 'important');
+        searchWrap.style.display = '';
       }
     }
     S.trees=trees;S.threads=threads;S.stats=stats;
@@ -15680,6 +15791,7 @@ const UI={
       l.style.fontWeight=active?'700':'';
     });
     this.rv();
+    if (typeof SHARE !== 'undefined' && SHARE.syncHash) SHARE.syncHash(false);
     const sn=$('s-nodes');
     if(sn){
       const totalNodes=Object.values(S.trees||{}).reduce((sum,t)=>sum+cnt(t),0);
@@ -16021,7 +16133,20 @@ const UI={
         GANTT_RESIZE.connectObserver();
       }
     }
-    document.querySelectorAll('.vt').forEach(t=>t.classList.toggle('active',t.dataset.v===vm));
+    document.querySelectorAll('.vt').forEach(t=>{
+      const act = t.dataset.v===vm;
+      t.classList.toggle('active',act);
+      if (t.getAttribute('role')==='tab') {
+        t.setAttribute('aria-selected', act ? 'true' : 'false');
+        t.setAttribute('tabindex', act ? '0' : '-1');
+      }
+      if (act) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+    });
+    const viewLabels = { split:'Split', gantt:'Timeline', tree:'Tree', trace:'Traces', stats:'Stats', graph:'Graph', '3d':'3D View', query:'Query', diff:'Diff', cfg:'Settings', hlp:'Help' };
+    const vLbl = viewLabels[vm] || vm;
+    document.title = `${vLbl} — LogLens`;
+    const mobBadge = $('mob-view-badge');
+    if (mobBadge) mobBadge.textContent = vLbl;
     const isAnalysisView = ['stats', 'graph', 'query', '3d', 'diff'].includes(vm);
     const btnAnalysis = $('btn-analysis');
     if (btnAnalysis) {
@@ -16032,10 +16157,21 @@ const UI={
       if (lbl) lbl.textContent = labelText;
     }
     const _hasLoadedData = !!(S.trees && (S.activeThr !== null || (S.stats && S.stats.linesProcessed > 0)));
-    const isSearchApplicable = _hasLoadedData && ['split', 'gantt', 'tree', 'diff', 'query', 'graph', 'trace'].includes(vm);
+    const isSearchApplicable = _hasLoadedData && ['split', 'gantt', 'tree'].includes(vm);
     const searchWrap = $('hdr-search-container');
+    const mobSearchBtn = $('btn-mob-search-toggle');
     if (searchWrap) {
-      searchWrap.style.setProperty('display', isSearchApplicable ? 'flex' : 'none', 'important');
+      searchWrap.style.display = isSearchApplicable ? '' : 'none';
+    }
+    if (mobSearchBtn) {
+      mobSearchBtn.style.display = isSearchApplicable ? '' : 'none';
+      if (!isSearchApplicable) {
+        $('action-bar')?.classList.remove('mob-search-open');
+        mobSearchBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    if (typeof SHARE !== 'undefined' && SHARE.syncHash && !window._llRestoringHistory) {
+      SHARE.syncHash(true);
     }
     const isActionBarApplicable = _hasLoadedData && ['split', 'gantt', 'tree', 'diff', 'query', 'stats', 'graph', '3d', 'trace'].includes(vm);
     const actBar = $('action-bar');
@@ -16207,10 +16343,52 @@ const UI={
 
     WIZ.ex();WIZ.gen();
     this.syncCustomRxUI();
-    
+    this._clearRuleErrors();
+    this._mmSnap=this._ruleFormSnap();
     $('mm').classList.remove('hidden');$('e-name').focus();
   },
-  closeM(){$('mm').classList.add('hidden');},
+  _ruleFormSnap(){
+    const ids=['e-name','e-beh','e-rx','e-use-custom-rx','e-col','e-hex','e-ico','e-sla','cm-ts','cm-th','cm-el','cm-py','cm-co','cm-lv','cm-cl','cm-me','cm-du','cm-sv','cm-sc','cm-sp'];
+    return JSON.stringify(ids.map(id=>{const el=$(id);return el?(el.type==='checkbox'?el.checked:el.value):'';}));
+  },
+  _setFieldErr(inputId,errId,msg){
+    const inp=$(inputId),err=$(errId);
+    if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');
+    if(err){err.textContent=msg||'';err.style.display=msg?'block':'none';}
+  },
+  _clearRuleErrors(){
+    this._setFieldErr('e-name','err-e-name','');
+    this._setFieldErr('e-rx','err-e-rx','');
+  },
+  _validateRuleField(field){
+    if(field==='name'){
+      const v=($('e-name')?.value||'').trim();
+      const msg=v?'':'Enter a rule name.';
+      this._setFieldErr('e-name','err-e-name',msg);
+      return !msg;
+    }
+    if(field==='rx'){
+      if(!$('e-use-custom-rx')?.checked){this._setFieldErr('e-rx','err-e-rx','');return true;}
+      const rx=($('e-rx')?.value||'').trim();
+      if(!rx){this._setFieldErr('e-rx','err-e-rx','Enter a regex pattern.');return false;}
+      try{new RegExp(rx);this._setFieldErr('e-rx','err-e-rx','');return true;}
+      catch(e){this._setFieldErr('e-rx','err-e-rx','Invalid regex: '+e.message);return false;}
+    }
+    return true;
+  },
+  closeM(force=false){
+    const mm=$('mm');
+    if(!mm||mm.classList.contains('hidden'))return;
+    if(!force&&this._mmSnap&&this._ruleFormSnap()!==this._mmSnap){
+      window._llConfirm('Discard unsaved rule changes?','Discard','Keep Editing').then(ok=>{
+        if(ok){this._mmSnap=null;mm.classList.add('hidden');this._clearRuleErrors();}
+      });
+      return;
+    }
+    this._mmSnap=null;
+    mm.classList.add('hidden');
+    this._clearRuleErrors();
+  },
   openAnn(n){
     this._annNode=n;
     $('ann-node-info').textContent=`${n.visualStyle?.icon||'•'} ${n.elementName||n.ruleName} (${fmtMs(n.duration)})`;
@@ -16266,15 +16444,22 @@ const UI={
   },
   saveM(){
     const name=$('e-name').value.trim(),beh=$('e-beh').value;
-    if(!name){toast('Name required.','error');return;}
+    if(!this._validateRuleField('name')){
+      $('e-name').focus();
+      toast('Enter a rule name.','error');return;
+    }
     let rx,cm;
     const isCustom = $('e-use-custom-rx').checked;
     if(!isCustom){
       rx=S._wizRx||'';cm=S._wizCm||{};
-      if(!rx||rx==='^'){toast('Add keywords to generate a pattern.','error');return;}
+      if(!rx||rx==='^'){toast('Add a keyword or enable Custom Regex.','error');$('kw-inp')?.focus();return;}
     } else {
-      rx=$('e-rx').value.trim();if(!rx){toast('Pattern required.','error');return;}
-      try{new RegExp(rx);}catch(e){toast('Invalid regex: '+e.message,'error');return;}
+      if(!this._validateRuleField('rx')){
+        $('e-rx').focus();
+        const msg=$('err-e-rx')?.textContent||'Invalid regex pattern.';
+        toast(msg,'error');return;
+      }
+      rx=$('e-rx').value.trim();
       cm={};
       [['cm-ts','timestamp'],['cm-th','thread'],['cm-el','elementName'],['cm-py','payload'],['cm-co','correlationId'],['cm-lv','level'],['cm-cl','className'],['cm-me','methodName'],['cm-du','duration'],['cm-sv','service'],['cm-sc','statusCode'],['cm-sp','spanId']]
         .forEach(([id,fn])=>{
@@ -16296,7 +16481,7 @@ const UI={
       visualStyle:{accentColor:col,icon:$('e-ico').value.trim()||'•'},
       slaThresholdMs,
       isCustom});
-    toast(`Rule "${name}" saved.`,'success');this.closeM();
+    toast(`Rule "${name}" saved.`,'success');this.closeM(true);
   },
 
   /* Log4j sheet */
@@ -16777,7 +16962,7 @@ header.hdr-rep{display:flex!important;padding:8px 16px;border-bottom:1px solid v
         
         UI.render(S.trees,S.threads,S.stats);
         UI.svm('split');
-        toast(`Session "${esc(data.logFileName)}" loaded successfully.`,'success');
+        toast(`Session "${data.logFileName}" loaded successfully.`,'success');
       }catch(e){
         console.error('[LL]',e);
         toast('Load failed: '+e.message,'error');
@@ -16803,7 +16988,7 @@ header.hdr-rep{display:flex!important;padding:8px 16px;border-bottom:1px solid v
         return;
       }
     }else{
-      toast('Please select a registry pack or enter a URL.','warn');
+      toast('Select a registry pack or enter a URL.','warn');
       return;
     }
     if(!pack||!Array.isArray(pack.elementRules)){
@@ -16981,7 +17166,7 @@ const GZ={
       const newName=file.name.replace(/\.gz$/i,'');
       return new File([buf],newName,{type:'text/plain'});
     }catch(e){
-      toast('Gzip decompression failed: '+e.message,'error');
+      toast('Gzip decompression failed — file may be corrupted or not a valid .gz archive. Try extracting it locally and opening the plain text log.','error');
       return file;
     }
   }
@@ -17086,27 +17271,31 @@ const RTS={
     const out=$('rts-out');out.innerHTML='';
     let totalHits=0;
     rules.forEach(r=>{
-      let matched=[];
+      let matched=[],rxErr=null;
       try {
         const rx=new RegExp(r.regexPattern);
         lines.forEach(l=>{if(rx.test(l))matched.push(l);});
-      } catch(e) { matched=[]; }
+      } catch(e) { matched=[]; rxErr=e.message; }
       const ok=matched.length>0;
       if(ok)totalHits++;
       const ico=r.visualStyle?.icon||'•';
       const beh=r.stackBehavior;
       const bc={push:'b-blue',pop:'b-green',inline:'b-pur',swap:'b-amber',popAll:'b-red'}[beh]||'b-gray';
-      const matchHtml=matched.map(l=>
-        `<div class="test-line"><span class="test-ok">✓</span><span class="test-log">${esc(l)}</span></div>`
-      ).join('')||
-        `<div class="test-line"><span class="test-no">✕</span><span style="color:var(--t4);font-size: 12px;">No matches in sample lines</span></div>`;
+      const matchHtml=rxErr
+        ? `<div class="test-line"><span class="test-no" style="color:var(--red);">⚠</span><span style="color:var(--red);font-size:12px;">Invalid regex: ${esc(rxErr)}</span></div>`
+        : (matched.map(l=>
+            `<div class="test-line"><span class="test-ok">✓</span><span class="test-log">${esc(l)}</span></div>`
+          ).join('')||
+            `<div class="test-line"><span class="test-no">✕</span><span style="color:var(--t4);font-size: 12px;">No matches in sample lines</span></div>`);
+      const badgeCls=rxErr?'b-red':(ok?'b-green':'b-gray');
+      const badgeTxt=rxErr?'Invalid regex':`${matched.length} match${matched.length!==1?'es':''}`;
       out.insertAdjacentHTML('beforeend',
-        `<div style="background:var(--bg-3);border:1px solid var(--bdr-d);border-radius:var(--rounded-sm);padding:8px 10px;">
+        `<div style="background:var(--bg-3);border:1px solid ${rxErr?'var(--red)':'var(--bdr-d)'};border-radius:var(--rounded-sm);padding:8px 10px;">
           <div class="flex ic gap2" style="margin-bottom:5px;">
             <span>${esc(ico)}</span>
             <span class="rn" style="color:${scol(r.visualStyle?.accentColor||'var(--t4)')};">${esc(r.name)}</span>
             <span class="badge ${bc}">${esc(beh)}</span>
-            <span class="badge ${ok?'b-green':'b-gray'} mla">${matched.length} match${matched.length!==1?'es':''}</span>
+            <span class="badge ${badgeCls} mla">${badgeTxt}</span>
           </div>
           <div class="fcol" style="gap:0;">${matchHtml}</div>
         </div>`);
@@ -17146,6 +17335,7 @@ const RO={
         const from=this._drag,to=+card.dataset.ri;
         if(from===to||from==null||isNaN(to))return;
         const rules=S.cfg.elementRules;
+        if(typeof UNDO!=='undefined')UNDO.push('Reorder rules');
         const [moved]=rules.splice(from,1);rules.splice(to,0,moved);
         CFG.pers();CFG.rl();
         VER.bump('Reordered rule: '+moved.name);
@@ -17192,8 +17382,15 @@ const CTX={
   act(action){
     const n=this._node;if(!n)return;
     if(action==='create-rule'){if(typeof TR !== 'undefined') TR.createRuleForSelected();}
-    if(action==='copy-name'){navigator.clipboard?.writeText(n.elementName||n.ruleName);toast('Copied element name.','success');}
-    if(action==='copy-line'){navigator.clipboard?.writeText(n.rawLine||'');toast('Copied raw line.','success');}
+    const copyText = (val, label) => {
+      if (!navigator.clipboard?.writeText) return toast('Clipboard unavailable — copy manually.', 'error');
+      navigator.clipboard.writeText(val).then(
+        () => toast(`Copied ${label}.`, 'success'),
+        () => toast(`Failed to copy ${label} — check clipboard permissions.`, 'error')
+      );
+    };
+    if(action==='copy-name'){copyText(n.elementName||n.ruleName,'element name');}
+    if(action==='copy-line'){copyText(n.rawLine||'','raw line');}
     if(action==='pin'){PIN.toggle(n);}
     if(action==='annotate'){UI.openAnn(n);}
     if(action==='gantt-focus'){UI.svm('gantt');toast('Switched to Timeline view.','info');}
@@ -17466,8 +17663,11 @@ const VER={
       </div></div></div>`;
     document.body.insertAdjacentHTML('beforeend',html);
     const verMm = document.getElementById('ver-mm');
+    const closeVer = () => { document.removeEventListener('keydown', onVerKey); verMm?.remove(); };
+    const onVerKey = e => { if (e.key === 'Escape') closeVer(); };
+    document.addEventListener('keydown', onVerKey);
     verMm?.addEventListener('click', ev => {
-      if (ev.target === verMm || ev.target.closest('[data-ver-close]')) { verMm.remove(); return; }
+      if (ev.target === verMm || ev.target.closest('[data-ver-close]')) { closeVer(); return; }
       const dBtn = ev.target.closest('[data-ver-diff]');
       if (dBtn) {
         const vStr = dBtn.dataset.verDiff;
@@ -17932,27 +18132,32 @@ const STATS={
       });
     });
 
+    const jumpToNode = (view, node) => {
+      if (!node) return;
+      if (node.thread && S.threads.includes(node.thread)) UI.sw(node.thread);
+      UI.svm(view);
+      if (typeof INSPECTOR !== 'undefined') INSPECTOR.open(node);
+      requestAnimationFrame(() => {
+        const target = document.querySelector(`[data-nid="${CSS.escape(node.id)}"], [data-node-id="${CSS.escape(node.id)}"]`);
+        if (target) {
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          target.classList.add('ll-jump-hi');
+          setTimeout(() => target.classList.remove('ll-jump-hi'), 1400);
+        }
+      });
+    };
+
     container.querySelectorAll('.btn-stats-timeline').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const node = findMaxNodeForRule(btn.dataset.rid);
-        if (node) {
-          if (node.thread && S.threads.includes(node.thread)) S.activeThr = node.thread;
-          UI.svm('gantt');
-          if (typeof INSPECTOR !== 'undefined') INSPECTOR.open(node);
-        }
+        jumpToNode('gantt', findMaxNodeForRule(btn.dataset.rid));
       });
     });
 
     container.querySelectorAll('.btn-stats-tree').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const node = findMaxNodeForRule(btn.dataset.rid);
-        if (node) {
-          if (node.thread && S.threads.includes(node.thread)) S.activeThr = node.thread;
-          UI.svm('tree');
-          if (typeof INSPECTOR !== 'undefined') INSPECTOR.open(node);
-        }
+        jumpToNode('tree', findMaxNodeForRule(btn.dataset.rid));
       });
     });
 
@@ -19264,6 +19469,7 @@ const UNPARSED = {
     $('e-rx').value = pattern;
     RXB.update();
     $('btn-rex-explain').click();
+    UI._mmSnap = UI._ruleFormSnap();
   },
 
   getSignature(line) {
@@ -20382,7 +20588,7 @@ viewIn(mode, nodeName) {
         <div class="graph-hud-toolbar" style="position:absolute; top:12px; left:12px; z-index:15; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; background:var(--bg-2); border:1px solid var(--bdr); border-radius:var(--radius-md); padding:3px 8px; gap:6px; box-shadow:var(--shd);">
             <span style="color:var(--t3); font-size: 12px;">🔍</span>
-            <input id="graph-search-inp" type="text" placeholder="Search node…" style="background:transparent; border:none; outline:none; color:var(--t1); font-size: 12px; width:130px; font-family:var(--ui);" />
+            <input id="graph-search-inp" type="text" placeholder="Search node…" aria-label="Search dependency graph nodes" style="background:transparent; border:none; outline:none; color:var(--t1); font-size: 12px; width:130px; font-family:var(--ui);" />
           </div>
           <div style="display:flex; align-items:center; gap:4px;">
             <button class="graph-hud-chip active" id="graph-chip-all" data-filter="all">All (${data.nodes.length})</button>
@@ -20497,7 +20703,7 @@ viewIn(mode, nodeName) {
     legend.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; text-transform:uppercase; color:var(--t3); letter-spacing:0.5px;">
         <span>Legend</span>
-        <button id="btn-legend-min" style="background:transparent; border:none; color:var(--t3); cursor:pointer; font-size: 12px; padding:0 2px;" title="Minimize / Expand">▾</button>
+        <button id="btn-legend-min" type="button" aria-label="Toggle legend" aria-expanded="true" style="background:transparent; border:none; color:var(--t3); cursor:pointer; font-size: 12px; padding:0 2px;" title="Toggle legend">▾</button>
       </div>
       <div id="graph-legend-list" style="display:flex; flex-direction:column; gap:4px; max-height:160px; overflow-y:auto;">
         ${Object.values(ruleCategories).map(cat => `
@@ -20532,6 +20738,7 @@ viewIn(mode, nodeName) {
       isMin = !isMin;
       listEl.style.display = isMin ? 'none' : 'flex';
       minBtn.textContent = isMin ? '▸' : '▾';
+      minBtn.setAttribute('aria-expanded', isMin ? 'false' : 'true');
     });
 
     const rows = legend.querySelectorAll('.legend-rule-row');
@@ -21498,13 +21705,13 @@ $('btn-save-file')?.addEventListener('click',()=>CFG.saveToFile());
 $('btn-imp').addEventListener('click',()=>$('fi-cfg').click());
 $('fi-cfg').addEventListener('change',e=>FS.imp(e.target.files[0]));
 $('btn-exp').addEventListener('click',()=>CFG.exp());
-$('btn-new').addEventListener('click',()=>{
-  if(S.cfg&&!confirm('Create new config? Unsaved changes will be lost.'))return;
+$('btn-new').addEventListener('click',async()=>{
+  if(S.cfg&&!(await window._llConfirm('Create new config? Unsaved changes will be lost.','Create New','Cancel')))return;
   S.cfgHandle=null;CFG.load(JSON.parse(JSON.stringify(DEF_CFG)));CFG.stImp();
   toast('New config from defaults.','info');
 });
-$('btn-reset-defaults')?.addEventListener('click',()=>{
-  if(confirm('Reset configuration to factory defaults?')){
+$('btn-reset-defaults')?.addEventListener('click',async()=>{
+  if(await window._llConfirm('Reset configuration to factory defaults?','Reset','Cancel')){
     S.cfgHandle=null;
     CFG.load(JSON.parse(JSON.stringify(DEF_CFG)));
     CFG.stImp();
@@ -21628,6 +21835,7 @@ $('fi-lj').addEventListener('change',e=>{
 // Sheet
 $('btn-shc').addEventListener('click',()=>$('sh-ov').classList.add('hidden'));
 $('btn-shx').addEventListener('click',()=>$('sh-ov').classList.add('hidden'));
+$('sh-ov').addEventListener('click',e=>{if(e.target===$('sh-ov'))$('sh-ov').classList.add('hidden');});
 $('btn-shi').addEventListener('click',()=>UI.impSheet());
 $('sh-bd').addEventListener('click',e=>{
   const btn=e.target.closest('[data-a="use-ts"]');if(!btn)return;
@@ -21709,60 +21917,87 @@ $('btn-parse').addEventListener('click',async()=>{
       $('btn-abort').disabled = false;
       $('emp')?.classList.add('hidden');
       try {
+        window._llDeltaAborted = false;
         const sl = S.logFile.slice(S.lastParsedFile.size, S.logFile.size);
         const reader = new FileReader();
-        reader.onload = function(e) {
-          const text = e.target.result;
-          const lines = text.split(/\r?\n/);
-          
-          STREAM_PARSER.init();
-          for (const thr of S.threads) {
-            STREAM_PARSER.stacks[thr] = getOpenStack(S.trees[thr] || []);
-          }
-          
-          let nodeCount = 0;
-          const countNodes = (ns) => {
-            for (const n of ns) {
-              nodeCount++;
-              const match = /^s_(\d+)$/.exec(n.id);
-              if (match) {
-                const val = parseInt(match[1], 10);
-                if (val > STREAM_PARSER._i) STREAM_PARSER._i = val;
-              }
-              if (n.events) countNodes(n.events);
-            }
-          };
-          for (const tr of Object.values(S.trees)) countNodes(tr);
-          
-          let added = 0;
-          lines.forEach(l => {
-            if (l.trim()) {
-              STREAM_PARSER.parseLine(l);
-              added++;
-            }
-          });
-          
-          ANOMALY.analyze(S.trees);
-          
-          S.stats.fileSize = S.logFile.size;
-          S.stats.linesProcessed += added;
-          
-          UI.render(S.trees, S.threads, S.stats);
-          IDB.save(S.logFile, S.cfg, S.trees, S.threads, S.stats).catch(()=>{});
-          
-          S.lastParsedFile = {
-            name: S.logFile.name,
-            size: S.logFile.size,
-            lastModified: S.logFile.lastModified
-          };
-          
-          toast(`Incremental delta parse complete. Added ${added} parsed events.`, 'success');
-          $('btn-parse').disabled = false;
-          $('btn-abort').disabled = true;
+        const resetBtns = () => {
+          const bp = $('btn-parse'), ba = $('btn-abort');
+          if (bp) bp.disabled = false;
+          if (ba) ba.disabled = true;
           UI.ub();
+        };
+        reader.onerror = function() {
+          UI.hprog('error');
+          toast('Failed to read new bytes from file.', 'error');
+          resetBtns();
+        };
+        reader.onload = function(e) {
+          try {
+            if (window._llDeltaAborted) {
+              UI.hprog('abort');
+              return;
+            }
+            const text = e.target.result || '';
+            const lines = text.split(/\r?\n/);
+
+            STREAM_PARSER.init();
+            for (const thr of S.threads) {
+              STREAM_PARSER.stacks[thr] = getOpenStack(S.trees[thr] || []);
+            }
+
+            let nodeCount = 0;
+            const countNodes = (ns) => {
+              for (const n of ns) {
+                nodeCount++;
+                const match = /^s_(\d+)$/.exec(n.id);
+                if (match) {
+                  const val = parseInt(match[1], 10);
+                  if (val > STREAM_PARSER._i) STREAM_PARSER._i = val;
+                }
+                if (n.events) countNodes(n.events);
+              }
+            };
+            for (const tr of Object.values(S.trees)) countNodes(tr);
+
+            let added = 0;
+            lines.forEach(l => {
+              if (l.trim()) {
+                STREAM_PARSER.parseLine(l);
+                added++;
+              }
+            });
+
+            if (window._llDeltaAborted) {
+              UI.hprog('abort');
+              return;
+            }
+
+            ANOMALY.analyze(S.trees);
+
+            S.stats.fileSize = S.logFile.size;
+            S.stats.linesProcessed += added;
+
+            UI.render(S.trees, S.threads, S.stats);
+            UI.hprog('ok');
+            IDB.save(S.logFile, S.cfg, S.trees, S.threads, S.stats).catch(()=>{});
+
+            S.lastParsedFile = {
+              name: S.logFile.name,
+              size: S.logFile.size,
+              lastModified: S.logFile.lastModified
+            };
+
+            toast(`Incremental delta parse complete. Added ${added} parsed events.`, 'success');
+          } catch (innerErr) {
+            UI.hprog('error');
+            toast('Incremental parse failed: ' + innerErr.message, 'error');
+          } finally {
+            resetBtns();
+          }
         };
         reader.readAsText(sl);
       } catch (err) {
+        UI.hprog('error');
         toast('Incremental parse failed: ' + err.message, 'error');
         $('btn-parse').disabled = false;
         $('btn-abort').disabled = true;
@@ -21829,7 +22064,7 @@ $('btn-parse').addEventListener('click',async()=>{
     };
     const btnExpMenu = $('btn-exp-menu');
     if (btnExpMenu) btnExpMenu.disabled = false;
-  }catch(e){UI.hprog();toast('Parse error: '+e.message,'error');}
+  }catch(e){UI.hprog('error');toast('Parse error: '+e.message,'error');}
   finally{
     const bp = $('btn-parse'), ba = $('btn-abort');
     if(bp) bp.disabled = false;
@@ -21838,7 +22073,8 @@ $('btn-parse').addEventListener('click',async()=>{
   }
 });
 $('btn-abort').addEventListener('click',()=>{
-  WM.kill();UI.hprog();
+  window._llDeltaAborted = true;
+  WM.kill();UI.hprog('abort');
   const bp = $('btn-parse'), ba = $('btn-abort');
   if(bp) bp.disabled = false;
   if(ba) ba.disabled = true;
@@ -21918,6 +22154,7 @@ $('adv-hdr').addEventListener('click',()=>{
   const hdr=$('adv-hdr');
   const open=!body.classList.toggle('hidden');
   hdr.classList.toggle('open', open);
+  hdr.setAttribute('aria-expanded', String(open));
 });
 $('adv-hdr').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
@@ -21930,6 +22167,7 @@ $('ovr-hdr').addEventListener('click',()=>{
   const hdr=$('ovr-hdr');
   const open=!body.classList.toggle('hidden');
   hdr.classList.toggle('open', open);
+  hdr.setAttribute('aria-expanded', String(open));
 });
 $('ovr-hdr').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
@@ -21942,6 +22180,7 @@ $('vis-hdr').addEventListener('click',()=>{
   const hdr=$('vis-hdr');
   const open=!body.classList.toggle('hidden');
   hdr.classList.toggle('open', open);
+  hdr.setAttribute('aria-expanded', String(open));
 });
 $('vis-hdr').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
@@ -21954,6 +22193,7 @@ $('map-hdr').addEventListener('click',()=>{
   const hdr=$('map-hdr');
   const open=!body.classList.toggle('hidden');
   hdr.classList.toggle('open', open);
+  hdr.setAttribute('aria-expanded', String(open));
 });
 $('map-hdr').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
@@ -21962,7 +22202,13 @@ $('map-hdr').addEventListener('keydown', e => {
   }
 });
 $('e-use-custom-rx').addEventListener('change',()=>UI.syncCustomRxUI());
+$('e-name').addEventListener('blur', e => {
+  const rt = e.relatedTarget;
+  if (rt && rt.closest?.('.htip-btn, #btn-mx, #btn-mc')) return;
+  UI._validateRuleField('name');
+});
 $('e-name').addEventListener('input', () => {
+  if ($('e-name').getAttribute('aria-invalid') === 'true') UI._validateRuleField('name');
   const currentVal = $('e-ico').value;
   if (currentVal === '•' || !currentVal) {
     const name = $('e-name').value.toLowerCase();
@@ -21978,6 +22224,10 @@ $('e-name').addEventListener('input', () => {
     else if (/start|boot|init|run/.test(name)) suggested = '▶';
     $('e-ico').value = suggested;
   }
+});
+$('e-rx').addEventListener('blur', () => UI._validateRuleField('rx'));
+$('e-rx').addEventListener('input', () => {
+  if ($('e-rx').getAttribute('aria-invalid') === 'true') UI._validateRuleField('rx');
 });
 $('e-col').addEventListener('input',e=>$('e-hex').value=e.target.value);
 $('e-hex').addEventListener('input',e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value))$('e-col').value=e.target.value;});
@@ -22276,8 +22526,8 @@ const STREAM = {
   ws: null,
   connect() {
     const url = $('stream-ws-url').value.trim();
-    if (!url) return toast('Please enter a WebSocket URL.', 'warn');
-    if (!S.cfg) return toast('Please connect or create a configuration first.', 'warn');
+    if (!url) return toast('Enter a WebSocket URL.', 'warn');
+    if (!S.cfg) return toast('Connect or create a configuration first.', 'warn');
     
     try {
       this.ws = new WebSocket(url);
@@ -22306,14 +22556,16 @@ const STREAM = {
         requestRender();
       };
       
+      let hadError = false;
       this.ws.onclose = () => {
-        toast('WebSocket stream closed.', 'info');
+        if (!hadError) toast('WebSocket stream closed.', 'info');
         this.resetUI();
       };
       
       this.ws.onerror = (err) => {
+        hadError = true;
         console.error('[LL]', err);
-        toast('WebSocket stream error.', 'error');
+        toast('WebSocket connection failed. Check URL (use wss:// on HTTPS), server status, and CORS/origin rules.', 'error');
         this.resetUI();
       };
     } catch (e) {
@@ -22533,9 +22785,9 @@ const DS = {
     const url = $('ds-url').value.trim();
     const query = $('ds-query').value.trim();
     
-    if (type !== 'aws' && !url) return toast('Please enter a base URL.', 'warn');
-    if (!query) return toast('Please enter a query.', 'warn');
-    if (!S.cfg) return toast('Please connect or create a configuration first.', 'warn');
+    if (type !== 'aws' && !url) return toast('Enter a base URL.', 'warn');
+    if (!query) return toast('Enter a query.', 'warn');
+    if (!S.cfg) return toast('Connect or create a configuration first.', 'warn');
     
     toast('Fetching logs...', 'info');
     $('btn-ds-fetch').disabled = true;
@@ -22595,7 +22847,7 @@ const DS = {
         const awsGroup = $('ds-aws-group').value.trim();
         
         if (!awsRegion || !awsKey || !awsSecret || !awsGroup) {
-          throw new Error('Please fill in Region, Key ID, Secret Key, and Log Group Name.');
+          throw new Error('Fill in Region, Key ID, Secret Key, and Log Group Name.');
         }
         
         lines = await this._fetchCloudWatch(awsRegion, awsKey, awsSecret, awsGroup, query, url);
@@ -22606,7 +22858,7 @@ const DS = {
         return;
       }
       
-      toast(`Fetched ${lines.length} log lines. Parsing...`, 'success');
+      toast(`Fetched ${lines.length} log lines. Parsing…`, 'info');
       
       const content = lines.join('\n');
       const blob = new Blob([content], { type: 'text/plain' });
@@ -22614,9 +22866,18 @@ const DS = {
       
       S.logFile = mockFile;
       S.parseStart = performance.now();
-      WM.parse(mockFile, S.cfg, '');
+      const { trees, threads, stats } = await WM.parse(mockFile, S.cfg, '');
+      ANOMALY.analyze(trees);
+      UI.render(trees, threads, stats);
+      UI.hprog('ok');
+      S.lastParsedFile = { name: mockFile.name, size: mockFile.size, lastModified: mockFile.lastModified };
+      const btnExpMenu = $('btn-exp-menu');
+      if (btnExpMenu) btnExpMenu.disabled = false;
+      const tot = Object.values(trees).reduce((s, t) => s + cnt(t), 0);
+      toast(`Parsed ${tot.toLocaleString()} events across ${threads.length} thread(s).`, 'success');
       
     } catch (e) {
+      UI.hprog('error');
       console.error('[LL]', e);
       toast(`Query failed: ${e.message}. If using AWS direct, check credentials & CORS.`, 'error');
     } finally {
@@ -22632,7 +22893,7 @@ const JIRA = {
     const webhookUrl = (localStorage.getItem('ll-jira-webhook') || '').trim();
     
     if (!baseUrl && !webhookUrl) {
-      return toast('Please configure JIRA Base URL or Webhook in Settings.', 'warn');
+      return toast('Configure JIRA Base URL or Webhook in Settings.', 'warn');
     }
     
     const summary = `LogLens Anomaly: SLA Breach / Outlier in ${n.elementName || n.ruleName}`;
@@ -22828,6 +23089,8 @@ const PLUGINS = {
               p.disabled = true;
               p.status = 'disabled';
               toast(`Plugin ${p.id} disabled after 3 failures.`, 'error');
+            } else {
+              toast(`Plugin ${p.id} error (${p.errorCount}/3): ${String(error).slice(0, 80)}. Check DevTools console.`, 'error');
             }
           } else {
             p.status = 'active';
@@ -22848,6 +23111,8 @@ const PLUGINS = {
           p.disabled = true;
           p.status = 'disabled';
           toast(`Plugin ${p.id} disabled after 3 failures.`, 'error');
+        } else {
+          toast(`Plugin ${p.id} crashed (${p.errorCount}/3): ${err.message || 'runtime error'}. Check DevTools console.`, 'error');
         }
         this._save();
         this._renderList();
@@ -22859,7 +23124,7 @@ const PLUGINS = {
   
   add() {
     const code = $('plugin-code').value.trim();
-    if (!code) return toast('Please write plugin code first.', 'warn');
+    if (!code) return toast('Write plugin code first.', 'warn');
     
     const id = 'pl_' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 9));
     const p = { id, code, status: 'active', lastRun: null, lastDuration: null, errorCount: 0, disabled: false };
@@ -23042,7 +23307,7 @@ const LANDSCAPE3D = {
       container.innerHTML = `
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <div style="color:var(--red);font-size:13px;font-weight:600;">WebGL unsupported or disabled</div>
-        <div style="color:var(--t3);font-size: 12px;">3D Log Landscape requires WebGL. Please check your browser or graphics settings.</div>
+        <div style="color:var(--t3);font-size: 12px;">3D Log Landscape requires WebGL. Check your browser or graphics settings.</div>
       `;
       return;
     }
@@ -24337,18 +24602,19 @@ const CMD = (() => {
 
   const STATIC_CMDS = [
     // Views
-    { id:'v-split',  cat:'View', name:'Split View',    hint:'⌥1', icon:'▣', action:()=>UI.svm('split') },
-    { id:'v-gantt',  cat:'View', name:'Timeline (Gantt)', hint:'⌥2', icon:'▤', action:()=>UI.svm('gantt') },
-    { id:'v-tree',   cat:'View', name:'Execution Tree',  hint:'⌥3', icon:'┠', action:()=>UI.svm('tree') },
-    { id:'v-trace',  cat:'View', name:'Trace Explorer',  hint:'⌥4', icon:'◧', action:()=>UI.svm('trace') },
+    { id:'v-split',  cat:'View', name:'Split View',    hint:'Alt+1', icon:'▣', action:()=>UI.svm('split') },
+    { id:'v-gantt',  cat:'View', name:'Timeline (Waterfall)', hint:'Alt+2', icon:'▤', action:()=>UI.svm('gantt') },
+    { id:'v-tree',   cat:'View', name:'Execution Tree',  hint:'Alt+3', icon:'┠', action:()=>UI.svm('tree') },
+    { id:'v-trace',  cat:'View', name:'Trace Explorer',  hint:'Alt+4', icon:'◧', action:()=>UI.svm('trace') },
     { id:'v-stats',  cat:'View', name:'Stats Dashboard',  hint:'Alt+5', icon:'◧', action:()=>UI.svm('stats') },
     { id:'v-graph',  cat:'View', name:'Dependency Graph', hint:'Alt+6', icon:'⚬', action:()=>UI.svm('graph') },
     { id:'v-3d',     cat:'View', name:'3D Landscape',     hint:'Alt+7', icon:'◇', action:()=>UI.svm('3d') },
     { id:'v-query',  cat:'View', name:'Query (LQL)',      icon:'>_', action:()=>UI.svm('query') },
     { id:'v-diff',   cat:'View', name:'Diff Comparison',  icon:'⇄', action:()=>UI.svm('diff') },
-    { id:'v-cfg',    cat:'View', name:'Settings & Configuration', hint:'Alt+8', icon:'⚙', action:()=>UI.svm('cfg') },
-    { id:'v-hlp',    cat:'View', name:'Help Screen',      hint:'Alt+0', icon:'?', action:()=>UI.svm('hlp') },
+    { id:'v-cfg',    cat:'View', name:'Settings', hint:'Alt+8', icon:'⚙', action:()=>UI.svm('cfg') },
+    { id:'v-hlp',    cat:'View', name:'Help',      hint:'Alt+0', icon:'?', action:()=>UI.svm('hlp') },
     // Exports
+    { id:'e-share', cat:'Export', name:'Copy Shareable Link', icon:'🔗', action:()=>SHARE.getLink() },
     { id:'e-csv',  cat:'Export', name:'Export CSV',           icon:'▤', action:()=>EXP.csv() },
     { id:'e-json', cat:'Export', name:'Export JSON Tree',      icon:'{ }', action:()=>EXP.json() },
     { id:'e-svg',  cat:'Export', name:'Export Gantt SVG',      icon:'▤', action:()=>EXP.svg() },
@@ -24357,16 +24623,18 @@ const CMD = (() => {
     { id:'e-lls',  cat:'Export', name:'Save Session (.lls)',   icon:'▣', action:()=>EXP.lls() },
     // App Actions
     { id:'a-theme',  cat:'App', name:'Toggle Theme',        hint:'Alt+T', icon:'◑', action:()=>Theme.toggle() },
+    { id:'a-swim',   cat:'App', name:'Toggle Swimlane Mode', icon:'⇄', action:()=>{ S.swimlaneMode=!S.swimlaneMode; UI.svm('gantt'); } },
+    { id:'a-clear-filters', cat:'App', name:'Clear All Filters', icon:'✕', action:()=>{ BCB.clear(); toast('All filters cleared.','info'); } },
     { id:'a-open',   cat:'App', name:'Open Log File',       hint:'⌘O',   icon:'📂', action:()=>{ CMD.close(); UI.chooseAndParseLog(); } },
-    { id:'a-parse',  cat:'App', name:'Parse Log File',      icon:'▶',    action:()=>{ const btn=$('btn-parse'); if(btn && !btn.disabled) btn.click(); } },
-    { id:'a-abort',  cat:'App', name:'Abort Parse',         icon:'■',    action:()=>{ const btn=$('btn-abort'); if(btn && !btn.disabled) btn.click(); } },
-    { id:'a-search', cat:'App', name:'Focus Search',        hint:'/',   icon:'⌕', action:()=>{ CMD.close(); $('hdr-search').focus(); } },
+    { id:'a-parse',  cat:'App', name:'Parse Log File',      icon:'▶',    action:()=>{ const btn=$('btn-parse'); if(btn && !btn.disabled) btn.click(); else toast('Load a log file and config before parsing.','warn'); } },
+    { id:'a-abort',  cat:'App', name:'Abort Parse',         icon:'■',    action:()=>{ const btn=$('btn-abort'); if(btn && !btn.disabled) btn.click(); else toast('No active parse to abort.','info'); } },
+    { id:'a-search', cat:'App', name:'Focus Search',        hint:'/',   icon:'⌕', action:()=>{ CMD.close(); const s=$('hdr-search'); if(s && s.offsetParent!==null){ s.focus(); s.select(); } else toast('Search is available in Split, Timeline, and Tree views.','info'); } },
     { id:'a-idb',    cat:'App', name:'Clear IDB Cache',     icon:'⌧',   action:()=>{ IDB.clear&&IDB.clear(); toast('IDB cache cleared.','info'); } },
     { id:'a-sample', cat:'App', name:'Download Sample Log', icon:'⬇',   action:()=>{ CMD.close(); dlSample&&dlSample(); } },
     // Themes (dynamically sourced from Theme.THEMES)
     ...(typeof Theme !== 'undefined' && Array.isArray(Theme.THEMES)
       ? Theme.THEMES.map(t => ({
-          id: 't-' + t.id,
+          id: 'theme-' + t.id,
           cat: 'Theme',
           name: `Theme: ${t.label} (${t.type === 'light' ? 'Light' : 'Dark'})`,
           icon: t.type === 'light' ? '☼' : '☾',
@@ -24437,7 +24705,7 @@ const CMD = (() => {
     if (S.threads?.length) {
       S.threads.forEach(t => {
         out.push({
-          id:'t-'+t, cat:'Thread', name:'Switch to Thread: '+t,
+          id:'thr-'+t, cat:'Thread', name:'Switch to Thread: '+t,
           icon:'⚬', action:()=>{ CMD.close(); UI.sw(t); }
         });
       });
@@ -24566,6 +24834,7 @@ const CMD = (() => {
     _idx = 0;
     $('cmd-palette').classList.remove('hidden');
     const inp = $('cmd-input');
+    inp.setAttribute('aria-expanded', 'true');
     inp.value = '';
     _filtered = _filter('');
     _render();
@@ -24576,7 +24845,9 @@ const CMD = (() => {
     if (!_open) return;
     _open = false;
     $('cmd-palette').classList.add('hidden');
-    $('cmd-input').value = '';
+    const inp = $('cmd-input');
+    inp.setAttribute('aria-expanded', 'false');
+    inp.value = '';
   }
 
   function navigate(dir) {
@@ -24645,8 +24916,60 @@ CMD.init();
  * @description Breadcrumb Context Bar — disabled to maximize vertical space for the timeline.
  */
 const BCB = {
-  render() {},
-  clear() {}
+  render() {
+    const strip = $('active-filter-strip');
+    if (!strip) return;
+    const chips = [];
+    const q = (S.searchQuery || $('hdr-search')?.value || '').trim();
+    if (q) chips.push({ key: 'search', label: `Search: ${q}` });
+    if (S.activeTraceId) chips.push({ key: 'trace', label: `Trace: ${S.activeTraceId}` });
+    if (S.ruleFilter) chips.push({ key: 'rule', label: `Rule: ${S.ruleFilter}` });
+    if (S.timeFilterRange && S.timeFilterRange.start != null && S.timeFilterRange.end != null) {
+      const fmtT = ts => { try { return new Date(ts).toISOString().slice(11, 23); } catch { return String(ts); } };
+      chips.push({ key: 'time', label: `Time: ${fmtT(S.timeFilterRange.start)}–${fmtT(S.timeFilterRange.end)}` });
+    }
+    if (!chips.length) {
+      strip.innerHTML = '';
+      strip.classList.remove('vis');
+      return;
+    }
+    strip.innerHTML = `<span style="font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;">Filters:</span>` +
+      chips.map(c => `<span class="af-chip">${esc(c.label)}<button type="button" data-af-clear="${c.key}" aria-label="Remove ${esc(c.label)} filter">×</button></span>`).join('') +
+      `<button type="button" class="af-clear-all" data-af-clear="all">Clear all</button>`;
+    strip.classList.add('vis');
+    strip.querySelectorAll('[data-af-clear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.afClear;
+        if (k === 'all') { this.clear(); return; }
+        if (k === 'search') {
+          S.searchQuery = '';
+          const inp = $('hdr-search');
+          if (inp) { inp.value = ''; inp.classList.remove('has-query'); }
+          const clr = $('btn-search-clear');
+          if (clr) clr.style.display = 'none';
+          SEARCH_HL.clear();
+        }
+        if (k === 'trace') { S.activeTraceId = null; }
+        if (k === 'rule') { S.ruleFilter = null; }
+        if (k === 'time') { S.timeFilterRange = null; }
+        UI.rv();
+        this.render();
+      });
+    });
+  },
+  clear() {
+    S.searchQuery = '';
+    S.activeTraceId = null;
+    S.ruleFilter = null;
+    S.timeFilterRange = null;
+    const inp = $('hdr-search');
+    if (inp) { inp.value = ''; inp.classList.remove('has-query'); }
+    const clr = $('btn-search-clear');
+    if (clr) clr.style.display = 'none';
+    if (typeof SEARCH_HL !== 'undefined') SEARCH_HL.clear();
+    UI.rv();
+    this.render();
+  }
 };
 
 
@@ -25164,6 +25487,9 @@ const SETTINGS_ADDITIONS = (() => {
   }
 
   function recalcSla() {
+    if (!S.trees || !Object.keys(S.trees).length) {
+      return toast('Load and parse a log before recalculating SLA.', 'warn');
+    }
     let totalBreaches = 0;
     let totalOutliers = 0;
     const globalLimit = S.globalSlaThresholdMs || 2000;
@@ -25684,11 +26010,16 @@ document.addEventListener('keydown', e => {
     return;
   }
 
-  // / — Focus search (when not in input, not in modal, not cmd open)
+  // / — Focus search (when not in input, not in modal, not cmd open, and search visible)
   if (e.key === '/' && !inInput && !modalOpen && !cmdOpen) {
-    e.preventDefault();
     const s = $('hdr-search');
-    if (s) { s.focus(); s.select(); }
+    if (s && s.offsetParent !== null) {
+      e.preventDefault();
+      s.focus(); s.select();
+    } else if ($('btn-mob-search-toggle') && $('btn-mob-search-toggle').offsetParent !== null) {
+      e.preventDefault();
+      $('btn-mob-search-toggle').click();
+    }
     return;
   }
 
@@ -28032,8 +28363,10 @@ const LQL = {
     return orGroups.some(orGroup => {
       const andParts = orGroup.split(/\s+AND\s+/i);
       return andParts.every(c => {
-        const m = c.match(/([a-zA-Z_]+)\s*(=|!=|>=|<=|>|<|contains|starts_with|ends_with)\s*(["'][\s\S]*?["']|\S+)/i);
-        if (!m) return true;
+        const m = c.match(/^\s*([a-zA-Z_]+)\s*(=|!=|>=|<=|>|<|contains|starts_with|ends_with)\s*(["'][\s\S]*?["']|[^=!<>'"\s]\S*)\s*$/i);
+        if (!m) {
+          throw new Error(`Invalid WHERE clause "${c.trim()}". Use field <op> value with operators: =, !=, >, <, >=, <=, CONTAINS, STARTS_WITH, ENDS_WITH.`);
+        }
         const field = m[1].trim();
         const op = m[2].trim().toLowerCase();
         let val = m[3].trim().replace(/^["']|["']$/g, '');
@@ -28180,9 +28513,12 @@ const LQL = {
     const q = this.currentQuery;
     if (!q) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(q).then(() => {
-        if (typeof toast === 'function') toast('LQL query copied to clipboard', 'success');
-      });
+      navigator.clipboard.writeText(q).then(
+        () => { if (typeof toast === 'function') toast('LQL query copied to clipboard', 'success'); },
+        () => { if (typeof toast === 'function') toast('Failed to copy query — check clipboard permissions.', 'error'); }
+      );
+    } else if (typeof toast === 'function') {
+      toast('Clipboard unavailable — copy query manually.', 'error');
     }
   },
 
@@ -28190,9 +28526,12 @@ const LQL = {
     if (!this.currentResults || !this.currentResults.length) return;
     const json = JSON.stringify(this.currentResults, (k, v) => k === 'nodeRef' ? undefined : v, 2);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(json).then(() => {
-        if (typeof toast === 'function') toast('Query results copied as JSON', 'success');
-      });
+      navigator.clipboard.writeText(json).then(
+        () => { if (typeof toast === 'function') toast('Query results copied as JSON', 'success'); },
+        () => { if (typeof toast === 'function') toast('Failed to copy JSON — check clipboard permissions.', 'error'); }
+      );
+    } else if (typeof toast === 'function') {
+      toast('Clipboard unavailable — use Export CSV instead.', 'error');
     }
   },
 
@@ -28363,7 +28702,7 @@ const LQL = {
           ${totalCount ? `
             <div style="display:flex; gap:6px; align-items:center;">
               <span style="font-size:11px; color:var(--t4);">Filter results:</span>
-              <input type="text" id="lql-res-filter" class="inp" placeholder="Quick search..." value="${esc(this._inResultFilter)}" style="height:22px; font-size:11px; width:140px; padding:2px 6px;" />
+              <input type="text" id="lql-res-filter" class="inp" placeholder="Quick search..." aria-label="Filter query results" value="${esc(this._inResultFilter)}" style="height:22px; font-size:11px; width:140px; padding:2px 6px;" />
             </div>
           ` : ''}
         </div>
@@ -28744,7 +29083,7 @@ const REX = {
 // Wire Explainer click
 $('btn-rex-explain').addEventListener('click', () => {
   const rxVal = $('e-rx').value.trim();
-  if (!rxVal) return toast('Please enter a regex pattern first.', 'warn');
+  if (!rxVal) return toast('Enter a regex pattern first.', 'warn');
   
   const segments = REX.explain(rxVal);
   const wrap = $('rex-explain-results');
@@ -30246,28 +30585,114 @@ FOCUS_MODE.init();
     });
   }
 
-  // ── 2. Focus trap for modal dialogs ────────────────────────────
+  // ── 2. Focus trap & focus restoration for modal dialogs ─────────
   function trapFocus(modalEl) {
-    if (!modalEl) return;
+    if (!modalEl || modalEl._llTrapped) return;
+    modalEl._llTrapped = true;
     const focusable = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-    const getFocusable = () => [...modalEl.querySelectorAll(focusable)].filter(el => !el.disabled);
+    const getFocusable = () => [...modalEl.querySelectorAll(focusable)].filter(el => !el.disabled && el.offsetParent !== null);
     modalEl.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return;
       const els = getFocusable();
       if (!els.length) return;
       const first = els[0], last = els[els.length - 1];
       if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (document.activeElement === first || !modalEl.contains(document.activeElement)) { e.preventDefault(); last.focus(); }
       } else {
-        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        if (document.activeElement === last || !modalEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
       }
     });
   }
 
-  // Apply focus trap to all modal dialogs
-  ['mm', 'ann-modal', 'cmd-palette', 'ob-ov', 'od-overlay'].forEach(id => {
+  const MODAL_IDS = ['mm', 'ann-modal', 'cmd-palette', 'ob-ov', 'od-overlay', 'sh-ov', 'rts-mm', 'ver-mm', 'diff-mm'];
+  MODAL_IDS.forEach(id => {
     const el = document.getElementById(id);
     if (el) trapFocus(el);
+  });
+  const _modalOpeners = new WeakMap();
+  const _syncModalFocus = (el) => {
+    const isHidden = el.classList.contains('hidden') || getComputedStyle(el).display === 'none';
+    if (!isHidden) {
+      trapFocus(el);
+      if (!_modalOpeners.has(el)) {
+        _modalOpeners.set(el, document.activeElement);
+        setTimeout(() => {
+          if (!el.contains(document.activeElement)) {
+            const first = el.querySelector('input:not([type="hidden"]):not(:disabled), button:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+            if (first && first.offsetParent !== null) first.focus();
+          }
+        }, 10);
+      }
+    } else if (_modalOpeners.has(el)) {
+      const opener = _modalOpeners.get(el);
+      _modalOpeners.delete(el);
+      if (opener && opener.isConnected && opener.offsetParent !== null) opener.focus();
+    }
+  };
+  const modalObs = new MutationObserver(muts => {
+    muts.forEach(m => {
+      if (m.type === 'attributes' && m.attributeName === 'class' && MODAL_IDS.includes(m.target.id)) {
+        _syncModalFocus(m.target);
+      }
+      if (m.type === 'childList') {
+        m.addedNodes.forEach(n => {
+          if (n.nodeType === 1 && MODAL_IDS.includes(n.id)) _syncModalFocus(n);
+        });
+        m.removedNodes.forEach(n => {
+          if (n.nodeType === 1 && MODAL_IDS.includes(n.id) && _modalOpeners.has(n)) {
+            const opener = _modalOpeners.get(n);
+            _modalOpeners.delete(n);
+            if (opener && opener.isConnected && opener.offsetParent !== null) opener.focus();
+          }
+        });
+      }
+    });
+  });
+  modalObs.observe(document.body, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+
+  // ── 2b. Shared WAI-ARIA roving tabindex for role="tablist" ──────
+  function wireTablist(el) {
+    if (!el || el._llTablistWired) return;
+    el._llTablistWired = true;
+    el.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const tabs = [...el.querySelectorAll('[role="tab"]')].filter(t => t.offsetParent !== null);
+      if (!tabs.length) return;
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      let next = idx;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      tabs.forEach((t, i) => {
+        t.setAttribute('tabindex', i === next ? '0' : '-1');
+        t.setAttribute('aria-selected', i === next ? 'true' : 'false');
+      });
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  }
+  document.querySelectorAll('[role="tablist"]').forEach(wireTablist);
+  const tabObs = new MutationObserver(muts => {
+    muts.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (n.getAttribute?.('role') === 'tablist') wireTablist(n);
+      n.querySelectorAll?.('[role="tablist"]').forEach(wireTablist);
+    }));
+  });
+  tabObs.observe(document.body, { childList: true, subtree: true });
+
+  // Keyboard support for [role="button"] accordion headers
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const btn = e.target.closest?.('.rules-section-hdr[role="button"], .dashboard-card-title[role="button"]');
+      if (btn && e.target === btn) {
+        e.preventDefault();
+        btn.click();
+      }
+    }
   });
 
   // ── 3. ARIA live region for toast messages ────────────────────
@@ -30877,27 +31302,40 @@ CTX.show = function(e, node) {
    §JS-SHARE DEEP LINK STATE ENCODING
    ================================================================ */
 const SHARE = {
-  getLink() {
+  buildHash() {
     const params = new URLSearchParams();
     params.set('v', S.viewMode || 'split');
     if (S.activeThr) params.set('thr', S.activeThr);
-    const q = $('hdr-search')?.value?.trim();
+    const q = (S.searchQuery || $('hdr-search')?.value || '').trim();
     if (q) params.set('q', q);
-    
-    // Add pinned node IDs
+    if (S.activeTraceId) params.set('trace', S.activeTraceId);
+    if (S.ruleFilter) params.set('rule', S.ruleFilter);
+    if (S.swimlaneMode) params.set('swim', '1');
     if (S.pins && Object.keys(S.pins).length) {
       params.set('pins', Object.keys(S.pins).join(','));
     }
-    
-    // Add time filter range
     if (S.timeFilterRange) {
       params.set('tf_s', S.timeFilterRange.start);
       params.set('tf_e', S.timeFilterRange.end);
     }
-    
-    const hash = '#' + params.toString();
+    return '#' + params.toString();
+  },
+
+  syncHash(push = false) {
+    try {
+      const hash = this.buildHash();
+      if (window.location.hash === hash) return;
+      if (push && window.history?.pushState) window.history.pushState({ v: S.viewMode }, '', hash);
+      else if (window.history?.replaceState) window.history.replaceState({ v: S.viewMode }, '', hash);
+    } catch (_) {}
+  },
+
+  getLink() {
+    const hash = this.buildHash();
     const url = window.location.origin + window.location.pathname + hash;
-    
+    if (!navigator.clipboard?.writeText) {
+      return toast('Clipboard unavailable. Current hash: ' + hash, 'warn');
+    }
     navigator.clipboard.writeText(url).then(() => {
       toast('Shareable view link copied! Teammates will need the same log file & config.', 'success');
     }).catch(() => {
@@ -30913,11 +31351,19 @@ const SHARE = {
       const v = params.get('v');
       const thr = params.get('thr');
       const q = params.get('q');
+      const trace = params.get('trace');
+      const rule = params.get('rule');
+      const swim = params.get('swim');
       const pins = params.get('pins');
       const tf_s = params.get('tf_s');
       const tf_e = params.get('tf_e');
       
-      if (v) UI.svm(v);
+      if (swim === '1') S.swimlaneMode = true;
+      if (v) {
+        window._llRestoringHistory = true;
+        UI.svm(v);
+        window._llRestoringHistory = false;
+      }
       if (thr && S.threads.includes(thr)) {
         S.activeThr = thr;
       }
@@ -30929,6 +31375,8 @@ const SHARE = {
           inp.classList.add('has-query');
         }
       }
+      if (trace) S.activeTraceId = trace;
+      if (rule) S.ruleFilter = rule;
       if (pins) {
         S.pins = {};
         pins.split(',').forEach(id => {
@@ -30946,6 +31394,9 @@ const SHARE = {
     }
   }
 };
+window.addEventListener('popstate', () => {
+  if (typeof SHARE !== 'undefined') SHARE.restore();
+});
 
 // Inject "Copy Shareable Link" option into export menu
 const expMenu = $('exp-menu');
@@ -31234,9 +31685,9 @@ const UNDO = {
   stack: [],
   future: [],
   
-  push() {
+  push(note = 'rule edit') {
     if (!S.cfg) return;
-    this.stack.push(JSON.stringify(S.cfg));
+    this.stack.push({ cfg: JSON.stringify(S.cfg), note });
     if (this.stack.length > 20) this.stack.shift();
     this.future = []; // Clear redo stack on new action
     this.updateUI();
@@ -31244,32 +31695,23 @@ const UNDO = {
   
   undo() {
     if (this.stack.length === 0) return;
-    
-    this.future.push(JSON.stringify(S.cfg));
-    const prev = JSON.parse(this.stack.pop());
-    S.cfg = prev;
-    
-    CFG.persist && CFG.persist();
-    CFG.load && CFG.load();
-    CFG.rl && CFG.rl();
-    
-    const note = VER.lastNote || 'rule edit';
-    toast(`↩ Undone: ${note}`, 'info');
+    const entry = this.stack.pop();
+    this.future.push({ cfg: JSON.stringify(S.cfg), note: entry.note });
+    const prev = JSON.parse(entry.cfg);
+    CFG.load(prev);
+    CFG.pers();
+    toast(`↩ Undone: ${entry.note || 'rule edit'}`, 'info');
     this.updateUI();
   },
   
   redo() {
     if (this.future.length === 0) return;
-    
-    this.stack.push(JSON.stringify(S.cfg));
-    const next = JSON.parse(this.future.pop());
-    S.cfg = next;
-    
-    CFG.persist && CFG.persist();
-    CFG.load && CFG.load();
-    CFG.rl && CFG.rl();
-    
-    toast('↪ Redone', 'info');
+    const entry = this.future.pop();
+    this.stack.push({ cfg: JSON.stringify(S.cfg), note: entry.note });
+    const next = JSON.parse(entry.cfg);
+    CFG.load(next);
+    CFG.pers();
+    toast(`↪ Redone: ${entry.note || 'rule edit'}`, 'info');
     this.updateUI();
   },
   
@@ -31281,16 +31723,16 @@ const UNDO = {
   },
   
   init() {
-    // Inject Undo/Redo controls in Config panel header (.sh-gs or rules header)
-    const header = document.querySelector('.sb-pan .sh');
-    if (header) {
+    // Inject Undo/Redo controls in the visible Rules section header actions
+    const header = document.querySelector('#hdr-rules .rules-hdr-actions') || document.querySelector('#hdr-rules');
+    if (header && !$('btn-rule-undo')) {
       const wrapper = document.createElement('span');
-      wrapper.style.cssText = 'margin-left:auto; display:flex; gap:4px;';
+      wrapper.style.cssText = 'display:inline-flex; gap:4px; align-items:center;';
       wrapper.innerHTML = `
-        <button class="btn btn-xs" id="btn-rule-undo" disabled style="padding:2px 6px;">↩ Undo</button>
-        <button class="btn btn-xs" id="btn-rule-redo" disabled style="padding:2px 6px;">↪ Redo</button>
+        <button class="btn btn-xs" id="btn-rule-undo" type="button" disabled data-tooltip="Undo rule change (Cmd/Ctrl+Z)" aria-label="Undo rule change" style="padding:2px 6px;">↩ Undo</button>
+        <button class="btn btn-xs" id="btn-rule-redo" type="button" disabled data-tooltip="Redo rule change (Cmd/Ctrl+Y)" aria-label="Redo rule change" style="padding:2px 6px;">↪ Redo</button>
       `;
-      header.appendChild(wrapper);
+      header.insertBefore(wrapper, header.firstChild);
       
       wrapper.querySelector('#btn-rule-undo').addEventListener('click', e => { e.stopPropagation(); this.undo(); });
       wrapper.querySelector('#btn-rule-redo').addEventListener('click', e => { e.stopPropagation(); this.redo(); });
@@ -31848,26 +32290,22 @@ OVERDRIVE.init();
 
 
 
-// Hook rule modifications to save state to undo stack
-const _origCfgPersist = CFG.persist ? CFG.persist.bind(CFG) : null;
-if (CFG.persist) {
-  CFG.persist = function() {
-    UNDO.push();
-    _origCfgPersist();
-  };
-}
-
 // Global hotkeys Ctrl+Z/Ctrl+Y (never hijack native typing undo inside inputs)
 document.addEventListener('keydown', e => {
   const t = e.target;
   if (t && (t.matches?.('input,textarea,select,[contenteditable="true"],[contenteditable=""]') || t.isContentEditable)) return;
+  if (!$('mm')?.classList.contains('hidden')) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
-    e.preventDefault();
-    UNDO.undo();
+    if (UNDO.stack.length > 0) {
+      e.preventDefault();
+      UNDO.undo();
+    }
   }
   if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
-    e.preventDefault();
-    UNDO.redo();
+    if (UNDO.future.length > 0) {
+      e.preventDefault();
+      UNDO.redo();
+    }
   }
 });
 
@@ -32158,15 +32596,15 @@ const QUICK_EDIT = {
     });
     
     pop.querySelector('#btn-qe-save').addEventListener('click', () => {
+      if (typeof UNDO !== 'undefined') UNDO.push('Quick edit: ' + rule.name);
       rule.name = pop.querySelector('#qe-name').value.trim() || rule.name;
       const sla = parseInt(pop.querySelector('#qe-sla').value, 10);
       rule.slaThresholdMs = isNaN(sla) ? null : sla;
       if (!rule.visualStyle) rule.visualStyle = {};
       rule.visualStyle.accentColor = selectedCol;
       
-      CFG.persist();
-      CFG.load();
-      CFG.rl();
+      CFG.pers();
+      CFG.load(S.cfg);
       pop.classList.add('hidden');
       toast('Rule updated successfully.', 'success');
     });
@@ -32203,13 +32641,19 @@ CFG.rl = function() {
     }
   });
   
-  // Dismiss popover on click outside
+  // Dismiss popover on click outside or Escape
   if (!QUICK_EDIT._clickWired) {
     QUICK_EDIT._clickWired = true;
     document.addEventListener('click', e => {
       const pop = $('quick-edit-pop');
       if (pop && !pop.classList.contains('hidden') && !e.target.closest('#quick-edit-pop') && !e.target.closest('.rc')) {
         pop.classList.add('hidden');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const pop = $('quick-edit-pop');
+        if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
       }
     });
   }
@@ -32312,10 +32756,10 @@ UI.sw = function(tid) {
             btn.addEventListener('click', () => {
               const rule = S.cfg?.elementRules?.find(r => r.id === btn.dataset.id);
               if (rule) {
+                if (typeof UNDO !== 'undefined') UNDO.push('Disable rule: ' + rule.name);
                 rule.disabled = true;
-                CFG.persist();
-                CFG.load();
-                CFG.rl();
+                CFG.pers();
+                CFG.load(S.cfg);
                 toast(`Disabled: ${rule.name}`, 'info');
               }
               modal.remove();
@@ -32893,6 +33337,7 @@ const HTIP = (() => {
   /* Populate overflow menu with all real views for narrow/mobile viewports */
   function buildMenu() {
     menu.innerHTML = '';
+    const hasDiff = typeof DIFF !== 'undefined' && DIFF.fileA && DIFF.fileB;
     const views = [
       ['split', 'Split'],
       ['gantt', 'Timeline'],
@@ -32903,7 +33348,7 @@ const HTIP = (() => {
       ['graph', 'Graph'],
       ['3d',    '3D View'],
       ['query', 'Query'],
-      ['diff',  'Diff'],
+      ...(hasDiff ? [['diff', 'Diff']] : []),
       null,
       ['cfg',   'Settings'],
       ['hlp',   'Help'],
@@ -32911,6 +33356,7 @@ const HTIP = (() => {
     views.forEach(entry => {
       if (!entry) {
         const sep = document.createElement('div');
+        sep.setAttribute('role', 'separator');
         sep.style.cssText = 'height:1px;background:var(--bdr);margin:4px 0';
         menu.appendChild(sep);
         return;
@@ -32918,6 +33364,8 @@ const HTIP = (() => {
       const [vid, label] = entry;
       const item = document.createElement('button');
       item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      if (S.viewMode === vid) item.setAttribute('aria-current', 'page');
       item.className = 'hdr-overflow-item' + (S.viewMode === vid ? ' active' : '');
       item.style.cssText = 'width:100%;text-align:left;background:none;border:none;color:inherit;cursor:pointer;';
       item.textContent = label;
@@ -33034,7 +33482,11 @@ UI.svm(S.viewMode);
     init() {
       const convert = (root) => {
         root.querySelectorAll('[title]').forEach(node => {
-          if (!node.dataset.tip) node.dataset.tip = node.getAttribute('title');
+          const ttl = node.getAttribute('title');
+          if (!node.dataset.tip) node.dataset.tip = ttl;
+          if ((node.tagName === 'BUTTON' || node.getAttribute('role') === 'button') && !node.hasAttribute('aria-label') && !(node.textContent || '').trim()) {
+            node.setAttribute('aria-label', ttl);
+          }
           node.removeAttribute('title');
         });
       };
@@ -33073,6 +33525,19 @@ UI.svm(S.viewMode);
           clearTimeout(this.timer);
           this.hide();
         }
+      });
+      document.addEventListener('focusin', e => {
+        const target = e.target.closest?.('[data-tip]');
+        if (!target) return;
+        clearTimeout(this.timer);
+        this.show(target, 0, 0);
+      });
+      document.addEventListener('focusout', () => {
+        clearTimeout(this.timer);
+        this.hide();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { clearTimeout(this.timer); this.hide(); }
       });
       document.addEventListener('mousemove', e => {
         if (this.el && this.el.classList.contains('vis')) {
@@ -33250,35 +33715,11 @@ UI.svm(S.viewMode);
     }
   }
 
-  // 4. Keyboard Shortcuts: Ctrl+D, Ctrl+Z, Home, End, PageUp, PageDown
-  const origCfgDel = CFG.del.bind(CFG);
-  CFG.del = function(idx) {
-    if (!S.cfg) return;
-    const r = S.cfg.elementRules[idx];
-    if (r) {
-      CFG._deletedRule = { ...r };
-      CFG._deletedRuleIdx = idx;
-    }
-    origCfgDel(idx);
-  };
-
+  // 4. Keyboard Shortcuts: Ctrl+D, Home, End, PageUp, PageDown
   document.addEventListener('keydown', e => {
     const tag = document.activeElement?.tagName;
     const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (inInput) return;
-
-    // Ctrl+Z Undo rule delete
-    if (e.ctrlKey && e.key === 'z') {
-      if (CFG._deletedRule && $('mm').classList.contains('hidden')) {
-        e.preventDefault();
-        const idx = CFG._deletedRuleIdx;
-        S.cfg.elementRules.splice(idx, 0, CFG._deletedRule);
-        CFG.pers();
-        CFG.rl();
-        toast(`Restored deleted rule: ${CFG._deletedRule.name}`, 'success');
-        CFG._deletedRule = null;
-      }
-    }
 
     // Ctrl+D Duplicate rule
     if (e.ctrlKey && e.key === 'd') {
@@ -33403,14 +33844,17 @@ UI.svm(S.viewMode);
       });
     }
 
-    // '/' shortcut focuses search
-    document.addEventListener('keydown', e => {
-      const tag = document.activeElement?.tagName;
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-        e.preventDefault();
-        searchInput.focus();
-      }
-    });
+    // Mobile search toggle button
+    const mobSearchBtn = $('btn-mob-search-toggle');
+    if (mobSearchBtn) {
+      mobSearchBtn.addEventListener('click', () => {
+        const bar = $('action-bar');
+        if (!bar) return;
+        const open = bar.classList.toggle('mob-search-open');
+        mobSearchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) setTimeout(() => { searchInput.focus(); searchInput.select(); }, 20);
+      });
+    }
   }
 
   // 7. Parse Button State Machine & System Status LED
@@ -33530,11 +33974,11 @@ UI.svm(S.viewMode);
 
     testBtn.addEventListener('click', async () => {
       const url = input.value.trim();
-      if (!url) return toast('Please enter a Webhook URL first.', 'warn');
+      if (!url) return toast('Enter a Webhook URL first.', 'warn');
       toast('Testing JIRA connection...', 'info');
       try {
         await fetch(url, { method: 'POST', body: JSON.stringify({ test: true }), headers: { 'Content-Type': 'application/json' }, mode: 'no-cors' });
-        toast('JIRA Webhook connection test completed.', 'success');
+        toast('Request sent (opaque no-cors response — verify receipt in JIRA).', 'info');
       } catch (e) {
         toast('Connection failed or blocked by CORS.', 'warn');
       }
@@ -33655,17 +34099,28 @@ UI.svm(S.viewMode);
   };
 
   const originalUiHprog = UI.hprog.bind(UI);
-  UI.hprog = function() {
+  UI.hprog = function(status = 'ok') {
     const label = $('prog-l');
-    if (label && !label.innerHTML.includes('✓')) {
-      label.innerHTML += ' <span style="color:var(--green); font-weight:bold; margin-left:6px;">✓</span>';
-    }
     const pct = $('prog-p');
-    if (pct) pct.textContent = '100%';
     const fill = $('prog-f');
-    if (fill) {
-      fill.style.width = '100%';
-      fill.style.background = 'var(--green)';
+    const delay = status === 'error' ? 800 : status === 'abort' ? 500 : 300;
+    if (status === 'error') {
+      if (label && !label.textContent.includes('✕')) label.innerHTML = 'Parse failed <span style="color:var(--red); font-weight:bold; margin-left:6px;">✕</span>';
+      if (pct) pct.textContent = 'Error';
+      if (fill) { fill.style.background = 'var(--red)'; }
+    } else if (status === 'abort') {
+      if (label && !label.textContent.includes('⊘')) label.innerHTML = 'Parse aborted <span style="color:var(--amber); font-weight:bold; margin-left:6px;">⊘</span>';
+      if (pct) pct.textContent = 'Aborted';
+      if (fill) { fill.style.background = 'var(--amber)'; }
+    } else {
+      if (label && !label.innerHTML.includes('✓')) {
+        label.innerHTML += ' <span style="color:var(--green); font-weight:bold; margin-left:6px;">✓</span>';
+      }
+      if (pct) pct.textContent = '100%';
+      if (fill) {
+        fill.style.width = '100%';
+        fill.style.background = 'var(--green)';
+      }
     }
     clearTimeout(UI._hpT2);
     UI._hpT2 = setTimeout(() => {
@@ -33673,7 +34128,7 @@ UI.svm(S.viewMode);
       if (fill) { fill.style.width = '0%'; fill.style.background = ''; }
       const details = $('prog-details');
       if (details) details.textContent = '';
-    }, 300);
+    }, delay);
   };
 
   // 18. Wrap WIZ.test backdrop highlights
@@ -33806,9 +34261,11 @@ UI.svm(S.viewMode);
 
   // 25. Custom overlay for toast system count downs
   const origToast = UTILS.toast;
-  UTILS.toast = function(msg, type='info', d=3200) {
+  UTILS.toast = function(msg, type='info', d) {
+    const dur = d != null ? d : (type === 'error' ? 6500 : 3200);
     const el = document.createElement('div');
     el.className = 'toast t-' + (type==='success'?'ok':type==='error'?'er':type==='warn'?'wa':'in');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
     el.style.position = 'relative';
     el.style.overflow = 'hidden';
     el.style.borderLeftWidth = '3px';
@@ -33822,32 +34279,54 @@ UI.svm(S.viewMode);
     msgSpan.textContent = msg;
     el.appendChild(msgSpan);
 
-    const closeBtn = document.createElement('span');
-    closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'opacity:0.6; font-size:10px; cursor:pointer; flex-shrink:0; padding:2px 4px; border-radius:3px; transition:opacity 0.15s ease;';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toast-x';
+    closeBtn.setAttribute('aria-label', 'Dismiss notification');
+    closeBtn.textContent = '×';
+    closeBtn.style.cssText = 'background:none; border:none; color:inherit; opacity:0.75; font-size:14px; line-height:1; cursor:pointer; flex-shrink:0; padding:2px 5px; border-radius:3px; transition:opacity 0.15s ease;';
     closeBtn.onmouseenter = () => closeBtn.style.opacity = '1';
-    closeBtn.onmouseleave = () => closeBtn.style.opacity = '0.6';
+    closeBtn.onmouseleave = () => closeBtn.style.opacity = '0.75';
     el.appendChild(closeBtn);
     
     const progress = document.createElement('div');
     progress.className = 'toast-progress';
-    progress.style.cssText = `position:absolute; bottom:0; left:0; height:2px; width:100%; background:currentColor; opacity:0.35; transition:width ${d}ms linear;`;
+    progress.style.cssText = `position:absolute; bottom:0; left:0; height:2px; width:100%; background:currentColor; opacity:0.35; transition:width ${dur}ms linear;`;
     el.appendChild(progress);
     
-    el.style.cursor = 'pointer';
-    el.title = 'Click to dismiss';
-    
     let isDismissed = false;
+    let remaining = dur;
+    let startedAt = Date.now();
+    let timer = null;
     const dismissToast = () => {
       if (isDismissed) return;
       isDismissed = true;
+      clearTimeout(timer);
       el.style.opacity = '0';
       el.style.transform = 'translateY(8px) scale(0.96)';
       el.style.transition = 'all 0.18s var(--ease-out)';
       setTimeout(() => el.remove(), 180);
     };
+    const startTimer = () => {
+      startedAt = Date.now();
+      clearTimeout(timer);
+      timer = setTimeout(dismissToast, remaining);
+      progress.style.transition = `width ${remaining}ms linear`;
+      requestAnimationFrame(() => { progress.style.width = '0%'; });
+    };
+    const pauseTimer = () => {
+      clearTimeout(timer);
+      remaining = Math.max(400, remaining - (Date.now() - startedAt));
+      const pct = Math.max(0, Math.min(100, (remaining / dur) * 100));
+      progress.style.transition = 'none';
+      progress.style.width = pct + '%';
+    };
 
-    el.addEventListener('click', dismissToast);
+    closeBtn.addEventListener('click', e => { e.stopPropagation(); dismissToast(); });
+    el.addEventListener('mouseenter', pauseTimer);
+    el.addEventListener('focusin', pauseTimer);
+    el.addEventListener('mouseleave', () => { if (!isDismissed) startTimer(); });
+    el.addEventListener('focusout', () => { if (!isDismissed && !el.contains(document.activeElement)) startTimer(); });
     
     const container = $('toast-r');
     if (container) {
@@ -33857,8 +34336,7 @@ UI.svm(S.viewMode);
       container.appendChild(el);
     }
     
-    requestAnimationFrame(() => { progress.style.width = '0%'; });
-    setTimeout(dismissToast, d);
+    requestAnimationFrame(() => startTimer());
   };
   window.toast = UTILS.toast;
 

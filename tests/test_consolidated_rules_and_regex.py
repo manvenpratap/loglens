@@ -749,15 +749,16 @@ async def test_reset_defaults(blank_page):
         CFG.load({ globalSettings: {}, elementRules: [{ id: 'temp', name: 'Temp' }] });
     }""")
 
-    # Accept the confirm dialog automatically
-    page.on("dialog", lambda dialog: dialog.accept())
-
     await page.evaluate("() => UI.svm('cfg')")
     await page.wait_for_timeout(300)
 
     btn_reset = page.locator('#btn-reset-defaults')
     await expect(btn_reset).to_be_visible()
     await btn_reset.click()
+    # Confirm in-app _llConfirm modal
+    confirm_ok = page.locator('[data-c-act="ok"]')
+    await expect(confirm_ok).to_be_visible()
+    await confirm_ok.click()
     await page.wait_for_timeout(400)
 
     res = await page.evaluate("() => ({ handle: S.cfgHandle, rulesCount: S.cfg?.elementRules?.length })")
