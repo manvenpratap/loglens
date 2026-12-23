@@ -47,7 +47,14 @@
   --cyan-g: oklch(72% 0.11 210 / 0.11);
   /* Layout */
   --sw:322px;--hh:50px;
-  --rounded-sm:6px;--rounded-md:8px;--rounded-lg:14px;--rounded-full:99px;
+  --rounded-xs:3px;--rounded-sm:6px;--rounded-md:8px;--rounded-lg:14px;--rounded-full:99px;
+  --radius-xs:3px;--radius-md:8px;--radius-pill:99px;
+  /* Semantic token aliases */
+  --accent:var(--amber);--accent-dim:var(--amber-d);--amber-hi:oklch(75% 0.16 55);
+  --amber-glow:oklch(67% 0.16 55 / 0.25);--amber-dim:var(--amber-d);
+  --bdr-m:var(--bdr);--bdr-hi:var(--bdr-h);
+  --danger-soft:var(--red-g);--danger-bdr-light:oklch(63.5% 0.18 25 / 0.35);
+  --gray:var(--t3);--sw-c:var(--amber);
   /* Typography — Apple San Francisco (SF Pro / SF Mono) system stack with clean fallback */
   --ui:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", Inter, Geist, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", Inter, Geist, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -79,7 +86,7 @@
 /* ============================================================
    CSS §2 · LIGHT THEME
    ============================================================ */
-[data-theme=light]{
+[data-theme-type=light]{
   color-scheme: light;
   --t0: oklch(18% 0.015 55);
   /* Warm cream — not flat white */
@@ -398,8 +405,7 @@ html,body{
 }
 [data-theme-type=light] .hdr,
 [data-theme-type=dark] .hdr,
-[data-theme=light] .hdr,
-[data-theme=ivory] .hdr,
+[data-theme-type=light] .hdr,
 [data-theme=paper] .hdr,
 [data-theme=blueprint] .hdr,
 [data-theme=midnight] .hdr{
@@ -429,7 +435,7 @@ html,body{
 }
 #btn-theme .th-lbl{
   font-size:12px;color:var(--t2);letter-spacing:.02em;font-weight:600;
-  transition:color .15s;max-width:80px;overflow:hidden;text-overflow:ellipsis;
+  transition:color .15s;white-space:nowrap;
 }
 #btn-theme:hover .th-lbl{color:var(--t1);}
 #btn-theme:hover{background:var(--bg-2);border-color:var(--bdr-h);}
@@ -556,7 +562,7 @@ html,body{
   padding:1px 5px;border-radius:3px;background:var(--bg-3);color:var(--t3);border:1px solid var(--bdr-d);white-space:nowrap;
 }
 .th-desc{
-  font-size:10.5px;color:var(--t4);line-height:1.35;font-family:var(--swatch-font,var(--ui));
+  font-size: 11px;color:var(--t4);line-height:1.35;font-family:var(--swatch-font,var(--ui));
   overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;
 }
 .th-font-preview{
@@ -564,7 +570,7 @@ html,body{
   background:var(--bg-1);border:1px solid var(--bdr-d);border-radius:var(--rounded-sm);
 }
 .th-font-sample{
-  font-family:var(--swatch-font,var(--ui));font-size:10.5px;color:var(--t2);line-height:1.2;
+  font-family:var(--swatch-font,var(--ui));font-size: 11px;color:var(--t2);line-height:1.2;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .th-active-tag{
@@ -1106,7 +1112,7 @@ html,body{
 /* Danger */
 .btn-d{background:var(--red-g);border-color:var(--red);color:var(--red)}
 .btn-d:hover{background:oklch(50% 0.20 25);border-color:oklch(50% 0.20 25);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-[data-theme=light] .btn-d:hover,[data-theme=ivory] .btn-d:hover{background:oklch(46% 0.20 25);border-color:oklch(46% 0.20 25);color:#fff}
+[data-theme-type=light] .btn-d:hover{background:oklch(46% 0.20 25);border-color:oklch(46% 0.20 25);color:#fff}
 /* Ghost */
 .btn-g{
   background:transparent;border-color:transparent;
@@ -1132,7 +1138,7 @@ html,body{
 /* Blue outline */
 .btn-bl{background:var(--blue-g);border-color:rgba(79,158,255,.4);color:var(--blue)}
 .btn-bl:hover{background:var(--blue);color:var(--bg-0);border-color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.25)}
-[data-theme=light] .btn-bl:hover,[data-theme=ivory] .btn-bl:hover{background:oklch(46% 0.18 250);border-color:oklch(46% 0.18 250);color:#fff}
+[data-theme-type=light] .btn-bl:hover{background:oklch(46% 0.18 250);border-color:oklch(46% 0.18 250);color:#fff}
 .btn-sm{padding:4px 9px;font-size: 12px}
 .btn-xs{padding:2px 7px;font-size: 12px}
 
@@ -1158,7 +1164,7 @@ html,body{
 .inp-m{font-family:var(--mono);font-size: 12px}
 textarea.inp{resize:vertical;min-height:54px;line-height:1.6}
 select.inp{cursor:pointer}
-[data-theme=light] .inp,[data-theme=ivory] .inp{
+[data-theme-type=light] .inp{
   background:var(--bg-2);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.07);
 }
@@ -1588,7 +1594,7 @@ summary.ts:hover{
   background:var(--glass);
   border-left-color:var(--bdr-h);
 }
-[data-theme=light] summary.ts:hover,[data-theme=ivory] summary.ts:hover{background:var(--glass)}
+[data-theme-type=light] summary.ts:hover{background:var(--glass)}
 details[open]>summary.ts{
   border-left-color:var(--amber);
   background:var(--amber-d);
@@ -1662,7 +1668,7 @@ details[open]>summary.ts .tchev{transform:rotate(90deg);color:var(--amber)}
   box-shadow:0 0 0 1px rgba(255,255,255,.07), 0 24px 64px -12px rgba(0,0,0,.55), 0 12px 28px -6px rgba(0,0,0,.35);
   animation:modal-rise .26s cubic-bezier(0.16,1,0.3,1);
 }
-[data-theme=light] .modal, [data-theme=ivory] .modal {
+[data-theme-type=light] .modal {
   box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 20px 48px -12px rgba(0,0,0,.18), 0 8px 20px -4px rgba(0,0,0,.08);
 }
 .modal.maximized {
@@ -1983,30 +1989,30 @@ details[open]>summary.ts .tchev{transform:rotate(90deg);color:var(--amber)}
   border-radius:var(--rounded-md);
   font-size:12px;font-weight:500;
   max-width:320px;line-height:1.45;
-  border:1px solid;
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
+  background:var(--bg-3) !important;
+  color:var(--t1);
+  border:1px solid var(--bdr-h);
+  border-left:3px solid var(--amber);
+  box-shadow:var(--shd) !important;
   animation:ti .22s var(--ease-snap),to .3s var(--ease-out) 2.7s forwards;
 }
 .t-ok{
-  background:rgba(48,209,88,.08);
-  border-color:rgba(48,209,88,.25);
+  border-color:color-mix(in srgb, var(--green) 35%, var(--bdr-h));
   border-left-color:var(--green);
   color:var(--green);
 }
 .t-er{
-  background:rgba(255,69,58,.08);
-  border-color:rgba(255,69,58,.25);
+  border-color:color-mix(in srgb, var(--red) 35%, var(--bdr-h));
   border-left-color:var(--red);
   color:var(--red);
 }
 .t-in{
-  background:rgba(79,158,255,.08);
-  border-color:rgba(79,158,255,.25);
+  border-color:color-mix(in srgb, var(--blue) 35%, var(--bdr-h));
   border-left-color:var(--blue);
   color:var(--blue);
 }
 .t-wa{
-  background:rgba(255,214,10,.07);
+  border-color:color-mix(in srgb, var(--yellow) 35%, var(--bdr-h));
   border-color:rgba(255,214,10,.22);
   border-left-color:var(--yellow);
   color:var(--yellow);
@@ -2515,7 +2521,7 @@ body.tree-col-resizing {
   border-radius: var(--rounded-xs) !important;
   color: var(--t1) !important;
   font-family: var(--mono) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   outline: none !important;
   cursor: pointer !important;
   box-sizing: border-box !important;
@@ -2668,8 +2674,7 @@ body.tree-col-resizing {
   z-index: 2;
 }
 [data-theme-type=light] .tree-row.tree-row-selected,
-[data-theme=light] .tree-row.tree-row-selected,
-[data-theme=ivory] .tree-row.tree-row-selected {
+[data-theme-type=light] .tree-row.tree-row-selected {
   background: color-mix(in srgb, var(--blue) 14%, #fff) !important;
   outline: 1px solid var(--blue) !important;
 }
@@ -3077,28 +3082,23 @@ body.tree-col-resizing {
 
 /* Light / Ivory theme specific contrast polish */
 [data-theme-type=light] .tree-row:not([data-thread]):nth-child(even),
-[data-theme=light] .tree-row:not([data-thread]):nth-child(even),
-[data-theme=ivory] .tree-row:not([data-thread]):nth-child(even),
+[data-theme-type=light] .tree-row:not([data-thread]):nth-child(even),
 [data-theme-type=light] .tree-row[data-thread=""]:nth-child(even),
-[data-theme=light] .tree-row[data-thread=""]:nth-child(even),
-[data-theme=ivory] .tree-row[data-thread=""]:nth-child(even) {
+[data-theme-type=light] .tree-row[data-thread=""]:nth-child(even) {
   background: color-mix(in srgb, var(--bg-2) 35%, var(--bg-0)) !important;
 }
 [data-theme-type=light] .tree-row:hover,
-[data-theme=light] .tree-row:hover,
-[data-theme=ivory] .tree-row:hover {
+[data-theme-type=light] .tree-row:hover {
   background: color-mix(in srgb, var(--amber) 10%, var(--thr-bg, var(--bg-1))) !important;
 }
 [data-theme-type=light] .tree-payload-preview,
-[data-theme=light] .tree-payload-preview,
-[data-theme=ivory] .tree-payload-preview {
+[data-theme-type=light] .tree-payload-preview {
   background: rgba(0, 0, 0, 0.03) !important;
   border-color: rgba(0, 0, 0, 0.08) !important;
   color: var(--t2) !important;
 }
 [data-theme-type=light] .tree-sparkbar,
-[data-theme=light] .tree-sparkbar,
-[data-theme=ivory] .tree-sparkbar {
+[data-theme-type=light] .tree-sparkbar {
   background: rgba(0, 0, 0, 0.08) !important;
 }
 .stats-row:hover {
@@ -3319,7 +3319,7 @@ button:focus-visible,.stab:focus-visible,.vt:focus-visible,
   animation:modal-rise .24s cubic-bezier(0.16,1,0.3,1);
   display:flex;flex-direction:column;
 }
-[data-theme=light] .cmd-box, [data-theme=ivory] .cmd-box {
+[data-theme-type=light] .cmd-box {
   box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 20px 48px rgba(0,0,0,.2);
 }
 .cmd-search-row{
@@ -3457,11 +3457,11 @@ button:focus-visible,.stab:focus-visible,.vt:focus-visible,
   border-color:var(--amber) !important;background:var(--amber-d) !important;
   transform:scale(1.01);
 }
-[data-theme=light] .emp-drop-zone,[data-theme=ivory] .emp-drop-zone{
+[data-theme-type=light] .emp-drop-zone{
   background:var(--bg-0) !important;border-color:var(--bdr) !important;
 }
-[data-theme=light] .emp-drop-zone:hover,[data-theme=ivory] .emp-drop-zone:hover,
-[data-theme=light] .emp-drop-zone.drag-over,[data-theme=ivory] .emp-drop-zone.drag-over{
+[data-theme-type=light] .emp-drop-zone:hover,
+[data-theme-type=light] .emp-drop-zone.drag-over{
   border-color:var(--amber) !important;background:var(--amber-d) !important;
 }
 .emp-drop-icon{
@@ -3756,7 +3756,7 @@ mark.hl{
 
 .stats-th-sortable{cursor:pointer;user-select:none;transition:color .12s,background .12s;white-space:nowrap;}
 .stats-th-sortable:hover{color:var(--t0);background:var(--bdr-d);}
-.stats-sort-arrow{display:inline-block;margin-left:4px;font-size:10px;opacity:.8;}
+.stats-sort-arrow{display:inline-block;margin-left:4px;font-size: 11px;opacity:.8;}
 
 .stats-dist-bar-wrap{width:100%;max-width:90px;height:4px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-top:4px;}
 .stats-dist-bar-fill{height:100%;border-radius:2px;transition:width .2s;}
@@ -3927,10 +3927,10 @@ mark.hl{
 
 .lql-toolbar-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:6px 0;font-size:12px;color:var(--t3);font-family:var(--mono);}
 .lql-actions-cell{display:flex;gap:4px;align-items:center;justify-content:center;}
-.lql-actions-cell .btn{padding:2px 6px;font-size:10px;border-radius:var(--rounded-sm);background:var(--bg-1);border:1px solid var(--bdr);color:var(--t2);transition:all .12s;}
+.lql-actions-cell .btn{padding:2px 6px;font-size: 11px;border-radius:var(--rounded-sm);background:var(--bg-1);border:1px solid var(--bdr);color:var(--t2);transition:all .12s;}
 .lql-actions-cell .btn:hover{background:var(--bg-3);border-color:var(--bdr-hi);color:var(--t0);}
 
-.lql-sort-arrow{display:inline-block;margin-left:4px;font-size:10px;opacity:.8;}
+.lql-sort-arrow{display:inline-block;margin-left:4px;font-size: 11px;opacity:.8;}
 
 /* ============================================================
    CSS §26 · REGEX EXPLAINER BREAKDOWN & QUICK EDIT
@@ -4589,7 +4589,7 @@ mark.hl{
   padding-right: 8px;
 }
 .trace-slowest-hint {
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--mono);
   color: var(--t3);
   margin-top: 2px;
@@ -5021,15 +5021,19 @@ body.focus-mode #res {
 }
 
 /* ── 480px: ultra-compact mobile ── */
+@media (max-width: 768px) {
+  .hdr .vtabs, .hdr .vtabs.on { display: none !important; }
+}
 @media (max-width: 480px) {
   .logo-ico { display: none }
   .hdr-slot-badges { display: none }
 
-  .btn-exp-menu span:last-child { display: none }  /* hide "Export" text */
-  .vtabs { display: none }  /* hide view tabs on tiny screens */
-
-  /* View selector falls back to a select dropdown added via JS */
-  .vt-select { display: block !important }
+  #btn-exp-menu .hdr-exp-label { display: none }  /* hide "Export" text */
+  .vtabs, .hdr .vtabs.on { display: none !important }  /* hide view tabs on tiny screens; exposed in ⋯ menu */
+  .hdr-slot-actions { gap: 4px }
+  #hdr-search-container { display: none !important }
+  #theme-lbl { display: none }
+  #toast-r { bottom: 62px !important; right: 10px !important; left: 10px !important; align-items: stretch !important; }
 }
 
 /* ── Focus-visible ring (Step 6 a11y) ── */
@@ -5279,7 +5283,7 @@ body.focus-mode #res {
 }
 
 /* Light Theme Variables Adaptation */
-[data-theme="light"] {
+[data-theme-type=light] {
   --bg-overlay: rgba(246, 248, 250, 0.72);
   --bg-2: #f6f8fa;
   --bg-3: #eaeef2;
@@ -5417,7 +5421,7 @@ body.focus-mode #res {
   --graph-link-active: #f59e0b;
   --graph-link-arrow: #94a3b8;
 }
-[data-theme="light"] {
+[data-theme-type=light] {
   --graph-link: rgba(70, 80, 100, 0.55);
   --graph-link-cross: #dc2626;
   --graph-link-active: #d97706;
@@ -5704,7 +5708,7 @@ body.focus-mode #res {
 }
 
 .swim-kpi-pill {
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--mono);
   font-weight: 600;
   padding: 1px 5px;
@@ -5815,8 +5819,7 @@ body.focus-mode #res {
   line-height: 1;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-[data-theme="light"] .swim-bar-label,
-[data-theme="ivory"] .swim-bar-label {
+[data-theme-type=light] .swim-bar-label {
   color: rgba(0, 0, 0, 0.88);
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
 }
@@ -5867,7 +5870,7 @@ body.focus-mode #res {
   color: var(--amber);
   border: 1px solid var(--amber);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   padding: 1px 6px;
   border-radius: var(--rounded-full);
@@ -5937,7 +5940,7 @@ body.focus-mode #res {
   margin-top: 6px;
   padding-top: 5px;
   border-top: 1px dashed var(--bdr-d);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--amber);
   display: flex;
   align-items: center;
@@ -6195,6 +6198,9 @@ body.focus-mode #res {
 
 /* Toast rack */
 #toast-r { bottom: 20px !important; right: 20px !important; gap: 8px !important; pointer-events: none !important; }
+@media (max-width: 480px) {
+  #toast-r { bottom: 62px !important; left: 10px !important; right: 10px !important; align-items: stretch !important; }
+}
 #toast-r .toast { pointer-events: auto !important; cursor: pointer; user-select: none; transition: transform 0.15s ease, opacity 0.15s ease; }
 #toast-r .toast:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.45); }
 #toast-r .toast:active { transform: scale(0.98); }
@@ -6273,14 +6279,13 @@ textarea.inp { line-height: 1.55 !important; }
 /* ── 4. COLOR AND CONTRAST ────────────────────────────────────── */
 
 /* Light theme: darken --t4 caption to meet WCAG 4.5:1 */
-[data-theme=light] { --t4: oklch(44% 0.01 55) !important; }
+[data-theme-type=light] { --t4: oklch(44% 0.01 55) !important; }
 [data-theme=ivory] { --t4: oklch(44% 0.012 55) !important; }
 [data-theme=paper] { --t4: oklch(42% 0.012 60) !important; }
 [data-theme=blueprint] { --t4: oklch(46% 0.025 235) !important; }
 /* Light themes header: solid developer console bar */
 [data-theme-type=light] .hdr,
-[data-theme=light] .hdr,
-[data-theme=ivory] .hdr {
+[data-theme-type=light] .hdr {
   background: var(--bg-1) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -6639,9 +6644,9 @@ input:disabled, select:disabled, textarea:disabled, button:disabled {
 }
 
 /* Apple HIG Form Inputs & Focus Rings */
-[data-theme=light] .inp:focus,
-[data-theme=light] textarea.inp:focus,
-[data-theme=light] select.inp:focus {
+[data-theme-type=light] .inp:focus,
+[data-theme-type=light] textarea.inp:focus,
+[data-theme-type=light] select.inp:focus {
   border-color: var(--amber) !important;
   box-shadow: 0 0 0 3px var(--amber-g), inset 0 1px 2px rgba(0,0,0,.02) !important;
 }
@@ -6683,7 +6688,7 @@ input[type="checkbox"]:active {
   border: 1px solid var(--bdr-h) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
 }
-[data-theme=light] .graph-hud-toolbar > div, [data-theme=light] #graph-hover-card, [data-theme=light] #ld3-overlay, [data-theme=light] .quick-edit-pop,
+[data-theme-type=light] .graph-hud-toolbar > div, [data-theme-type=light] #graph-hover-card, [data-theme-type=light] #ld3-overlay, [data-theme-type=light] .quick-edit-pop,
 [data-theme=ivory] .graph-hud-toolbar > div, [data-theme=ivory] #graph-hover-card, [data-theme=ivory] #ld3-overlay, [data-theme=ivory] .quick-edit-pop {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04) !important;
 }
@@ -6693,7 +6698,7 @@ input[type="checkbox"]:active {
   border-left: 1px solid var(--bdr) !important;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25) !important;
 }
-[data-theme=light] .inspector, [data-theme=ivory] .inspector {
+[data-theme-type=light] .inspector {
   box-shadow: -6px 0 20px rgba(0, 0, 0, 0.06) !important;
 }
 .ins-hdr {
@@ -6728,10 +6733,10 @@ input[type="checkbox"]:active {
   border-color: var(--bdr-h) !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
 }
-[data-theme=light] .trace-metric-card, [data-theme=ivory] .trace-metric-card {
+[data-theme-type=light] .trace-metric-card {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
-[data-theme=light] .trace-metric-card:hover, [data-theme=ivory] .trace-metric-card:hover {
+[data-theme-type=light] .trace-metric-card:hover {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
 }
 .trace-metric-val {
@@ -6780,7 +6785,7 @@ input[type="checkbox"]:active {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
   border: 1px solid var(--bdr) !important;
 }
-[data-theme=light] .stats-panel-card, [data-theme=ivory] .stats-panel-card {
+[data-theme-type=light] .stats-panel-card {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 .sp-title {
@@ -7616,7 +7621,7 @@ label[for="watch-auto-reload"] {
   animation: fade-down-in 0.15s var(--ease-snap) !important;
 }
 [data-theme=ivory] .analysis-menu,
-[data-theme=light] .analysis-menu {
+[data-theme-type=light] .analysis-menu {
   box-shadow: 0 14px 32px -6px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06) !important;
 }
 .analysis-dropdown.open .analysis-menu {
@@ -7768,7 +7773,7 @@ label[for="watch-auto-reload"] {
   border-color: var(--amber) !important;
   background: var(--amber-d) !important;
 }
-[data-theme=light] .emp-drop-zone,[data-theme=ivory] .emp-drop-zone {
+[data-theme-type=light] .emp-drop-zone {
   background: var(--bg-0) !important;
   border-color: var(--bdr) !important;
 }
@@ -7847,13 +7852,13 @@ label[for="watch-auto-reload"] {
   transform: scale(0.94) !important;
   background: var(--bg-2) !important;
 }
-[data-theme=light] #btn-mx, [data-theme=light] #btn-shc, [data-theme=light] #btn-ann-close, [data-theme=light] #btn-ins-close, [data-theme=light] #od-close,
+[data-theme-type=light] #btn-mx, [data-theme-type=light] #btn-shc, [data-theme-type=light] #btn-ann-close, [data-theme-type=light] #btn-ins-close, [data-theme-type=light] #od-close,
 [data-theme=ivory] #btn-mx, [data-theme=ivory] #btn-shc, [data-theme=ivory] #btn-ann-close, [data-theme=ivory] #btn-ins-close, [data-theme=ivory] #od-close {
   background: rgba(0,0,0,0.05) !important;
   border-color: rgba(0,0,0,0.08) !important;
   color: var(--t2) !important;
 }
-[data-theme=light] #btn-mx:hover, [data-theme=light] #btn-shc:hover, [data-theme=light] #btn-ann-close:hover, [data-theme=light] #btn-ins-close:hover, [data-theme=light] #od-close:hover,
+[data-theme-type=light] #btn-mx:hover, [data-theme-type=light] #btn-shc:hover, [data-theme-type=light] #btn-ann-close:hover, [data-theme-type=light] #btn-ins-close:hover, [data-theme-type=light] #od-close:hover,
 [data-theme=ivory] #btn-mx:hover, [data-theme=ivory] #btn-shc:hover, [data-theme=ivory] #btn-ann-close:hover, [data-theme=ivory] #btn-ins-close:hover, [data-theme=ivory] #od-close:hover {
   background: rgba(0,0,0,0.1) !important;
   color: var(--t0) !important;
@@ -8065,7 +8070,7 @@ label[for="watch-auto-reload"] {
   font-weight: 600 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
 }
-[data-theme=light] .hlp-tab.active, [data-theme=ivory] .hlp-tab.active {
+[data-theme-type=light] .hlp-tab.active {
   background: #ffffff !important;
   color: var(--t0) !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
@@ -8512,7 +8517,7 @@ label[for="watch-auto-reload"] {
 /* Remove GitHub-gray hex overrides from overhaul block.
    Restore warm OKLCH cream system by asserting the light token values
    with higher specificity than the overhaul block. */
-[data-theme="light"] {
+[data-theme-type=light] {
   --bg-2: oklch(94% 0.012 55) !important;
   --bg-3: oklch(91% 0.015 55) !important;
   --bg-4: oklch(86% 0.018 55) !important;
@@ -8648,7 +8653,7 @@ label[for="watch-auto-reload"] {
   box-shadow: none !important;
   z-index: 0 !important;
 }
-[data-theme=light] #sb-tabs-pill,[data-theme=ivory] #sb-tabs-pill {
+[data-theme-type=light] #sb-tabs-pill {
   background: var(--bg-0) !important;
   border-color: var(--bdr) !important;
 }
@@ -9017,12 +9022,18 @@ label[for="watch-auto-reload"] {
   border: none !important;
   padding: 0 !important;
 }
-.ftr #hdr-fs, .ftr #hdr-cfg, .ftr #hdr-file {
+.ftr #hdr-cfg, .ftr #hdr-file {
   cursor: pointer;
   transition: color 0.15s;
 }
-.ftr #hdr-fs:hover, .ftr #hdr-cfg:hover, .ftr #hdr-file:hover {
+.ftr #hdr-cfg:hover, .ftr #hdr-file:hover {
   color: var(--t1);
+}
+.ftr #hdr-file {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* Action bar below header */
 .action-bar {
@@ -9114,10 +9125,10 @@ label[for="watch-auto-reload"] {
   border-color: var(--bdr-h);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
 }
-[data-theme=light] .dashboard-card, [data-theme=ivory] .dashboard-card {
+[data-theme-type=light] .dashboard-card {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
-[data-theme=light] .dashboard-card:hover, [data-theme=ivory] .dashboard-card:hover {
+[data-theme-type=light] .dashboard-card:hover {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 .dashboard-card-title {
@@ -9154,9 +9165,9 @@ h1, h2, h3, h4, .m-title, .emp-guide-title, .onb-title {
 [data-theme-type="light"] .g-bar,
 [data-theme-type="light"] .g-bl,
 [data-theme-type="light"] .swim-bar-label,
-[data-theme="light"] .g-bar,
-[data-theme="light"] .g-bl,
-[data-theme="light"] .swim-bar-label,
+[data-theme-type=light] .g-bar,
+[data-theme-type=light] .g-bl,
+[data-theme-type=light] .swim-bar-label,
 [data-theme="ivory"] .g-bar,
 [data-theme="ivory"] .g-bl,
 [data-theme="ivory"] .swim-bar-label,
@@ -9173,19 +9184,45 @@ h1, h2, h3, h4, .m-title, .emp-guide-title, .onb-title {
 [data-theme="ivory"] .g-bar.g-critical::after {
   color: #ffffff !important;
 }
-/* Desktop Split toolbar fits cleanly inside 50/50 pane at 1440px */
+/* Desktop Split toolbars stay height-locked so Gantt row 0 & Tree row 0 always align */
 .res-split .tree-toolbar,
 .res-split .g-toolbar {
-  height: auto !important;
-  min-height: 36px !important;
-  flex-wrap: wrap !important;
-  overflow: visible !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
   gap: 4px;
-  row-gap: 4px;
-  padding: 5px 10px !important;
+  padding: 4px 8px !important;
+}
+.res-split .tree-toolbar .btn-xs {
+  padding: 2px 5px !important;
+  font-size: 11px !important;
+  margin-left: 0 !important;
+}
+.res-split .tree-toolbar .tree-depth-group {
+  margin-left: 2px !important;
+}
+.res-split .tree-toolbar .tree-depth-btn {
+  padding: 1px 4px !important;
+  font-size: 11px !important;
+}
+.res-split .tree-toolbar .tree-crit-toggle {
+  margin-left: 2px !important;
+  font-size: 11px !important;
+}
+.res-split .tree-toolbar #tree-badge-count {
+  display: none !important;
+}
+.res-split .tree-toolbar::-webkit-scrollbar,
+.res-split .g-toolbar::-webkit-scrollbar {
+  display: none;
 }
 .res-split .tree-toolbar-right {
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
   gap: 4px !important;
 }
 /* Semantic button resets for Traces interactive cards & chips */
@@ -9227,7 +9264,7 @@ button.trace-metric-card, button.trace-chip {
   .res-split .g-trk {
     min-width: 360px !important;
   }
-  .hdr-search-kbd { display: none !important; }
+  .hdr-search-shortcut { display: none !important; }
   .ftr {
     flex-wrap: wrap;
     height: auto !important;
@@ -9248,7 +9285,7 @@ button.trace-metric-card, button.trace-chip {
 }
 @media (max-width: 480px) {
   .hdr-search-wrap, #hdr-search-container {
-    min-width: 96px;
+    min-width: 0;
   }
   .hdr .btn, .hdr .vt {
     padding-left: 8px;
@@ -9318,11 +9355,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <span>Split</span>
       </div>
       <div class="vt" data-v="gantt" role="tab" tabindex="0" data-tip="Interactive Gantt Timeline View (Alt+2 / 2)" title="Interactive Gantt Timeline View (Alt+2 / 2)">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="3" rx="1"/><rect x="7" y="10.5" width="14" height="3" rx="1"/><rect x="4" y="16" width="10" height="3" rx="1"/></svg></span>
         <span>Timeline</span>
       </div>
       <div class="vt" data-v="tree" role="tab" tabindex="0" data-tip="Execution Tree View (Alt+3 / 3)" title="Execution Tree View (Alt+3 / 3)">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
         <span>Tree</span>
       </div>
       <div class="vt" data-v="trace" role="tab" tabindex="0" data-tip="Trace Explorer View (Alt+4 / 4)" title="Trace Explorer View (Alt+4 / 4)">
@@ -9400,7 +9437,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div class="exp-wrap">
         <button class="btn btn-g btn-sm" id="btn-exp-menu" title="Export options" aria-label="Export options" aria-haspopup="true" disabled>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-          Export <span class="hdr-exp-caret" aria-hidden="true">▾</span>
+          <span class="hdr-exp-label">Export</span> <span class="hdr-exp-caret" aria-hidden="true">▾</span>
         </button>
         <div class="exp-menu" id="exp-menu" role="menu">
           <div class="exp-mi" data-exp="csv" role="menuitem"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span> CSV: All Events</div>
@@ -9419,7 +9456,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div id="theme-picker-wrap">
         <button class="btn btn-g btn-sm" id="btn-theme" title="Change theme" aria-label="Change application theme" aria-haspopup="true">
           <span class="th-dot" id="theme-dot"></span>
-          <span class="th-lbl" id="theme-lbl">Dark</span>
+          <span class="th-lbl" id="theme-lbl">Theme</span>
           <span style="font-size: 12px;color:var(--t4);margin-left:1px;" aria-hidden="true">▾</span>
         </button>
         <div id="theme-picker-menu" role="listbox" aria-label="Choose theme"></div>
@@ -9937,7 +9974,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div class="hlp-sec active" id="hlp-guide" role="tabpanel">
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span></span> Zero-Dependency &amp; Client-Side Privacy Model</div>
+          <div class="hlp-card-title">Zero-Dependency &amp; Client-Side Privacy Model</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             LogLens is an offline-capable, high-performance log analyzer and distributed execution reconstructor that runs <strong style="color:var(--t0)">100% inside your browser</strong>.
             All log parsing, regex tokenization, tree synthesis, duration calculations, and telemetry graphing happen locally inside an isolated <strong style="color:var(--t1)">Web Worker</strong> thread.
@@ -9986,7 +10023,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span></span> Hotspot Badges &amp; Bottleneck Identification</div>
+          <div class="hlp-card-title">Hotspot Badges &amp; Bottleneck Identification</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             Every node in the Execution Tree displays a relative percentage badge (e.g. <span class="hb hr-" style="font-size:11px;">↑↑80%</span>) indicating the proportion of its parent span's total elapsed duration consumed by that single operation.
             Badge color dynamically escalates to highlight true production bottlenecks:
@@ -10028,7 +10065,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span></span> End-to-End Workflow Walkthrough</div>
+          <div class="hlp-card-title">End-to-End Workflow Walkthrough</div>
           <div class="hlp-step">
             <div class="hlp-step-num">1</div>
             <div><strong style="color:var(--t0)">Ingest Log Data</strong>: Drag-and-drop your log file onto the drop zone, browse from disk, connect to a live WebSocket streaming URL, or load the built-in sample demo.</div>
@@ -10078,7 +10115,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
               <tr><td><code>Active Trace Pill</code></td><td>Header Center</td><td>Displays currently filtered distributed trace ID with an active clear button (<code>✕</code>) to return to global multi-thread view.</td></tr>
               <tr><td><code>SLA Breach Badge</code></td><td>Header Center</td><td>Counter displaying total SLA violations. Clicking immediately filters active views to display only breached events.</td></tr>
               <tr><td><code>Anomaly Badge</code></td><td>Header Center</td><td>Counter displaying statistical outlier events whose duration exceeded the baseline multiplier.</td></tr>
-              <tr><td><code>Theme Toggle (Alt+T)</code></td><td>Header Right</td><td>Toggles between Dark, Light, and Ivory visual appearance palettes.</td></tr>
+              <tr><td><code>Theme Toggle (Alt+T)</code></td><td>Header Right</td><td>Cycles 5 themes: Obsidian, Midnight, Ivory Warm, Paper Craft, and Blueprint.</td></tr>
               <tr><td><code>Focus Mode (F)</code></td><td>Header Right</td><td>Maximizes visualization canvas by collapsing all sidebars, toolbars, and extraneous UI elements.</td></tr>
               <tr><td><code>Export Menu (⌘⇧E)</code></td><td>Header Right</td><td>Opens export modal for generating SVG diagrams, PNG screenshots, standalone HTML reports, JSON data, and CSV tables.</td></tr>
               <tr><td><code>Settings (Alt+8)</code></td><td>Header Right</td><td>Opens the comprehensive Settings &amp; Rules configuration panel.</td></tr>
@@ -10188,7 +10225,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🔍</span> Event Inspector Drawer (#inspector)</div>
+          <div class="hlp-card-title">Event Inspector Drawer (#event-inspector)</div>
           <table class="hlp-table">
             <thead><tr><th style="width:160px;">Section / Field</th><th style="width:100px;">Location</th><th>Information Provided</th></tr></thead>
             <tbody>
@@ -10212,18 +10249,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <table class="hlp-table">
             <thead><tr><th style="width:180px;">Setting Name</th><th style="width:120px;">Element ID</th><th>Default &amp; Operational Effect</th></tr></thead>
             <tbody>
-              <tr><td><code>Global Timestamp Regex</code></td><td><code>#ts-rx</code></td><td>Default ISO/log pattern. Fallback timestamp extractor used when a rule lacks its own timestamp capture group.</td></tr>
+              <tr><td><code>Global Timestamp Regex</code></td><td><code>#gs-ts</code></td><td>Default ISO/log pattern. Fallback timestamp extractor used when a rule lacks its own timestamp capture group.</td></tr>
               <tr><td><code>IndexedDB Cache</code></td><td>Checkbox</td><td>Enabled. Caches parsed log trees locally so large files load instantly on subsequent visits without re-parsing.</td></tr>
-              <tr><td><code>Web Worker Processing</code></td><td>Checkbox</td><td>Enabled. Offloads log tokenization to a dedicated background worker to keep the UI thread completely fluid.</td></tr>
               <tr><td><code>Monospace Font Engine</code></td><td><code>#pref-mono-font</code></td><td>System Default. Switches <code>--mono</code> font across timestamps, traces, and code viewers to JetBrains Mono, Fira Code, SF Mono, or Consolas.</td></tr>
               <tr><td><code>Tree Spine Guides</code></td><td><code>#pref-tree-guides</code></td><td>Enabled. Displays continuous vertical connector lines connecting parent and child branches in the execution tree.</td></tr>
-              <tr><td><code>Rounded Gantt Bars</code></td><td><code>#pref-gantt-rounded</code></td><td>Enabled. Toggles between sleek modern capsule bars and crisp industrial rectangular timeline bars.</td></tr>
+              <tr><td><code>Rounded Gantt Bars</code></td><td><code>#pref-gantt-rounded</code></td><td>Disabled. Toggles between sleek modern capsule bars and crisp industrial rectangular timeline bars.</td></tr>
               <tr><td><code>High Contrast Mode</code></td><td><code>#pref-high-contrast</code></td><td>Disabled. Elevates visual border demarcations and contrast ratios for accessibility and outdoor screens.</td></tr>
-              <tr><td><code>Global SLA Threshold</code></td><td><code>#pref-global-sla</code></td><td><code>1000ms</code>. Fallback duration SLA threshold applied to any <code>push</code> rule that does not specify an explicit limit.</td></tr>
+              <tr><td><code>Global SLA Threshold</code></td><td><code>#pref-global-sla</code></td><td><code>2000ms</code>. Fallback duration SLA threshold applied to any <code>push</code> rule that does not specify an explicit limit.</td></tr>
               <tr><td><code>Degradation Warning</code></td><td><code>#pref-sla-warn</code></td><td><code>80%</code>. Percentage of SLA threshold at which spans display amber warning alerts before breaching.</td></tr>
               <tr><td><code>Outlier Anomaly Multiplier</code></td><td><code>#pref-outlier-mult</code></td><td><code>3.0×</code>. Statistical multiplier over mean duration required to classify an execution as an anomaly.</td></tr>
               <tr><td><code>Breached Span Pulse</code></td><td><code>#pref-sla-pulse</code></td><td>Enabled. Displays a rhythmic glowing pulse animation on breached timeline bars and tree badges.</td></tr>
-              <tr><td><code>Unparsed Lines Card</code></td><td><code>#unparsed-card</code></td><td>Telemetry diagnostic card showing count of unmatched lines with one-click automatic rule synthesizer.</td></tr>
+              <tr><td><code>Unparsed Lines Analyzer</code></td><td><code>#btn-analyze-unparsed</code></td><td>Diagnostic view showing unmatched lines in <code>#unparsed-results</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -10438,11 +10474,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🔎</span> The Unparsed Lines Analyzer &amp; Auto-Synthesizer</div>
+          <div class="hlp-card-title">The Unparsed Lines Analyzer</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
-            Located in Settings under <strong style="color:var(--t0)">Unparsed Lines Analyzer</strong> (<code>#unparsed-card</code>).
-            Scans your parsed dataset for any log lines that failed to match any configured rule.
-            Clicking any unparsed cluster allows you to click <strong style="color:var(--amber)">Generate Rule from Unparsed</strong> to automatically synthesize an optimal regular expression and add it to your rules list with one click.
+            Located in Settings under <strong style="color:var(--t0)">Unparsed Lines Analyzer</strong> (<code>#btn-analyze-unparsed</code>).
+            Scans your parsed dataset for any log lines that failed to match any configured rule and lists them in <code>#unparsed-results</code> so you can refine or add custom rules.
           </div>
         </div>
 
@@ -10462,7 +10497,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       <div class="hlp-sec" id="hlp-capture" role="tabpanel">
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span></span> Reserved Capture Group Mappings</div>
+          <div class="hlp-card-title">Reserved Capture Group Mappings</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             In the Rule Editor, map regex capture groups (1, 2, 3…) to these reserved field names. LogLens extracts and indexes only the fields you map:
           </div>
@@ -10558,7 +10593,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span></span> Production Query Recipes (Click Any Query to Run)</div>
+          <div class="hlp-card-title">Production Query Recipes (Click Any Query to Run)</div>
 
           <div class="lql-ex" data-lql="SELECT elementName, duration, thread FROM events ORDER BY duration DESC LIMIT 10">
             <span class="lql-kw">SELECT</span> elementName, duration, thread<br>
@@ -10619,7 +10654,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘K</span><span class="kbd">Ctrl+K</span></div><div class="kb-desc">Open Command Palette (quick search across commands and views)</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">⌘O</span><span class="kbd">Ctrl+O</span></div><div class="kb-desc">Open Log File (file picker dialog)</div></div>
-            <div class="kb-row"><div class="kb-keys"><span class="kbd">Alt+T</span></div><div class="kb-desc">Toggle Theme (Dark ↔ Light ↔ Ivory)</div></div>
+            <div class="kb-row"><div class="kb-keys"><span class="kbd">Alt+T</span></div><div class="kb-desc">Cycle Theme (Obsidian, Midnight, Ivory Warm, Paper Craft, Blueprint)</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">F</span></div><div class="kb-desc">Toggle Focus Mode (maximize canvas space)</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">Esc</span></div><div class="kb-desc">Close active modal, Inspector drawer, or clear search filter</div></div>
             <div class="kb-row"><div class="kb-keys"><span class="kbd">/</span></div><div class="kb-desc">Focus Global Search input</div></div>
@@ -10730,13 +10765,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
         <div class="emp-drop-title">Drop log file here</div>
-        <div class="emp-drop-sub">Drag &amp; drop a <code>.log</code>, <code>.txt</code>, or <code>.gz</code> file — 100% private, parsed locally in your browser.</div>
+        <div class="emp-drop-sub">Drag &amp; drop a <code>.log</code>, <code>.txt</code>, <code>.out</code>, <code>.gz</code>, <code>.jsonl</code>, <code>.csv</code>, or <code>.trace</code> file — 100% private, parsed locally in your browser.</div>
         <div class="emp-actions">
           <button class="btn btn-p" onclick="UI.chooseAndParseLog()" type="button" title="Select a local log file from your disk">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             Select Log File
           </button>
-          <button class="btn btn-g" onclick="ONBOARD.loadDemo()" type="button" title="Parse and render the built-in Spring Boot demo log">
+          <button class="btn btn-g" id="btn-emp-demo" onclick="ONBOARD.loadDemo(this)" type="button" title="Parse and render the built-in Spring Boot demo log">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Load Demo Log
           </button>
@@ -10767,7 +10802,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
     <div class="ins-body" id="ins-body-content">
       <div style="color:var(--t4); font-size: 12px; text-align:center; margin-top:24px; font-family:var(--ui);">
-        Select an event in Gantt, Tree, or Swimlane view to inspect details.
+        Select an event in Timeline or Tree view to inspect details.
       </div>
     </div>
   </aside>
@@ -10776,17 +10811,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 <!-- ================================================================ FOOTER -->
 <footer class="ftr">
   <div class="ftr-left">
-    <span class="badge system-status" id="sys-status" title="System Status"><span class="status-dot"></span><span class="status-txt">SYS_STATUS // IDLE</span></span>
+    <span class="badge system-status" id="sys-status" title="System Status"><span class="status-dot"></span><span class="status-txt">Ready</span></span>
   </div>
   <div class="ftr-right">
-    <span class="badge b-gray" id="hdr-fs" title="File System Access API">FS API</span>
+    <span class="badge b-gray" id="hdr-fs" title="Browser file access mode">Local files</span>
     <span class="badge b-gray" id="hdr-cfg" title="Loaded configuration">No Config</span>
     <span class="badge b-gray" id="hdr-file" title="Loaded log file">No File</span>
   </div>
 </footer>
 
 <!-- ================================================================ RULE MODAL -->
-<div class="mm hidden" id="mm">
+<div class="mm hidden" id="mm" role="dialog" aria-modal="true" aria-label="Rule Editor">
 <div class="modal" id="rule-modal">
   <div class="m-hdr">
     <div class="m-title" id="m-ttl">Add Rule</div>
@@ -11148,36 +11183,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 </div>
 
 <!-- ================================================================ ANNOTATION MODAL -->
-<div class="mm hidden" id="ann-modal">
-<div class="modal" style="max-width:500px;">
-  <div class="m-hdr">
-    <div class="m-title" id="ann-m-ttl"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span> Edit Annotation</div>
-    <button class="btn btn-g btn-sm" id="btn-ann-close" aria-label="Close notes dialog">✕</button>
-  </div>
-  <div class="m-body">
-    <div class="f">
-      <div class="fl" id="ann-node-info" style="font-weight:bold;margin-bottom:8px;color:var(--t2);">Node Name</div>
-      <textarea class="inp" id="ann-text" rows="8" placeholder="Write markdown note here... (supports **bold**, *italic*, `code`, - bullets, # headers, and [links](url))" style="font-family:var(--mono);font-size: 12px;line-height:1.4;"></textarea>
-    </div>
-    <div class="f">
-      <div class="fl" style="font-size: 12px;color:var(--t3);margin-top:8px;">Live Preview</div>
-      <div id="ann-preview" style="background:var(--bg-1);border:1px solid var(--bdr);border-radius:var(--rounded-sm);padding:10px;min-height:60px;font-size: 12px;line-height:1.4;overflow-y:auto;max-height:150px;color:var(--t2);word-break:break-word;"></div>
-    </div>
-  </div>
-  <div class="m-ftr">
-    <button class="btn" id="btn-ann-cancel">Cancel</button>
-    <button class="btn btn-p" id="btn-ann-save"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Save Note</button>
-  </div>
-</div>
-</div>
+<div class="mm hidden" id="ann-modal" role="dialog" aria-modal="true" aria-label="Annotations"></div>
 
 <!-- ================================================================ LOG4J SHEET -->
-<div class="sh-ov hidden" id="sh-ov">
+<div class="sh-ov hidden" id="sh-ov" role="dialog" aria-modal="true" aria-label="Log4j and Logback Patterns">
 <div class="sheet">
   <div class="sh-hdr">
     <span>📄</span>
     <div class="sh-ttl" id="sh-ttl">Log4j / Logback Patterns</div>
-    <button class="btn btn-g btn-sm" id="btn-shc" aria-label="Close shortcuts dialog">✕</button>
+    <button class="btn btn-g btn-sm" id="btn-shc" aria-label="Close Log4j patterns dialog">✕</button>
   </div>
   <div class="sh-bd" id="sh-bd"></div>
   <div class="sh-ft">
@@ -11191,7 +11205,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 <div id="app-tooltip" role="tooltip" aria-hidden="true"></div>
 
 <!-- ================================================================ ONBOARDING -->
-<div id="ob-ov" role="dialog" aria-modal="true" aria-label="Welcome to LogLens">
+<div id="ob-ov" class="hidden" role="dialog" aria-modal="true" aria-label="Welcome to LogLens">
   <div class="ob-wrap">
 
     <!-- Logo -->
@@ -11215,7 +11229,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </svg>
         <div class="ob-wordmark">Log<span class="acc">Lens</span></div>
       </div>
-      <div class="ob-tagline" style="font-size: 12px; font-weight:700; letter-spacing:1.2px; color:var(--amber); text-transform:uppercase; font-family:var(--mono);">Metadata-Driven Log Analyzer</div>
+      <div class="ob-tagline" style="font-size: 12px; font-weight:700; letter-spacing:1.2px; color:var(--amber); text-transform:uppercase; font-family:var(--mono);">Local Log Timeline &amp; Trace Analyzer</div>
     </div>
 
     <!-- Headline -->
@@ -11228,14 +11242,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Try Demo
       </button>
-      <button class="ob-btn-cfg" id="ob-btn-cfg">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Load Config
-      </button>
       <button class="ob-btn-cfg" id="ob-btn-drop">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         Open Log File
       </button>
+    </div>
+    <div style="margin-top:-8px;margin-bottom:16px;">
+      <button class="emp-text-link" id="ob-btn-cfg" type="button" style="font-size:12px;">Load Custom Config (.json)</button>
     </div>
 
     <!-- Loading state (shown during demo load) -->
@@ -11278,15 +11291,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       </div>
     </div>
 
-    <!-- Quickstart steps -->
-    <div style="display:flex; align-items:center; justify-content:center; gap:12px; font-family:var(--mono); font-size: 12px; color:var(--t3); margin-bottom:16px; background:var(--bg-1); border:1px solid var(--bdr); border-radius:var(--rounded-full); padding:6px 16px;">
-      <span style="font-weight:700; text-transform:uppercase; color:var(--t2); font-size: 12px; letter-spacing:0.5px;">Quickstart:</span>
-      <span>1. Drop log or select file</span>
-      <span style="opacity:0.4;">➔</span>
-      <span>2. Explore views</span>
-    </div>
-
-    <button class="ob-skip" id="ob-skip">Skip (I know what I'm doing)</button>
+    <button class="ob-skip" id="ob-skip">Skip</button>
   </div>
 </div>
 
@@ -13155,10 +13160,13 @@ const CFG={
   },
   del(idx){
     if(!S.cfg)return;const r=S.cfg.elementRules[idx];
-    if(!r||!confirm(`Delete rule "${r.name}"?`))return;
-    S.cfg.elementRules.splice(idx,1);this.pers();this.rl();
-    VER.bump('Deleted rule: '+r.name);
-    toast('Rule deleted.','info');
+    if(!r)return;
+    window._llConfirm(`Delete rule "${r.name}"?`, 'Delete', 'Cancel').then(ok => {
+      if (!ok) return;
+      S.cfg.elementRules.splice(idx,1);this.pers();this.rl();
+      VER.bump('Deleted rule: '+r.name);
+      toast('Rule deleted.','info');
+    });
   },
   async pers(){
     if(!S.cfg)return;const json=JSON.stringify(S.cfg,null,2);
@@ -13224,7 +13232,7 @@ const CFG={
   },
   stImp(){
     $('cfg-dot').className='cfg-dot imp';$('cfg-txt').textContent='Imported (read-only sync)';
-    $('hdr-cfg').textContent='Config (imp)';$('hdr-cfg').className='badge b-amber';
+    $('hdr-cfg').textContent=S.cfg?.globalSettings?.appName?'Custom rules':'Demo rules';$('hdr-cfg').className='badge b-amber';
   },
 };
 
@@ -14994,7 +15002,7 @@ const UI={
     $('prog-f').style.width=p+'%';$('prog-p').textContent=p+'%';
     $('prog-l').textContent=`${l||'…'}: ${(n||0).toLocaleString()} lines`;
   },
-  hprog(){setTimeout(()=>{$('prog').classList.add('hidden');$('prog-f').style.width='0%';},500);},
+  hprog(){clearTimeout(this._hpT);this._hpT=setTimeout(()=>{$('prog').classList.add('hidden');$('prog-f').style.width='0%';},220);},
 
   render(trees,threads,stats){
     const hiddenCont = $('hidden-panels-container');
@@ -15022,11 +15030,13 @@ const UI={
       }
     }
     S.trees=trees;S.threads=threads;S.stats=stats;
-    const _expMenuBtn=$('btn-exp-menu');if(_expMenuBtn)_expMenuBtn.disabled=!(trees&&Object.keys(trees).length>0);
+    const hasData = !!(trees && Object.keys(trees).length > 0);
+    const _expMenuBtn=$('btn-exp-menu');if(_expMenuBtn)_expMenuBtn.disabled=!hasData;
+    const _actBar=$('action-bar');if(_actBar)_actBar.style.setProperty('display',hasData?'flex':'none','important');
     const _unparsedRes=$('unparsed-results');if(_unparsedRes&&_unparsedRes.textContent.includes('Parse a log first'))_unparsedRes.textContent='Log loaded. Click Analyze Unparsed to inspect unmatched lines.';
     S.visibleStart = null; S.visibleEnd = null;
     if (S.logFile) {
-      $('hdr-file').textContent = S.logFile.name.slice(0, 16) + (S.logFile.name.length > 16 ? '...' : '');
+      $('hdr-file').textContent = S.logFile.name;
       $('hdr-file').className = 'badge b-green';
       $('hdr-file').title = `${S.logFile.name} (${fmtB(S.logFile.size)})`;
     } else {
@@ -15104,6 +15114,7 @@ const UI={
     btn.innerHTML = `<span id="vt-active-label" style="flex:1;overflow:hidden;text-overflow:ellipsis;pointer-events:none;">${esc(S.activeThr === 'all' ? 'All Threads' : (S.activeThr || threads[0] || ''))}</span><svg viewBox="0 0 10 6" width="8" height="8" style="flex-shrink:0;opacity:.6;fill:none;stroke:currentColor;stroke-width:1.5;pointer-events:none;"><path d="M1 1l4 4 4-4"/></svg>`;
 
     // Menu is a body-level portal with position:fixed to escape any overflow:hidden ancestor
+    $('vt-chips-menu')?.remove();
     const menu = document.createElement('div');
     menu.id = 'vt-chips-menu';
     menu.style.cssText = 'display:none;position:fixed;min-width:180px;max-height:240px;background:var(--bg-1);border:1px solid var(--bdr);border-radius:var(--rounded-md);box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:99999;font-family:var(--mono);font-size: 12px;flex-direction:column;overflow:hidden;';
@@ -15434,23 +15445,30 @@ const UI={
       document.body.style.userSelect='none';
     });
     
-    document.addEventListener('mousemove',e=>{
+    if (this._resCleanup) { this._resCleanup(); this._resCleanup = null; }
+    const onResMove = e => {
       if(!dr || S.collapsedPane) return;
       const w=h.parentElement;
+      if(!w) return;
       const rc=w.getBoundingClientRect();
       const p=Math.max(20,Math.min(80,(e.clientX-rc.left)/rc.width*100));
       S.splitRatio = p;
       l.style.flex=`0 0 ${p}%`;
       rp.style.flex=`0 0 ${100-p}%`;
-    });
-    
-    document.addEventListener('mouseup',()=>{
+    };
+    const onResUp = () => {
       if(!dr)return;
       dr=false;
       h.classList.remove('drag');
       document.body.style.cursor='';
       document.body.style.userSelect='';
-    });
+    };
+    document.addEventListener('mousemove', onResMove);
+    document.addEventListener('mouseup', onResUp);
+    this._resCleanup = () => {
+      document.removeEventListener('mousemove', onResMove);
+      document.removeEventListener('mouseup', onResUp);
+    };
 
     h.addEventListener('dblclick', () => {
       if (S.collapsedPane) return;
@@ -15975,6 +15993,14 @@ const UI={
   },
 
   cleanupCurrentView() {
+    if (this._splitSyncCleanup) {
+      this._splitSyncCleanup();
+      this._splitSyncCleanup = null;
+    }
+    if (this._resCleanup) {
+      this._resCleanup();
+      this._resCleanup = null;
+    }
     if (typeof GANTT_RESIZE !== 'undefined' && GANTT_RESIZE.disconnectObserver) {
       GANTT_RESIZE.disconnectObserver();
     }
@@ -16005,12 +16031,13 @@ const UI={
       const lbl = btnAnalysis.querySelector('.analysis-btn-text');
       if (lbl) lbl.textContent = labelText;
     }
-    const isSearchApplicable = ['split', 'gantt', 'tree', 'diff', 'query', 'graph', 'trace'].includes(vm);
+    const _hasLoadedData = !!(S.trees && (S.activeThr !== null || (S.stats && S.stats.linesProcessed > 0)));
+    const isSearchApplicable = _hasLoadedData && ['split', 'gantt', 'tree', 'diff', 'query', 'graph', 'trace'].includes(vm);
     const searchWrap = $('hdr-search-container');
     if (searchWrap) {
       searchWrap.style.setProperty('display', isSearchApplicable ? 'flex' : 'none', 'important');
     }
-    const isActionBarApplicable = ['split', 'gantt', 'tree', 'diff', 'query', 'stats', 'graph', '3d', 'trace'].includes(vm);
+    const isActionBarApplicable = _hasLoadedData && ['split', 'gantt', 'tree', 'diff', 'query', 'stats', 'graph', '3d', 'trace'].includes(vm);
     const actBar = $('action-bar');
     if (actBar) {
       actBar.style.setProperty('display', isActionBarApplicable ? 'flex' : 'none', 'important');
@@ -16018,7 +16045,7 @@ const UI={
     // Utility panels bypass all data-rendering paths
     if (vm === 'cfg') { this._showPanel('p-cfg'); return; }
     if (vm === 'hlp') { this._showPanel('p-hlp'); return; }
-    if(S.trees && (S.activeThr !== null || (S.stats && S.stats.linesProcessed > 0))){
+    if(_hasLoadedData){
       this.rv();
     } else {
       const hc = $('hidden-panels-container') || document.body;
@@ -16031,20 +16058,25 @@ const UI={
       const r = $('res');
       if (r) {
         r.style.overflowY = '';
-        r.innerHTML = `
-            <div class="emp-card" id="emp">
+        let dock = $('res-top-dock');
+        let emp = $('emp');
+        if (!emp) {
+          emp = document.createElement('div');
+          emp.className = 'emp-card';
+          emp.id = 'emp';
+          emp.innerHTML = `
               <div class="emp-drop-zone" id="emp-drop-zone" role="region" aria-label="Drop log file here">
                 <div class="emp-drop-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
                 <div class="emp-drop-title">Drop log file here</div>
-                <div class="emp-drop-sub">Drag &amp; drop a <code>.log</code>, <code>.txt</code>, or <code>.gz</code> file — 100% private, parsed locally in your browser.</div>
+                <div class="emp-drop-sub">Drag &amp; drop a <code>.log</code>, <code>.txt</code>, <code>.out</code>, <code>.gz</code>, <code>.jsonl</code>, <code>.csv</code>, or <code>.trace</code> file — 100% private, parsed locally in your browser.</div>
                 <div class="emp-actions">
                   <button class="btn btn-p" onclick="UI.chooseAndParseLog()" type="button" title="Select a local log file from your disk">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                     Select Log File
                   </button>
-                  <button class="btn btn-g" onclick="ONBOARD.loadDemo()" type="button" title="Parse and render the built-in Spring Boot demo log">
+                  <button class="btn btn-g" id="btn-emp-demo" onclick="ONBOARD.loadDemo(this)" type="button" title="Parse and render the built-in Spring Boot demo log">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     Load Demo Log
                   </button>
@@ -16059,9 +16091,17 @@ const UI={
               <div class="emp-features">
                 <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Zero install</div>
                 <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> 100% private</div>
+                <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Gantt timeline</div>
+                <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span> Execution tree</div>
+                <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> SLA alerts</div>
+                <div class="emp-feat-chip"><span class="ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> IDB cache</div>
               </div>
-            </div>
           `;
+        } else {
+          emp.classList.remove('hidden');
+        }
+        [...r.children].forEach(ch => { if (ch !== dock && ch !== emp) ch.remove(); });
+        if (!emp.parentElement) r.appendChild(emp);
       }
     }
   },
@@ -16200,8 +16240,9 @@ const UI={
     const custom=$('e-use-custom-rx').checked;
     $('tmpl-sel').disabled = !custom;
     $('e-rx').disabled = !custom;
-    ['cm-ts','cm-th','cm-el','cm-py','cm-co','cm-lv'].forEach(id=>{
-      $(id).disabled = !custom;
+    ['cm-ts','cm-th','cm-el','cm-py','cm-co','cm-lv','cm-cl','cm-me','cm-du','cm-sv','cm-sc','cm-sp'].forEach(id=>{
+      const el = $(id);
+      if (el) el.disabled = !custom;
     });
     
     const tb = $('adv-token-builder');
@@ -16469,18 +16510,22 @@ const EXP={
       (S.logFile?.name||'loglens')+'-tree.json');toast('JSON tree exported.','success');
   },
 
-  svg(){
+  _buildSvg(){
     const tree=S.trees?.[S.activeThr];
-    if(!tree||!tree.length)return toast('No events to export.','warn');
+    if(!tree||!tree.length)return null;
     HS.ann(tree,null);
     const W=1100,LCOLW=260,ROW=24,PAD=12;
     const rs=tree[0].timestamp??0,re=mEnd(tree),rd=Math.max(1,re-rs);
     const rows=GR._fl(tree,0,rs,rd);
-    const isDark=document.documentElement.dataset.theme!=='ivory';
-    const bg=isDark?'#0d1117':'#f8f7f5',fg=isDark?'#e6edf3':'#1c1917',
-      fg3=isDark?'var(--t4)':'#57534e',bdr=isDark?'#30363d':'#c8c5bf';
+    const cs=getComputedStyle(document.documentElement);
+    const isDark=document.documentElement.dataset.themeType!=='light';
+    const bg=isDark?(cs.getPropertyValue('--bg-0').trim()||'#0d1117'):(cs.getPropertyValue('--bg-0').trim()||'#f8f7f5');
+    const fg=isDark?(cs.getPropertyValue('--t1').trim()||'#e6edf3'):(cs.getPropertyValue('--t1').trim()||'#1c1917');
+    const fg3=isDark?(cs.getPropertyValue('--t4').trim()||'#8b949e'):(cs.getPropertyValue('--t4').trim()||'#57534e');
+    const bdr=isDark?(cs.getPropertyValue('--bdr').trim()||'#30363d'):(cs.getPropertyValue('--bdr').trim()||'#c8c5bf');
     const h=PAD*2+rows.length*ROW+30;
-    let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" font-family="JetBrains Mono,monospace" font-size="11">`;
+    let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" font-family="JetBrains Mono,monospace" font-size="11">`;
+    svg+=`<defs><clipPath id="lc"><rect x="0" y="0" width="${LCOLW-6}" height="${h}"/></clipPath></defs>`;
     svg+=`<rect width="${W}" height="${h}" fill="${bg}"/>`;
     const TW=W-LCOLW;
     // axis
@@ -16506,16 +16551,44 @@ const EXP={
       }
     });
     svg+='</svg>';
-    this._dl(new Blob([svg],{type:'image/svg+xml'}),
+    return { svg, width: W, height: h };
+  },
+
+  svg(){
+    const res = this._buildSvg();
+    if (!res) return toast('No events to export.','warn');
+    this._dl(new Blob([res.svg],{type:'image/svg+xml'}),
       (S.logFile?.name||'loglens')+'-gantt.svg');toast('SVG Gantt exported.','success');
   },
 
   async png(){
-    const tree=S.trees?.[S.activeThr];
-    if(!tree||!tree.length)return toast('No events to export.','warn');
-    // Build SVG then draw to canvas
-    this.svg();
-    toast('For PNG: open the SVG in a browser and save as image.','info',5000);
+    const res = this._buildSvg();
+    if (!res) return toast('No events to export.','warn');
+    try {
+      const svgBlob = new Blob([res.svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = url;
+      });
+      const scale = Math.min(2, window.devicePixelRatio || 1);
+      const canvas = document.createElement('canvas');
+      canvas.width = res.width * scale;
+      canvas.height = Math.min(res.height, 8000) * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(blob => {
+        if (!blob) return toast('PNG export failed.', 'error');
+        this._dl(blob, (S.logFile?.name || 'loglens') + '-gantt.png');
+        toast('PNG Gantt exported.', 'success');
+      }, 'image/png');
+    } catch (_) {
+      toast('PNG export failed in this browser.', 'error');
+    }
   },
 
   html(){
@@ -16983,21 +17056,28 @@ const RTS={
   open(){
     if(!S.cfg?.elementRules?.length)return toast('No rules to test.','warn');
     const html=`
-    <div class="mm" id="rts-mm" style="z-index:600">
+    <div class="mm" id="rts-mm" role="dialog" aria-modal="true" aria-label="Rule Test Suite" style="z-index:600">
     <div class="modal" style="width:700px">
-      <div class="m-hdr"><div class="m-title">◬ Rule Test Suite</div>
-        <button class="btn btn-g btn-sm" onclick="document.getElementById('rts-mm').remove()" aria-label="Close rule test results">✕</button></div>
+      <div class="m-hdr"><div class="m-title">Rule Test Suite</div>
+        <button class="btn btn-g btn-sm" id="btn-rts-close" aria-label="Close rule test results">✕</button></div>
       <div class="m-body">
         <div class="f">
           <div class="fl">Sample Log Lines <span class="cm">(one per line)</span></div>
           <textarea class="inp inp-m" id="rts-inp" rows="8"
             placeholder="Paste sample log lines here (one per line)…"></textarea>
         </div>
-        <button class="btn btn-p" onclick="RTS.run()">▶ Test All Rules</button>
+        <button class="btn btn-p" id="btn-rts-run">Test All Rules</button>
         <div id="rts-out" class="fcol gap1" style="margin-top:8px;"></div>
       </div>
     </div></div>`;
     document.body.insertAdjacentHTML('beforeend',html);
+    const rtsMm = document.getElementById('rts-mm');
+    const closeRts = () => { document.removeEventListener('keydown', onKey); rtsMm?.remove(); };
+    const onKey = e => { if (e.key === 'Escape') closeRts(); };
+    document.addEventListener('keydown', onKey);
+    rtsMm?.addEventListener('click', e => { if (e.target === rtsMm) closeRts(); });
+    document.getElementById('btn-rts-close')?.addEventListener('click', closeRts);
+    document.getElementById('btn-rts-run')?.addEventListener('click', () => this.run());
   },
   run(){
     const lines=$('rts-inp').value.split('\n').map(l=>l.trim()).filter(Boolean);
@@ -17249,7 +17329,7 @@ const VER={
               <span style="font-family:var(--mono); font-size: 12px; color:var(--t4);">${esc(id)}</span>
             </div>
             <div style="font-weight:bold; font-size:13px; margin-bottom:4px; color:var(--t1);">${esc(newR.name)}</div>
-            <div style="font-family:var(--mono); font-size: 12px; background:rgba(0,0,0,0.2); padding:6px; border-radius:var(--rounded-sm); word-break:break-all; border:1px solid var(--bdr);">${esc(newR.regexPattern)}</div>
+            <div style="font-family:var(--mono); font-size: 12px; background:var(--bg-2); padding:6px; border-radius:var(--rounded-sm); word-break:break-all; border:1px solid var(--bdr);">${esc(newR.regexPattern)}</div>
             <div style="margin-top:6px; font-size: 12px; color:var(--t3);">
               Stack: <span class="badge b-gray">${esc(newR.stackBehavior)}</span> | Icon: ${esc(newR.visualStyle?.icon || '')}
             </div>
@@ -17264,7 +17344,7 @@ const VER={
               <span style="font-family:var(--mono); font-size: 12px; color:var(--t4); text-decoration:line-through;">${esc(id)}</span>
             </div>
             <div style="font-weight:bold; font-size:13px; margin-bottom:4px; color:var(--t3); text-decoration:line-through;">${esc(oldR.name)}</div>
-            <div style="font-family:var(--mono); font-size: 12px; background:rgba(0,0,0,0.1); padding:6px; border-radius:var(--rounded-sm); word-break:break-all; border:1px solid var(--bdr); text-decoration:line-through; color:var(--t4);">${esc(oldR.regexPattern)}</div>
+            <div style="font-family:var(--mono); font-size: 12px; background:var(--bg-1); padding:6px; border-radius:var(--rounded-sm); word-break:break-all; border:1px solid var(--bdr); text-decoration:line-through; color:var(--t4);">${esc(oldR.regexPattern)}</div>
           </div>
         `;
       } else if (oldR && newR) {
@@ -17336,11 +17416,11 @@ const VER={
     }
     
     const modalHtml = `
-      <div class="mm" id="diff-mm" style="z-index:650">
+      <div class="mm" id="diff-mm" role="dialog" aria-modal="true" aria-label="Rule Config Diff" style="z-index:650">
         <div class="modal" style="width:550px; max-height:85vh; display:flex; flex-direction:column;">
           <div class="m-hdr" style="flex-shrink:0;">
-            <div class="m-title">⌕ Rule Config Diff: Current vs v${version}</div>
-            <button class="btn btn-g btn-sm" onclick="document.getElementById('diff-mm').remove()" aria-label="Close file diff comparison">✕</button>
+            <div class="m-title">Rule Config Diff: Current vs v${version}</div>
+            <button class="btn btn-g btn-sm" id="btn-diff-mm-close" aria-label="Close rule config diff">✕</button>
           </div>
           <div class="m-body" style="flex:1; overflow-y:auto; padding:16px;">
             <div style="display:flex; gap:10px; margin-bottom:12px; font-size: 12px; justify-content:center;">
@@ -17354,6 +17434,12 @@ const VER={
       </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHtml);
+    const diffMm = document.getElementById('diff-mm');
+    const closeDiff = () => { document.removeEventListener('keydown', onKey); diffMm?.remove(); };
+    const onKey = e => { if (e.key === 'Escape') closeDiff(); };
+    document.addEventListener('keydown', onKey);
+    diffMm?.addEventListener('click', e => { if (e.target === diffMm) closeDiff(); });
+    document.getElementById('btn-diff-mm-close')?.addEventListener('click', closeDiff);
   },
   show(){
     if(!S.cfg?._meta?.changelog?.length)return toast('No version history.','info');
@@ -17399,10 +17485,40 @@ const VER={
  * @namespace STATS
  * @description Compute latency percentiles (P50, P95, P99), outlier counts, comparisons against previous sessions, and sparkline latency distributions.
  */
+// Lightweight in-app confirmation modal (replaces native confirm())
+window._llConfirm = function(msg, okLabel = 'Confirm', cancelLabel = 'Cancel') {
+  return new Promise(resolve => {
+    const m = document.createElement('div');
+    m.className = 'mm';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.style.zIndex = '9999';
+    m.innerHTML = `<div class="modal" style="max-width:420px;">
+      <div class="m-hdr"><div class="m-title">Confirm Action</div>
+        <button class="btn btn-g btn-sm" data-c-act="cancel" aria-label="Close confirmation">✕</button></div>
+      <div class="m-body" style="font-size:13px;line-height:1.5;white-space:pre-line;">${esc(msg)}</div>
+      <div class="m-ftr">
+        <button class="btn btn-g" data-c-act="cancel">${esc(cancelLabel)}</button>
+        <button class="btn btn-p" data-c-act="ok">${esc(okLabel)}</button>
+      </div>
+    </div>`;
+    const done = val => { document.removeEventListener('keydown', onKey); m.remove(); resolve(val); };
+    const onKey = e => { if (e.key === 'Escape') done(false); };
+    document.addEventListener('keydown', onKey);
+    m.addEventListener('click', e => {
+      if (e.target === m) return done(false);
+      const b = e.target.closest('[data-c-act]');
+      if (b) done(b.dataset.cAct === 'ok');
+    });
+    document.body.appendChild(m);
+    m.querySelector('[data-c-act="ok"]')?.focus();
+  });
+};
+
 const STATS={
   _getDurations(nodes, map) {
     for (const n of (nodes || [])) {
-      if (n.behavior === 'push' && n.duration != null) {
+      if (n.behavior !== 'inline' && n.duration != null) {
         if (!map[n.ruleId]) {
           map[n.ruleId] = {
             ruleId: n.ruleId,
@@ -17515,7 +17631,11 @@ const STATS={
     });
   },
 
+  _renderNonce: 0,
+  _sessionsCache: null,
+  _sessionsCacheTs: 0,
   async render(tree, container) {
+    const nonce = ++this._renderNonce;
     this._tree = tree;
     this._container = container;
 
@@ -17530,11 +17650,18 @@ const STATS={
     const allStats = Object.values(stats);
     const maxP95 = allStats.reduce((m, s) => Math.max(m, s.p95 || 0), 1);
 
-    // Build comparison selector option tags
+    // Build comparison selector option tags (cached briefly to avoid IDB storm on keystrokes)
     let sessions = [];
-    try {
-      sessions = await IDB.getAllSessions();
-    } catch(e) {}
+    if (this._sessionsCache && (Date.now() - this._sessionsCacheTs) < 5000) {
+      sessions = this._sessionsCache;
+    } else {
+      try {
+        sessions = await IDB.getAllSessions();
+        this._sessionsCache = sessions;
+        this._sessionsCacheTs = Date.now();
+      } catch(e) {}
+    }
+    if (nonce !== this._renderNonce) return;
     
     sessions.sort((a,b)=>b.ts - a.ts);
     const opts = ['<option value="">-- Select session --</option>']
@@ -17582,7 +17709,7 @@ const STATS={
       `<option value="${esc(th)}" ${this._activeScope === th ? 'selected' : ''}>${esc(th)}</option>`
     ).join('');
     const scopeSelect = threads.length > 4
-      ? `<select id="stats-scope-select" class="inp" aria-label="Select thread scope" style="height:26px;font-size:11px;padding:2px 8px;width:auto;min-width:130px;max-width:220px;">
+      ? `<select id="stats-scope-select" class="inp" aria-label="Select thread scope" style="height:28px !important;line-height:1.2 !important;font-size:11px;padding:0 8px !important;width:auto;min-width:130px;max-width:220px;">
            <option value="">Jump to thread…</option>${thrOpts}
          </select>`
       : threads.map(th =>
@@ -17775,7 +17902,7 @@ const STATS={
       this.copyJson(stats);
     });
 
-    // Helper to find slowest node for rule
+    // Helper to find slowest node for rule (respecting active scope)
     const findMaxNodeForRule = (ruleId) => {
       if (!S.trees) return null;
       let maxNode = null;
@@ -17787,7 +17914,13 @@ const STATS={
           if (n.events && n.events.length) traverse(n.events);
         }
       };
-      for (const t of Object.values(S.trees)) traverse(t);
+      if (this._activeScope === 'all') {
+        for (const t of Object.values(S.trees)) traverse(t);
+      } else if (this._activeScope !== 'active' && S.trees[this._activeScope]) {
+        traverse(S.trees[this._activeScope]);
+      } else if (currentTree) {
+        traverse(currentTree);
+      }
       return maxNode;
     };
 
@@ -17823,19 +17956,23 @@ const STATS={
       });
     });
 
-    // Row click: opens histogram modal
-    container.addEventListener('click', e => {
-      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('select')) return;
-      const row = e.target.closest('.stats-row');
-      if (row) {
-        const s = stats[row.dataset.rid];
-        if (s) {
-          GRAPHIFY.showHistogramModal(s);
-          const node = findMaxNodeForRule(row.dataset.rid);
-          if (node && typeof INSPECTOR !== 'undefined') INSPECTOR.open(node);
+    // Row click: opens histogram modal (delegated ONCE per container)
+    container._statsLatest = { stats, findMaxNodeForRule };
+    if (!container._statsWired) {
+      container._statsWired = true;
+      container.addEventListener('click', e => {
+        if (e.target.closest('button') || e.target.closest('input') || e.target.closest('select')) return;
+        const row = e.target.closest('.stats-row');
+        if (row && container._statsLatest) {
+          const s = container._statsLatest.stats[row.dataset.rid];
+          if (s) {
+            GRAPHIFY.showHistogramModal(s);
+            const node = container._statsLatest.findMaxNodeForRule(row.dataset.rid);
+            if (node && typeof INSPECTOR !== 'undefined') INSPECTOR.open(node);
+          }
         }
-      }
-    });
+      });
+    }
 
     // Wire Comparison events
     const sel = container.querySelector('#comp-session-sel');
@@ -20275,7 +20412,7 @@ viewIn(mode, nodeName) {
 
     const canvasContainer = $('d3-graph-canvas-container');
 
-    // Wire SVG Export
+    // Wire SVG Export (delayed revokeObjectURL for Firefox/Safari)
     $('graph-btn-export-svg')?.addEventListener('click', () => {
       const svgEl = canvasContainer.querySelector('svg');
       if (!svgEl) return;
@@ -20283,7 +20420,7 @@ viewIn(mode, nodeName) {
       const b = new Blob([svgStr], {type: 'image/svg+xml'});
       const u = URL.createObjectURL(b);
       Object.assign(document.createElement('a'), {href:u, download:`transaction_dependency_graph_${Date.now()}.svg`}).click();
-      URL.revokeObjectURL(u);
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
       toast('Dependency Graph exported as SVG.', 'success');
     });
 
@@ -20312,10 +20449,12 @@ viewIn(mode, nodeName) {
     });
 
     let d3 = null;
-    try {
-      d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
-    } catch (_) {
-      // D3 unavailable (offline / air-gapped / CDN unreachable) - fall back gracefully to built-in native engine
+    if (navigator.onLine) {
+      try {
+        d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
+      } catch (_) {
+        // Offline or blocked CDN — fallback to native renderer
+      }
     }
 
     const l = $('d3-graph-loading');
@@ -21090,7 +21229,8 @@ Self Time: ${fmtMs(n.selfTime)}`;
       svg.style.cursor = 'grabbing';
     });
 
-    window.addEventListener('mousemove', (e) => {
+    if (this._graphCleanup) { this._graphCleanup(); this._graphCleanup = null; }
+    const onGraphMove = (e) => {
       if (activeDragNode) {
         const p = getSVGCoords(e);
         activeDragNode.node.x = p.x;
@@ -21115,9 +21255,8 @@ Self Time: ${fmtMs(n.selfTime)}`;
         panY = e.clientY - startPanY;
         updateTransform();
       }
-    });
-
-    window.addEventListener('mouseup', () => {
+    };
+    const onGraphUp = () => {
       if (activeDragNode) {
         activeDragNode.g.style.cursor = 'grab';
         activeDragNode = null;
@@ -21126,7 +21265,13 @@ Self Time: ${fmtMs(n.selfTime)}`;
         isPanning = false;
         svg.style.cursor = 'default';
       }
-    });
+    };
+    window.addEventListener('mousemove', onGraphMove);
+    window.addEventListener('mouseup', onGraphUp);
+    this._graphCleanup = () => {
+      window.removeEventListener('mousemove', onGraphMove);
+      window.removeEventListener('mouseup', onGraphUp);
+    };
 
     fitView();
     container.appendChild(svg);
@@ -21134,10 +21279,12 @@ Self Time: ${fmtMs(n.selfTime)}`;
 
   async renderHeatmap(tree, containerEl) {
     let d3 = null;
-    try {
-      d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
-    } catch (_) {
-      // D3 unavailable offline — fall back gracefully
+    if (navigator.onLine) {
+      try {
+        d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
+      } catch (_) {
+        // D3 unavailable offline — fall back gracefully
+      }
     }
     
     const flat = [];
@@ -21312,359 +21459,8 @@ Self Time: ${fmtMs(n.selfTime)}`;
   }
 };
 
-/* ================================================================
-   §JS-35 SWIMLANE RENDERER
-   ================================================================ */
-/**
- * @namespace SWIMLANE
- * @description Interactive 2D Canvas-based multi-thread swimlane timeline featuring interactive zoom, pan, hover tooltips, and a synchronizing minimap navigator.
- */
-const SWIMLANE={
-  canvas: null,
-  isDrag: false,
-  startDragX: 0,
-  startVStart: 0,
-  startVEnd: 0,
-  labelWidth: 160,
-  miniMapHeight: 35,
-  laneHeight: 30,
-
-  init(container) {
-    container.innerHTML = `<div class="gw" style="height:100%; display:flex; flex-direction:column;">
-      <div class="pt" style="display:flex; align-items:center;">
-        <span>⧉</span> Swimlane Multi-Thread Gantt 
-        <button class="btn btn-g btn-xs" id="btn-swim-toggle" style="margin-left:8px;">◧ Show Single Thread</button>
-        <span class="badge b-gray mla" id="swim-visible-range">Visible: 0ms</span>
-      </div>
-      <div style="flex:1; min-height:350px; background:var(--bg-1); border:1px solid var(--bdr); border-radius:6px; position:relative; overflow:hidden;">
-        <canvas id="swimlane-canvas" style="display:block; width:100%; height:100%; cursor:grab;"></canvas>
-      </div>
-    </div>`;
-
-    const canvas = $('swimlane-canvas');
-    this.canvas = canvas;
-    this.resize(canvas);
-    
-    // Wire toggle back to normal timeline
-    $('btn-swim-toggle').addEventListener('click', () => {
-      S.swimlaneMode = false;
-      UI.rv();
-    });
-
-    // Wire canvas mouse events
-    canvas.addEventListener('mousedown', e => this.onMouseDown(e));
-    canvas.addEventListener('mousemove', e => this.onMouseMove(e));
-    canvas.addEventListener('mouseup', () => this.onMouseUp());
-    canvas.addEventListener('mouseleave', () => this.onMouseUp());
-    canvas.addEventListener('wheel', e => this.onWheel(e), { passive: false });
-
-    // Initial bounds calculation
-    this.calcBounds();
-    this.draw();
-  },
-
-  resize(canvas) {
-    const p = canvas.parentElement;
-    canvas.width = p.clientWidth;
-    canvas.height = Math.max(350, p.clientHeight);
-  },
-
-  calcBounds() {
-    let min = Infinity, max = -Infinity;
-    for (const tree of Object.values(S.trees)) {
-      if (!tree.length) continue;
-      const start = tree[0].timestamp ?? 0;
-      const end = mEnd(tree);
-      if (start < min) min = start;
-      if (end > max) max = end;
-    }
-    if (min === Infinity) { min = 0; max = 1000; }
-    
-    S.globalStart = min;
-    S.globalEnd = max;
-    
-    if (S.visibleStart == null) S.visibleStart = min;
-    if (S.visibleEnd == null) S.visibleEnd = max;
-  },
-
-  draw() {
-    const canvas = this.canvas;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const isDark = document.documentElement.dataset.theme !== 'ivory';
-    const bg1 = isDark ? '#0d1117' : '#f8f7f5';
-    const bg2 = isDark ? '#161b22' : '#f0ede9';
-    const bdr = isDark ? '#30363d' : '#e0dbd3';
-    const t1 = isDark ? '#e6edf3' : '#1c1917';
-    const t3 = getCSSColor(isDark ? 'var(--t4)' : '#57534e');
-
-    const threads = S.threads || [];
-    const activeHeight = H - this.miniMapHeight - 30;
-    this.laneHeight = Math.max(25, Math.min(50, activeHeight / (threads.length || 1)));
-
-    const vis = S.visibleEnd - S.visibleStart;
-    const info = $('swim-visible-range');
-    if (info) info.textContent = `Visible: ${fmtMs(vis)} (Zoom)`;
-
-    ctx.fillStyle = bg1;
-    ctx.fillRect(0, 0, W, H);
-
-    threads.forEach((t, i) => {
-      const y = 30 + i * this.laneHeight;
-      ctx.fillStyle = i % 2 === 0 ? bg1 : bg2;
-      ctx.fillRect(0, y, W, this.laneHeight);
-
-      ctx.strokeStyle = bdr;
-      ctx.lineWidth = 0.5;
-      ctx.beginPath();
-      ctx.moveTo(0, y + this.laneHeight);
-      ctx.lineTo(W, y + this.laneHeight);
-      ctx.stroke();
-
-      ctx.fillStyle = t1;
-      ctx.font = '10px JetBrains Mono, monospace';
-      ctx.fillText(t.slice(0, 15) + (t.length > 15 ? '…' : ''), 10, y + this.laneHeight/2 + 4);
-    });
-
-    ctx.strokeStyle = bdr;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(this.labelWidth, 0);
-    ctx.lineTo(this.labelWidth, H - this.miniMapHeight);
-    ctx.stroke();
-
-    threads.forEach((t, i) => {
-      const tree = S.trees[t] || [];
-      const y = 30 + i * this.laneHeight;
-      
-      const flat = [];
-      function collect(nodes, depth) {
-        for(const n of (nodes||[])){
-          flat.push({ n, depth });
-          if(n.events?.length) collect(n.events, depth + 1);
-        }
-      }
-      collect(tree, 0);
-
-      flat.forEach(({n, depth}) => {
-        const start = n.timestamp ?? 0;
-        const end = n.endTimestamp ?? start;
-        
-        const x1 = this.timeToX(start, W);
-        const x2 = n.behavior === 'inline' ? x1 + 3 : this.timeToX(end, W);
-        const w = Math.max(2, x2 - x1);
-
-        if (x1 + w < this.labelWidth || x1 > W) return;
-        const drawX = Math.max(this.labelWidth, x1);
-        const drawW = w - (drawX - x1);
-
-        const col = getCSSColor(n.visualStyle?.accentColor || 'var(--blue)');
-        ctx.fillStyle = col;
-        ctx.globalAlpha = 0.7;
-
-        const bh = Math.max(4, this.laneHeight - (depth * 4) - 6);
-        const by = y + 3 + (depth * 2);
-        
-        if (n._isOutlier) {
-          ctx.strokeStyle = getCSSColor('var(--red)');
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(drawX, by, drawW, bh);
-        } else if (n._isSlaBreach) {
-          ctx.strokeStyle = getCSSColor('var(--red)');
-          ctx.lineWidth = 1;
-          ctx.setLineDash([2, 2]);
-          ctx.strokeRect(drawX, by, drawW, bh);
-          ctx.setLineDash([]);
-        } else if (n._isCriticalPath) {
-          ctx.strokeStyle = getCSSColor('var(--amber)');
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(drawX, by, drawW, bh);
-        }
-
-        ctx.fillRect(drawX, by, drawW, bh);
-        ctx.globalAlpha = 1.0;
-      });
-    });
-
-    ctx.fillStyle = bg2;
-    ctx.fillRect(this.labelWidth, 0, W - this.labelWidth, 30);
-    ctx.strokeStyle = bdr;
-    ctx.lineWidth = 0.5;
-    ctx.beginPath();
-    ctx.moveTo(this.labelWidth, 30);
-    ctx.lineTo(W, 30);
-    ctx.stroke();
-
-    const ticks = 5;
-    const dur = S.visibleEnd - S.visibleStart;
-    ctx.fillStyle = t3;
-    ctx.font = '9px JetBrains Mono, monospace';
-    for (let i = 0; i <= ticks; i++) {
-      const pct = i / ticks;
-      const ts = S.visibleStart + pct * dur;
-      const x = this.labelWidth + pct * (W - this.labelWidth);
-
-      ctx.strokeStyle = bdr;
-      ctx.lineWidth = 0.5;
-      ctx.beginPath();
-      ctx.moveTo(x, 30);
-      ctx.lineTo(x, H - this.miniMapHeight);
-      ctx.stroke();
-
-      ctx.fillText(fmtMs(ts - S.globalStart), x + 2, 20);
-    }
-
-    const mY = H - this.miniMapHeight;
-    ctx.fillStyle = bg2;
-    ctx.fillRect(0, mY, W, this.miniMapHeight);
-    
-    ctx.strokeStyle = bdr;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, mY);
-    ctx.lineTo(W, mY);
-    ctx.stroke();
-
-    ctx.fillStyle = 'rgba(240, 136, 62, 0.4)';
-    threads.forEach(t => {
-      const tree = S.trees[t] || [];
-      const collectT = n => {
-        if(n.timestamp != null){
-          const pct = (n.timestamp - S.globalStart) / (S.globalEnd - S.globalStart);
-          const x = this.labelWidth + pct * (W - this.labelWidth);
-          ctx.fillRect(x, mY + 5, 2, this.miniMapHeight - 10);
-        }
-        (n.events||[]).forEach(collectT);
-      };
-      tree.forEach(collectT);
-    });
-
-    const sPct = (S.visibleStart - S.globalStart) / (S.globalEnd - S.globalStart);
-    const ePct = (S.visibleEnd - S.globalStart) / (S.globalEnd - S.globalStart);
-    const sX = this.labelWidth + sPct * (W - this.labelWidth);
-    const sW = Math.max(10, (ePct - sPct) * (W - this.labelWidth));
-
-    ctx.fillStyle = 'rgba(88, 166, 255, 0.25)';
-    ctx.strokeStyle = getCSSColor('var(--blue)');
-    ctx.lineWidth = 1.5;
-    ctx.fillRect(sX, mY + 2, sW, this.miniMapHeight - 4);
-    ctx.strokeRect(sX, mY + 2, sW, this.miniMapHeight - 4);
-  },
-
-  timeToX(ts, W) {
-    const pct = (ts - S.visibleStart) / (S.visibleEnd - S.visibleStart || 1);
-    return this.labelWidth + pct * (W - this.labelWidth);
-  },
-
-  xToTime(x, W) {
-    const pct = (x - this.labelWidth) / (W - this.labelWidth);
-    return S.visibleStart + pct * (S.visibleEnd - S.visibleStart);
-  },
-
-  onMouseDown(e) {
-    const rect = this.canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    if (y > this.canvas.height - this.miniMapHeight) {
-      this.isMiniMapDrag = true;
-      this.onMiniMapDrag(x);
-      return;
-    }
-
-    if (x < this.labelWidth) return;
-    this.isDrag = true;
-    this.canvas.style.cursor = 'grabbing';
-    this.startDragX = e.clientX;
-    this.startVStart = S.visibleStart;
-    this.startVEnd = S.visibleEnd;
-  },
-
-  onMouseMove(e) {
-    const rect = this.canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-
-    if (this.isMiniMapDrag) {
-      this.onMiniMapDrag(x);
-      return;
-    }
-
-    if (!this.isDrag) return;
-    const dx = e.clientX - this.startDragX;
-    const W = this.canvas.width;
-    const dt = (dx / (W - this.labelWidth)) * (this.startVEnd - this.startVStart);
-    
-    S.visibleStart = this.startVStart - dt;
-    S.visibleEnd = this.startVEnd - dt;
-
-    const dur = this.startVEnd - this.startVStart;
-    if (S.visibleStart < S.globalStart) {
-      S.visibleStart = S.globalStart;
-      S.visibleEnd = S.globalStart + dur;
-    }
-    if (S.visibleEnd > S.globalEnd) {
-      S.visibleEnd = S.globalEnd;
-      S.visibleStart = S.globalEnd - dur;
-    }
-
-    this.draw();
-  },
-
-  onMouseUp() {
-    this.isDrag = false;
-    this.isMiniMapDrag = false;
-    if (this.canvas) this.canvas.style.cursor = 'grab';
-  },
-
-  onWheel(e) {
-    e.preventDefault();
-    const rect = this.canvas.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    if (mouseX < this.labelWidth) return;
-
-    const W = this.canvas.width;
-    const mouseTime = this.xToTime(mouseX, W);
-    const factor = e.deltaY < 0 ? 0.85 : 1.15;
-
-    const left = mouseTime - S.visibleStart;
-    const right = S.visibleEnd - mouseTime;
-
-    S.visibleStart = mouseTime - left * factor;
-    S.visibleEnd = mouseTime + right * factor;
-
-    if (S.visibleStart < S.globalStart) S.visibleStart = S.globalStart;
-    if (S.visibleEnd > S.globalEnd) S.visibleEnd = S.globalEnd;
-    if (S.visibleEnd - S.visibleStart < 5) S.visibleEnd = S.visibleStart + 5;
-
-    this.draw();
-  },
-
-  onMiniMapDrag(x) {
-    const W = this.canvas.width;
-    if (x < this.labelWidth || x > W) return;
-    
-    const pct = (x - this.labelWidth) / (W - this.labelWidth);
-    const centerTime = S.globalStart + pct * (S.globalEnd - S.globalStart);
-    
-    const dur = S.visibleEnd - S.visibleStart;
-    S.visibleStart = centerTime - dur / 2;
-    S.visibleEnd = centerTime + dur / 2;
-
-    if (S.visibleStart < S.globalStart) {
-      S.visibleStart = S.globalStart;
-      S.visibleEnd = S.globalStart + dur;
-    }
-    if (S.visibleEnd > S.globalEnd) {
-      S.visibleEnd = S.globalEnd;
-      S.visibleStart = S.globalEnd - dur;
-    }
-
-    this.draw();
-  }
-};
+/* §JS-35 SWIMLANE placeholder (DOM renderer defined in §JS-SWIM) */
+const SWIMLANE = {};
 
 /* ================================================================
    §JS-19 EVENT WIRING
@@ -21803,11 +21599,11 @@ $('btn-analyze-unparsed')?.addEventListener('click', async () => {
   }, 40);
 });
 
-// Annotation Modal
-$('btn-ann-save').addEventListener('click',()=>UI.saveAnn());
-$('btn-ann-cancel').addEventListener('click',()=>UI.closeAnn());
-$('btn-ann-close').addEventListener('click',()=>UI.closeAnn());
-$('ann-text').addEventListener('input',e=>{$('ann-preview').innerHTML=renderMarkdown(e.target.value);});
+// Annotation Modal (legacy static handlers guarded after §JS-ANN consolidation)
+$('btn-ann-save')?.addEventListener('click',()=>UI.saveAnn());
+$('btn-ann-cancel')?.addEventListener('click',()=>UI.closeAnn());
+$('btn-ann-close')?.addEventListener('click',()=>UI.closeAnn());
+$('ann-text')?.addEventListener('input',e=>{$('ann-preview').innerHTML=renderMarkdown(e.target.value);});
 
 // Log4j
 $('btn-lj-imp').addEventListener('click',()=>$('fi-lj').click());
@@ -21903,7 +21699,11 @@ $('btn-parse').addEventListener('click',async()=>{
   const isSameFile = S.lastParsedFile && S.lastParsedFile.name === S.logFile.name;
   const sizeDiff = S.logFile.size - (S.lastParsedFile ? S.lastParsedFile.size : 0);
   if (isSameFile && sizeDiff > 0) {
-    const useDelta = confirm(`File "${S.logFile.name}" has grown by ${fmtB(sizeDiff)}.\nPerform incremental delta parse? (Cancel to re-parse from scratch)`);
+    const useDelta = await window._llConfirm(
+      `File "${S.logFile.name}" has grown by ${fmtB(sizeDiff)}.\nPerform incremental delta parse? (Cancel to re-parse from scratch)`,
+      'Delta Parse',
+      'Full Re-parse'
+    );
     if (useDelta) {
       $('btn-parse').disabled = true;
       $('btn-abort').disabled = false;
@@ -22265,10 +22065,11 @@ document.addEventListener('keydown',e=>{
     else if(isDigit1){e.preventDefault();UI.svm('split');}
     else if(isDigit2){e.preventDefault();UI.svm('gantt');}
     else if(isDigit3){e.preventDefault();UI.svm('tree');}
-    else if(isDigit4||isDigit7){e.preventDefault();UI.svm('trace');}
+    else if(isDigit4){e.preventDefault();UI.svm('trace');}
     else if(isDigit5){e.preventDefault();UI.svm('stats');}
     else if(isDigit6){e.preventDefault();UI.svm('graph');}
-    else if(isDigit8||isDigit9){e.preventDefault();UI.svm('cfg');}
+    else if(isDigit7){e.preventDefault();UI.svm('3d');}
+    else if(isDigit8){e.preventDefault();UI.svm('cfg');}
     else if(isDigit0){e.preventDefault();UI.svm('hlp');}
     else if((isBracketL||isBracketR)&&S.threads.length>1){
       e.preventDefault();
@@ -22285,10 +22086,11 @@ document.addEventListener('keydown',e=>{
     if(isDigit1){e.preventDefault();UI.svm('split');}
     else if(isDigit2){e.preventDefault();UI.svm('gantt');}
     else if(isDigit3){e.preventDefault();UI.svm('tree');}
-    else if(isDigit4||isDigit7){e.preventDefault();UI.svm('trace');}
+    else if(isDigit4){e.preventDefault();UI.svm('trace');}
     else if(isDigit5){e.preventDefault();UI.svm('stats');}
     else if(isDigit6){e.preventDefault();UI.svm('graph');}
-    else if(isDigit8||isDigit9){e.preventDefault();UI.svm('cfg');}
+    else if(isDigit7){e.preventDefault();UI.svm('3d');}
+    else if(isDigit8){e.preventDefault();UI.svm('cfg');}
     else if(isDigit0){e.preventDefault();UI.svm('hlp');}
     else if((isBracketL||isBracketR)&&S.threads.length>1){
       e.preventDefault();
@@ -22309,7 +22111,7 @@ document.addEventListener('keydown',e=>{
 $('btn-dl-log').addEventListener('click',dlSample);
 
 // FS API badge
-(()=>{const el=$('hdr-fs');el.textContent=S.fsOk?'FS API ✓':'FS API (↓)';el.className=S.fsOk?'badge b-green':'badge b-amber';})();
+(()=>{const el=$('hdr-fs');el.textContent=S.fsOk?'Local files':'Download mode';el.className=S.fsOk?'badge b-green':'badge b-amber';})();
 
 /* ================================================================
    §JS-36 INTEGRATION SERVICES
@@ -23296,6 +23098,7 @@ const LANDSCAPE3D = {
   _build() {
     const THREE = window.THREE;
     const container = this._container;
+    if (!container || !container.isConnected) return;
     container.innerHTML = '';   // clear loading screen
 
     /* ─ Renderer ─ */
@@ -23366,7 +23169,7 @@ const LANDSCAPE3D = {
     this._buildScene();
 
     /* ─ Theme setup ─ */
-    const isDark = document.documentElement.dataset.theme !== 'ivory';
+    const isDark = document.documentElement.dataset.themeType !== 'light';
     this._lastTheme = isDark;
     this._updateThemeColors(isDark);
 
@@ -24329,7 +24132,7 @@ $('hdr-cfg').addEventListener('click', () => {
 
 $('hdr-file').style.cursor = 'pointer';
 $('hdr-file').addEventListener('click', () => {
-  $('btn-sel').click();
+  UI.chooseAndParseLog();
 });
 
 $('hdr-sla').addEventListener('click', () => {
@@ -24541,8 +24344,10 @@ const CMD = (() => {
     { id:'v-stats',  cat:'View', name:'Stats Dashboard',  hint:'Alt+5', icon:'◧', action:()=>UI.svm('stats') },
     { id:'v-graph',  cat:'View', name:'Dependency Graph', hint:'Alt+6', icon:'⚬', action:()=>UI.svm('graph') },
     { id:'v-3d',     cat:'View', name:'3D Landscape',     hint:'Alt+7', icon:'◇', action:()=>UI.svm('3d') },
+    { id:'v-query',  cat:'View', name:'Query (LQL)',      icon:'>_', action:()=>UI.svm('query') },
+    { id:'v-diff',   cat:'View', name:'Diff Comparison',  icon:'⇄', action:()=>UI.svm('diff') },
     { id:'v-cfg',    cat:'View', name:'Settings & Configuration', hint:'Alt+8', icon:'⚙', action:()=>UI.svm('cfg') },
-    { id:'v-hlp',    cat:'View', name:'Help Screen',      hint:'Alt+0', icon:'❓', action:()=>UI.svm('hlp') },
+    { id:'v-hlp',    cat:'View', name:'Help Screen',      hint:'Alt+0', icon:'?', action:()=>UI.svm('hlp') },
     // Exports
     { id:'e-csv',  cat:'Export', name:'Export CSV',           icon:'▤', action:()=>EXP.csv() },
     { id:'e-json', cat:'Export', name:'Export JSON Tree',      icon:'{ }', action:()=>EXP.json() },
@@ -24558,17 +24363,16 @@ const CMD = (() => {
     { id:'a-search', cat:'App', name:'Focus Search',        hint:'/',   icon:'⌕', action:()=>{ CMD.close(); $('hdr-search').focus(); } },
     { id:'a-idb',    cat:'App', name:'Clear IDB Cache',     icon:'⌧',   action:()=>{ IDB.clear&&IDB.clear(); toast('IDB cache cleared.','info'); } },
     { id:'a-sample', cat:'App', name:'Download Sample Log', icon:'⬇',   action:()=>{ CMD.close(); dlSample&&dlSample(); } },
-    // Themes
-    { id:'t-dark', cat:'Theme', name:'Theme: Obsidian Terminal (Dark)', icon:'☾', action:()=>Theme.apply('dark') },
-    { id:'t-midnight', cat:'Theme', name:'Theme: Midnight (OLED Black)', icon:'☾', action:()=>Theme.apply('midnight') },
-    { id:'t-aurora', cat:'Theme', name:'Theme: Aurora (Navy/Cyan)', icon:'☼', action:()=>Theme.apply('aurora') },
-    { id:'t-forest', cat:'Theme', name:'Theme: Forest (Earthy Green)', icon:'☼', action:()=>Theme.apply('forest') },
-    { id:'t-crimson', cat:'Theme', name:'Theme: Crimson (Noir Red)', icon:'☾', action:()=>Theme.apply('crimson') },
-    { id:'t-ivory', cat:'Theme', name:'Theme: Ivory Warm (Light)', icon:'☼', action:()=>Theme.apply('ivory') },
-    { id:'t-nordic', cat:'Theme', name:'Theme: Nordic Frost (Light)', icon:'☼', action:()=>Theme.apply('nordic') },
-    { id:'t-paper', cat:'Theme', name:'Theme: Paper Craft (Light)', icon:'☼', action:()=>Theme.apply('paper') },
-    { id:'t-blueprint', cat:'Theme', name:'Theme: Blueprint (Light)', icon:'☼', action:()=>Theme.apply('blueprint') },
-    { id:'t-solarized', cat:'Theme', name:'Theme: Solarized (Light)', icon:'☼', action:()=>Theme.apply('solarized') },
+    // Themes (dynamically sourced from Theme.THEMES)
+    ...(typeof Theme !== 'undefined' && Array.isArray(Theme.THEMES)
+      ? Theme.THEMES.map(t => ({
+          id: 't-' + t.id,
+          cat: 'Theme',
+          name: `Theme: ${t.label} (${t.type === 'light' ? 'Light' : 'Dark'})`,
+          icon: t.type === 'light' ? '☼' : '☾',
+          action: () => Theme.apply(t.id)
+        }))
+      : []),
     // Settings Preferences
     { id:'c-focus',  cat:'Settings', name:'Toggle Focus Mode', hint:'F', icon:'⛶', action:()=>UI.toggleFocusMode&&UI.toggleFocusMode() },
     { id:'c-density-compact', cat:'Settings', name:'Set Density: Compact', icon:'▤', action:()=>{
@@ -25051,6 +24855,23 @@ S.appPrefs = {
 };
 
 const SETTINGS_ADDITIONS = (() => {
+  const PREFS_KEY = 'll-prefs';
+  function _savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(S.appPrefs)); } catch (_) {}
+  }
+  function _loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') Object.assign(S.appPrefs, parsed);
+      }
+    } catch (_) {}
+    if (S.appPrefs.globalSlaThresholdMs) S.globalSlaThresholdMs = S.appPrefs.globalSlaThresholdMs;
+    if (S.appPrefs.slaWarningPct) S.slaWarningPct = S.appPrefs.slaWarningPct;
+    if (S.appPrefs.outlierMultiplier) S.outlierMultiplier = S.appPrefs.outlierMultiplier;
+  }
+
   function _buildHTML() {
     const curSla = S.globalSlaThresholdMs || 2000;
     const curWarn = S.slaWarningPct || 80;
@@ -25074,16 +24895,6 @@ const SETTINGS_ADDITIONS = (() => {
             </div>
             <div class="pref-ctrl">
               <button class="btn btn-xs btn-d" id="btn-idb-clear"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:2px;vertical-align:-1px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>Clear Cache</button>
-            </div>
-          </div>
-          <div class="pref-row">
-            <span class="pref-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span>
-            <div class="pref-label">
-              <div>Worker Status</div>
-              <div class="pref-sub">Web Worker background parse engine</div>
-            </div>
-            <div class="pref-ctrl">
-              <span class="badge b-green" id="pref-worker-status">Active</span>
             </div>
           </div>
         </div>
@@ -25290,6 +25101,7 @@ const SETTINGS_ADDITIONS = (() => {
 
   function _applyDensity(d) {
     S.appPrefs.fontDensity = d;
+    _savePrefs();
     const padMap = { compact:'3px 8px', normal:'5px 11px', comfortable:'8px 11px' };
     const pad = padMap[d] || padMap.normal;
     document.querySelectorAll('summary.ts').forEach(s => {
@@ -25300,12 +25112,14 @@ const SETTINGS_ADDITIONS = (() => {
 
   function _applyAnimSpeed(v) {
     S.appPrefs.animationSpeed = v;
+    _savePrefs();
     const dur = v === 0 ? '0ms' : (v * 220) + 'ms';
     document.documentElement.style.setProperty('--anim-dur', dur);
   }
 
   function _applyGanttH(h) {
     S.appPrefs.ganttBarHeight = h;
+    _savePrefs();
     document.querySelectorAll('.g-row').forEach(r => {
       r.style.minHeight = h + 'px';
     });
@@ -25313,6 +25127,7 @@ const SETTINGS_ADDITIONS = (() => {
 
   function _applyMonoFont(key) {
     S.appPrefs.monoFont = key;
+    _savePrefs();
     const fonts = {
       default: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
       jetbrains: '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace',
@@ -25326,21 +25141,25 @@ const SETTINGS_ADDITIONS = (() => {
 
   function _applyTreeGuides(enabled) {
     S.appPrefs.treeGuideLines = enabled;
+    _savePrefs();
     document.body.classList.toggle('hide-tree-guides', !enabled);
   }
 
   function _applyGanttRounded(enabled) {
     S.appPrefs.ganttRoundedBars = enabled;
+    _savePrefs();
     document.body.classList.toggle('g-rounded-bars', enabled);
   }
 
   function _applyHighContrast(enabled) {
     S.appPrefs.highContrastBorders = enabled;
+    _savePrefs();
     document.body.classList.toggle('high-contrast-mode', enabled);
   }
 
   function _applySlaPulse(enabled) {
     S.appPrefs.slaPulseAnimation = enabled;
+    _savePrefs();
     document.body.classList.toggle('no-sla-pulse', !enabled);
   }
 
@@ -25413,14 +25232,42 @@ const SETTINGS_ADDITIONS = (() => {
     hdr.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
   }
 
+  function _syncControls() {
+    const as = $('pref-anim-speed');
+    if (as) { as.value = S.appPrefs.animationSpeed; if ($('pref-anim-speed-val')) $('pref-anim-speed-val').textContent = Number(S.appPrefs.animationSpeed).toFixed(1) + '×'; }
+    if ($('pref-density')) $('pref-density').value = S.appPrefs.fontDensity || 'normal';
+    const gh = $('pref-gantt-h');
+    if (gh) { gh.value = S.appPrefs.ganttBarHeight; if ($('pref-gantt-h-val')) $('pref-gantt-h-val').textContent = S.appPrefs.ganttBarHeight + 'px'; }
+    if ($('pref-hl-toggle')) $('pref-hl-toggle').checked = S.appPrefs.enableHighlighting !== false;
+    if ($('pref-mono-font')) $('pref-mono-font').value = S.appPrefs.monoFont || 'default';
+    if ($('pref-tree-guides')) $('pref-tree-guides').checked = S.appPrefs.treeGuideLines !== false;
+    if ($('pref-gantt-rounded')) $('pref-gantt-rounded').checked = !!S.appPrefs.ganttRoundedBars;
+    if ($('pref-high-contrast')) $('pref-high-contrast').checked = !!S.appPrefs.highContrastBorders;
+    if ($('pref-global-sla')) $('pref-global-sla').value = S.globalSlaThresholdMs || 2000;
+    if ($('pref-sla-warn')) $('pref-sla-warn').value = S.slaWarningPct || 80;
+    if ($('pref-sla-warn-val')) $('pref-sla-warn-val').textContent = (S.slaWarningPct || 80) + '%';
+    if ($('pref-outlier-mult')) $('pref-outlier-mult').value = String(S.outlierMultiplier || 3.0);
+    if ($('pref-sla-pulse')) $('pref-sla-pulse').checked = S.appPrefs.slaPulseAnimation !== false;
+    _applyAnimSpeed(S.appPrefs.animationSpeed);
+    _applyDensity(S.appPrefs.fontDensity || 'normal');
+    _applyGanttH(S.appPrefs.ganttBarHeight);
+    _applyMonoFont(S.appPrefs.monoFont || 'default');
+    _applyTreeGuides(S.appPrefs.treeGuideLines !== false);
+    _applyGanttRounded(!!S.appPrefs.ganttRoundedBars);
+    _applyHighContrast(!!S.appPrefs.highContrastBorders);
+    _applySlaPulse(S.appPrefs.slaPulseAnimation !== false);
+  }
+
   function init() {
     const panel = $('p-gs');
     if (!panel) return;
+    _loadPrefs();
 
     // Inject HTML
     const div = document.createElement('div');
     div.innerHTML = _buildHTML();
     panel.appendChild(div);
+    _syncControls();
 
     // Wire section toggles
     _wireSection('ss-perf-hdr', 'ss-perf-body');
@@ -25471,6 +25318,7 @@ const SETTINGS_ADDITIONS = (() => {
     if (hlToggle) {
       hlToggle.addEventListener('change', e => {
         S.appPrefs.enableHighlighting = e.target.checked;
+        _savePrefs();
         if (!e.target.checked) SEARCH_HL.clear();
         else {
           const q = $('hdr-search')?.value?.trim();
@@ -25510,6 +25358,7 @@ const SETTINGS_ADDITIONS = (() => {
         const val = parseInt(e.target.value, 10) || 2000;
         S.globalSlaThresholdMs = val;
         S.appPrefs.globalSlaThresholdMs = val;
+        _savePrefs();
         document.querySelectorAll('.sla-preset-btn').forEach(b => {
           b.classList.toggle('active', parseInt(b.dataset.sla, 10) === val);
         });
@@ -25523,6 +25372,7 @@ const SETTINGS_ADDITIONS = (() => {
         if (globalSla) globalSla.value = val;
         S.globalSlaThresholdMs = val;
         S.appPrefs.globalSlaThresholdMs = val;
+        _savePrefs();
         document.querySelectorAll('.sla-preset-btn').forEach(b => b.classList.remove('active'));
         e.currentTarget.classList.add('active');
       });
@@ -25536,6 +25386,7 @@ const SETTINGS_ADDITIONS = (() => {
         $('pref-sla-warn-val').textContent = val + '%';
         S.slaWarningPct = val;
         S.appPrefs.slaWarningPct = val;
+        _savePrefs();
       });
     }
 
@@ -25546,6 +25397,7 @@ const SETTINGS_ADDITIONS = (() => {
         const val = parseFloat(e.target.value);
         S.outlierMultiplier = val;
         S.appPrefs.outlierMultiplier = val;
+        _savePrefs();
       });
     }
 
@@ -25562,7 +25414,7 @@ const SETTINGS_ADDITIONS = (() => {
     }
   }
 
-  return { init, _applyDensity, _applyAnimSpeed, _applyGanttH, _applyMonoFont, _applyTreeGuides, _applyGanttRounded, _applyHighContrast, _applySlaPulse, recalcSla };
+  return { init, _applyDensity, _applyAnimSpeed, _applyGanttH, _applyMonoFont, _applyTreeGuides, _applyGanttRounded, _applyHighContrast, _applySlaPulse, _savePrefs, recalcSla };
 })();
 
 SETTINGS_ADDITIONS.init();
@@ -25698,6 +25550,7 @@ const SETTINGS_IO = {
             $('pref-sla-pulse').checked = S.appPrefs.slaPulseAnimation;
             SETTINGS_ADDITIONS._applySlaPulse(S.appPrefs.slaPulseAnimation);
           }
+          if (SETTINGS_ADDITIONS._savePrefs) SETTINGS_ADDITIONS._savePrefs();
         }
 
         // Theme
@@ -25874,13 +25727,22 @@ const INSPECTOR = (() => {
     const content = $('ins-body-content');
     if (!content) return;
 
-    // SLA calculations
+    // SLA calculations (honor per-node limit, recalc flags, and global SLA fallback)
+    const _fmtInsTs = (ts) => {
+      if (!ts) return 'None';
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      const p = (v, n = 2) => String(v).padStart(n, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+    };
+    const effectiveLimit = n.slaThresholdMs != null ? n.slaThresholdMs : (S.globalSlaThresholdMs || null);
     let slaBadge = '<span class="badge b-gray">None</span>';
-    if (n.slaThresholdMs != null && n.duration != null) {
-      const breached = n.duration > n.slaThresholdMs;
-      slaBadge = breached
-        ? `<span class="badge b-red">⚠️ Breached (&gt;${n.slaThresholdMs}ms)</span>`
-        : `<span class="badge b-green">✓ Compliant (&lt;${n.slaThresholdMs}ms)</span>`;
+    if (n._isSlaBreach || (effectiveLimit != null && n.duration != null && n.duration > effectiveLimit)) {
+      slaBadge = `<span class="badge b-red">Breached${effectiveLimit != null ? ` (&gt;${effectiveLimit}ms)` : ''}</span>`;
+    } else if (n._isSlaWarning) {
+      slaBadge = `<span class="badge b-amber">Warning${effectiveLimit != null ? ` (near ${effectiveLimit}ms)` : ''}</span>`;
+    } else if (effectiveLimit != null && n.duration != null) {
+      slaBadge = `<span class="badge b-green">Compliant (&le;${effectiveLimit}ms)</span>`;
     }
 
     // Annotation
@@ -25890,11 +25752,11 @@ const INSPECTOR = (() => {
            <div style="font-weight:bold; font-size: 12px; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em;">Sticky Note</div>
            <div style="font-size: 12px; white-space:pre-wrap; line-height:1.4;">${esc(noteText)}</div>
            <div class="ins-actions-row">
-             <button class="btn btn-xs" onclick="UI.openAnn(INSPECTOR.getActiveNode())">Edit Note</button>
+             <button class="btn btn-xs" data-ins-action="edit-ann">Edit Note</button>
            </div>
          </div>`
       : `<div class="ins-actions-row">
-           <button class="btn btn-xs btn-d" onclick="UI.openAnn(INSPECTOR.getActiveNode())">✚ Add Sticky Note</button>
+           <button class="btn btn-xs btn-d" data-ins-action="edit-ann">+ Add Sticky Note</button>
          </div>`;
 
     // Trace
@@ -25939,16 +25801,16 @@ const INSPECTOR = (() => {
             
             <div class="ins-grid-lbl">Thread</div>
             <div class="ins-grid-val">
-              <span class="badge b-gray" style="cursor:pointer;" onclick="UI.sw('${esc(n.thread)}')" title="Switch to this thread">${esc(n.thread)}</span>
+              <span class="badge b-gray" style="cursor:pointer;" data-ins-action="switch-thread" data-thread="${esc(n.thread)}" title="Switch to this thread">${esc(n.thread)}</span>
             </div>
 
             ${traceRow}
             
             <div class="ins-grid-lbl">Start Time</div>
-            <div class="ins-grid-val">${n.timestamp ? esc(new Date(n.timestamp).toLocaleString()) : 'None'}</div>
+            <div class="ins-grid-val" style="font-family:var(--mono);font-size:11px;">${esc(_fmtInsTs(n.timestamp))}</div>
             
             <div class="ins-grid-lbl">End Time</div>
-            <div class="ins-grid-val">${n.endTimestamp ? esc(new Date(n.endTimestamp).toLocaleString()) : 'None'}</div>
+            <div class="ins-grid-val" style="font-family:var(--mono);font-size:11px;">${esc(_fmtInsTs(n.endTimestamp))}</div>
             
             <div class="ins-grid-lbl">Duration</div>
             <div class="ins-grid-val">${durationVal}</div>
@@ -25965,8 +25827,8 @@ const INSPECTOR = (() => {
         <div class="ins-card">
           <pre class="ins-payload-pre" id="ins-payload-text">${esc(n.payload || n.rawLine || 'No payload')}</pre>
           <div class="ins-actions-row">
-            <button class="btn btn-xs btn-bl" onclick="INSPECTOR.copyPayload()">Copy Payload</button>
-            <button class="btn btn-xs" onclick="INSPECTOR.copyJSON()">Copy Node JSON</button>
+            <button class="btn btn-xs btn-bl" data-ins-action="copy-payload">Copy Payload</button>
+            <button class="btn btn-xs" data-ins-action="copy-json">Copy Node JSON</button>
           </div>
         </div>
       </div>
@@ -26034,6 +25896,19 @@ const INSPECTOR = (() => {
   function init() {
     const closeBtn = $('btn-ins-close');
     if (closeBtn) closeBtn.addEventListener('click', close);
+    const body = $('ins-body-content');
+    if (body && !body._insWired) {
+      body._insWired = true;
+      body.addEventListener('click', e => {
+        const el = e.target.closest('[data-ins-action]');
+        if (!el) return;
+        const act = el.dataset.insAction;
+        if (act === 'switch-thread' && el.dataset.thread) UI.sw(el.dataset.thread);
+        else if (act === 'edit-ann') UI.openAnn(INSPECTOR.getActiveNode());
+        else if (act === 'copy-payload') copyPayload();
+        else if (act === 'copy-json') copyJSON();
+      });
+    }
   }
 
   return { init, open, close, isOpen, syncVisibility, getActiveNode, copyPayload, copyJSON };
@@ -26303,12 +26178,18 @@ const TRACE_EXPLORER = (function() {
     wrap.innerHTML = metricsHtml + searchHtml + tableHtml;
     el.appendChild(wrap);
 
-    // Bind search input events
+    // Bind search input events (preserve focus & caret across re-render)
     const searchInp = el.querySelector('#trace-search-input');
     if (searchInp) {
       searchInp.addEventListener('input', e => {
+        const pos = e.target.selectionStart;
         _filterQuery = e.target.value;
         render(el);
+        const restored = el.querySelector('#trace-search-input');
+        if (restored) {
+          restored.focus();
+          try { restored.setSelectionRange(pos, pos); } catch (_) {}
+        }
       });
     }
     wrap.addEventListener('click', e => {
@@ -26435,8 +26316,8 @@ UI.rv = function() {
       }
       S.trees = tempTrees;
     } else {
-      let originalActiveThrTree = S.trees[S.activeThr] || [];
-      S.trees[S.activeThr] = filterByRules(originalActiveThrTree);
+      const originalActiveThrTree = S.trees[S.activeThr] || [];
+      S.trees = { ...S.trees, [S.activeThr]: filterByRules(originalActiveThrTree) };
     }
   }
 
@@ -26464,8 +26345,8 @@ UI.rv = function() {
       }
       S.trees = tempTrees;
     } else {
-      let originalActiveThrTree = S.trees[S.activeThr] || [];
-      S.trees[S.activeThr] = filterByDay(originalActiveThrTree);
+      const originalActiveThrTree = S.trees[S.activeThr] || [];
+      S.trees = { ...S.trees, [S.activeThr]: filterByDay(originalActiveThrTree) };
     }
   }
 
@@ -26605,13 +26486,7 @@ UI.rv = function() {
   }
 
   // Draw query language view if active
-  if (S.viewMode === 'query') {
-    const r = $('res');
-    r.innerHTML = '';
-    LQL.render(r);
-  }
-
-  // Draw diff compare view if active
+  // Draw diff compare view if active (LQL already rendered inside UI.rv)
   if (S.viewMode === 'diff') {
     const r = $('res');
     r.innerHTML = '';
@@ -27896,7 +27771,6 @@ const DIFF = {
               <span class="trunc" style="flex:1;">${esc(nA.ruleName)}</span>
               <span style="color:var(--t4); margin-left:6px; flex-shrink:0; font-size: 12px;">${tsA}</span>
               <span style="color:var(--t4); margin-left:6px; flex-shrink:0; font-weight:bold;">${durA}</span>
-              <span style="margin-left:8px; flex-shrink:0; opacity:0; pointer-events:none;">${btn}</span>
             </div>
           `;
           rightCol = `
@@ -28039,6 +27913,19 @@ const DIFF = {
   
   lcsDiff(arrA, arrB) {
     const m = arrA.length, n = arrB.length;
+    // Guard against O(m*n) memory blow-up on large logs
+    if (m * n > 2_000_000) {
+      const result = [];
+      const minLen = Math.min(m, n);
+      for (let i = 0; i < minLen; i++) {
+        if (arrA[i].ruleId === arrB[i].ruleId) result.push({ type: 'match', nodeA: arrA[i], nodeB: arrB[i] });
+        else { result.push({ type: 'remove', node: arrA[i] }); result.push({ type: 'add', node: arrB[i] }); }
+      }
+      for (let i = minLen; i < m; i++) result.push({ type: 'remove', node: arrA[i] });
+      for (let j = minLen; j < n; j++) result.push({ type: 'add', node: arrB[j] });
+      if (typeof toast === 'function') toast('Sequence too large for exact LCS — showing positional diff.', 'warn');
+      return result;
+    }
     const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
     
     for (let i = 1; i <= m; i++) {
@@ -29080,7 +28967,7 @@ const GANTT_ZOOM_PAN = {
       const lblW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gantt-lbl-w')) || 170;
       const availW = Math.max(100, container.clientWidth - lblW);
       const baseTrackW = Math.max(availW, 1100);
-      const fitZoom = Math.max(0.2, Math.min(8, parseFloat((availW / baseTrackW).toFixed(2))));
+      const fitZoom = Math.max(0.5, Math.min(8, parseFloat((availW / baseTrackW).toFixed(2))));
       this.applyZoom(fitZoom);
     } else {
       this.applyZoom(1);
@@ -29155,12 +29042,14 @@ const GANTT_ZOOM_PAN = {
         const width = Math.abs(curX - startDragX);
         dragBox.remove();
         if (width > 20) {
-          const trk = container.querySelector('.g-trk');
+          const trk = container.querySelector('.g-trk') || container.querySelector('.swim-track-wrap');
           const trackWidth = trk ? trk.clientWidth : 0;
+          const lblW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gantt-lbl-w')) || 170;
+          const adjLeft = Math.max(0, left - lblW);
           const tree = SELECTORS.getActiveTree();
           if (tree.length > 0 && trackWidth > 0) {
             const rs = tree[0].timestamp || 0, rd = mEnd(tree) - rs;
-            S.timeFilterRange = { start: rs + (left/trackWidth)*rd, end: rs + ((left+width)/trackWidth)*rd };
+            S.timeFilterRange = { start: rs + (adjLeft/trackWidth)*rd, end: rs + ((adjLeft+width)/trackWidth)*rd };
             UI.rv(); BCB.render();
           }
         }
@@ -29473,7 +29362,7 @@ SWIMLANE.init = function(el) {
 
   el.innerHTML = `
     <div class="gw" style="display:flex; flex-direction:column; height:100%;">
-      <div class="pt g-toolbar" style="display:flex; align-items:center; gap:6px; padding:6px 12px; background:var(--bg-2); border-bottom:1px solid var(--bdr); min-height:38px; height:38px; box-sizing:border-box; white-space:nowrap; overflow:hidden;">
+      <div class="pt g-toolbar" style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:6px 12px; background:var(--bg-2); border-bottom:1px solid var(--bdr); min-height:38px; height:auto; box-sizing:border-box;">
         <span style="font-weight:700; font-size:12px; display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
           <span style="color:var(--amber);">⧇</span> Swimlane Studio
         </span>
@@ -29486,7 +29375,6 @@ SWIMLANE.init = function(el) {
           <button class="btn btn-xs ${SWIM.groupBy === 'rule' ? 'btn-p' : 'btn-g'}" id="btn-swim-grp-rule" style="padding:2px 7px; font-size:11px; border-radius:0; border-left:1px solid var(--bdr);">Rule</button>
           <button class="btn btn-xs ${SWIM.groupBy === 'level' ? 'btn-p' : 'btn-g'}" id="btn-swim-grp-level" style="padding:2px 7px; font-size:11px; border-radius:0; border-left:1px solid var(--bdr);">Level</button>
         </div>
-        <input type="checkbox" id="chk-swim-groupby" style="display:none;" ${SWIM.groupByRule ? 'checked' : ''}>
 
         <div style="border-left:1px solid var(--bdr); height:14px; margin:0 2px; flex-shrink:0;"></div>
         <div class="btn-group" style="display:inline-flex; border-radius:var(--rounded-xs); overflow:hidden; border:1px solid var(--bdr); flex-shrink:0;">
@@ -29497,7 +29385,7 @@ SWIMLANE.init = function(el) {
         <div style="border-left:1px solid var(--bdr); height:14px; margin:0 2px; flex-shrink:0;"></div>
         <div style="position:relative; display:inline-flex; align-items:center; flex-shrink:0;">
           <input type="text" id="swim-search-inp" placeholder="Filter spans..." value="${esc(SWIM.filterText)}" style="width:115px; height:22px; padding:0 18px 0 6px; font-size:11px; font-family:var(--ui); background:var(--bg-1); border:1px solid var(--bdr); border-radius:var(--rounded-xs); color:var(--t1);" />
-          <span id="btn-swim-clear-search" style="position:absolute; right:5px; font-size:10px; cursor:pointer; color:var(--t3); display:${SWIM.filterText ? 'inline-block' : 'none'};" title="Clear search">✕</span>
+          <button type="button" id="btn-swim-clear-search" style="position:absolute; right:3px; font-size:11px; line-height:1; background:none; border:none; padding:2px; cursor:pointer; color:var(--t3); display:${SWIM.filterText ? 'inline-block' : 'none'};" aria-label="Clear search" title="Clear search">✕</button>
         </div>
 
         <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; font-size:11px; user-select:none; color:${SWIM.errorsOnly ? 'var(--red)' : 'var(--t2)'}; font-weight:${SWIM.errorsOnly ? '700' : '500'}; flex-shrink:0;">
@@ -29533,7 +29421,7 @@ SWIMLANE.init = function(el) {
         </div>
       </div>
 
-      <div style="flex:1; overflow-y:auto; overflow-x:hidden; position:relative;" id="swim-lanes-rows">
+      <div style="flex:1; overflow-y:auto; overflow-x:auto; position:relative;" id="swim-lanes-rows">
         ${lanesHtml}
         <div class="swim-crosshair-line" id="swim-crosshair-line"></div>
         <div class="swim-crosshair-pill" id="swim-crosshair-pill">+0ms</div>
@@ -30471,7 +30359,7 @@ UI.openAnn = function(node) {
               <span class="comment-delete" style="cursor:pointer; color:var(--red); font-size:12px; margin-left:4px;">✕</span>
             </span>
           </div>
-          <div style="font-size: 12px; margin-top:4px; line-height:1.5;">${esc(c.body)}</div>
+          <div style="font-size: 12px; margin-top:4px; line-height:1.5;">${(typeof UTILS !== 'undefined' && UTILS.renderMarkdown) ? UTILS.renderMarkdown(c.body) : esc(c.body)}</div>
         </div>
       `;
     });
@@ -30500,8 +30388,7 @@ UI.openAnn = function(node) {
   };
   
   modal.innerHTML = `
-    <div style="position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; display:flex; align-items:center; justify-content:center; padding:12px;">
-      <div style="background:var(--bg-2); border:1px solid var(--bdr-h); border-radius:var(--rounded-lg); width:480px; max-width:100%; display:flex; flex-direction:column; max-height:86vh; box-shadow:var(--shd-lg); overflow:hidden;">
+      <div class="modal" style="width:480px; max-width:100%; display:flex; flex-direction:column; max-height:86vh; overflow:hidden; padding:0;">
         <div style="padding:12px; border-bottom:1px solid var(--bdr); display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="font-weight:bold; font-size:13px; font-family:var(--display);">${esc(node.elementName || node.ruleName)}</div>
@@ -30520,7 +30407,6 @@ UI.openAnn = function(node) {
           </div>
         </div>
       </div>
-    </div>
   `;
   
   drawComments();
@@ -30546,10 +30432,16 @@ UI.openAnn = function(node) {
     ANNOTATIONS_SUMMARY.render();
   });
   
-  modal.querySelector('#btn-ann-close').addEventListener('click', () => {
+  const closeAnnModal = () => {
+    document.removeEventListener('keydown', onAnnKey);
+    modal.onclick = null;
     modal.classList.add('hidden');
     modal.innerHTML = '';
-  });
+  };
+  const onAnnKey = e => { if (e.key === 'Escape') closeAnnModal(); };
+  document.addEventListener('keydown', onAnnKey);
+  modal.onclick = e => { if (e.target === modal) closeAnnModal(); };
+  modal.querySelector('#btn-ann-close').addEventListener('click', closeAnnModal);
 };
 
 // G2 Annotation Summary panel in Help panel (p-hlp)
@@ -31232,10 +31124,19 @@ const RCONF = {
   
   open(callback) {
     const modal = document.createElement('div');
-    modal.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; display:flex; align-items:center; justify-content:center; padding:12px;';
+    modal.className = 'mm';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Configure HTML Report Options');
+    const themeOpts = (typeof Theme !== 'undefined' && Array.isArray(Theme.THEMES) ? Theme.THEMES : [{ id: 'dark', label: 'Obsidian', type: 'dark' }])
+      .map(t => `<option value="${esc(t.id)}" ${this.options.theme===t.id?'selected':''}>${esc(t.label)} (${t.type === 'light' ? 'Light' : 'Dark'})</option>`)
+      .join('');
     modal.innerHTML = `
-      <div style="background:var(--bg-2); border:1px solid var(--bdr-h); border-radius:var(--rounded-lg); width:440px; max-width:100%; box-shadow:var(--shd-lg); padding:16px; display:flex; flex-direction:column; gap:12px;">
-        <div style="font-weight:bold; font-size:14px; font-family:var(--display); border-bottom:1px solid var(--bdr); padding-bottom:8px;">⚙️ Configure HTML Report Options</div>
+      <div class="modal" style="width:440px; max-width:100%; padding:16px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;font-weight:bold; font-size:14px; font-family:var(--display); border-bottom:1px solid var(--bdr); padding-bottom:8px;">
+          <span>Configure HTML Report Options</span>
+          <button class="btn-i" id="btn-rconf-x" type="button" aria-label="Close report options">✕</button>
+        </div>
         
         <div class="f">
           <div class="fl">Report Title</div>
@@ -31273,14 +31174,7 @@ const RCONF = {
         
         <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
           <span style="font-size: 12px;">Theme:</span>
-          <select class="inp" id="r-theme" style="font-size: 12px; padding:4px; width:auto;">
-            <option value="dark"     ${this.options.theme==='dark'?'selected':''}>Obsidian (Dark)</option>
-            <option value="ivory"    ${this.options.theme==='ivory'?'selected':''}>Ivory (Light)</option>
-            <option value="aurora"   ${this.options.theme==='aurora'?'selected':''}>Aurora</option>
-            <option value="midnight" ${this.options.theme==='midnight'?'selected':''}>Midnight</option>
-            <option value="forest"   ${this.options.theme==='forest'?'selected':''}>Forest</option>
-            <option value="crimson"  ${this.options.theme==='crimson'?'selected':''}>Crimson</option>
-          </select>
+          <select class="inp" id="r-theme" style="font-size: 12px; padding:4px; width:auto;">${themeOpts}</select>
         </div>
         
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
@@ -31291,8 +31185,12 @@ const RCONF = {
     `;
     
     document.body.appendChild(modal);
-    
-    modal.querySelector('#btn-rconf-cancel').addEventListener('click', () => modal.remove());
+    const closeRconf = () => { document.removeEventListener('keydown', onKey); modal.remove(); };
+    const onKey = e => { if (e.key === 'Escape') closeRconf(); };
+    document.addEventListener('keydown', onKey);
+    modal.addEventListener('click', e => { if (e.target === modal) closeRconf(); });
+    modal.querySelector('#btn-rconf-x').addEventListener('click', closeRconf);
+    modal.querySelector('#btn-rconf-cancel').addEventListener('click', closeRconf);
     modal.querySelector('#btn-rconf-generate').addEventListener('click', () => {
       this.options.title = modal.querySelector('#r-title').value;
       this.options.author = modal.querySelector('#r-author').value;
@@ -31305,7 +31203,7 @@ const RCONF = {
       this.options.rules = modal.querySelector('#r-chk-rules').checked;
       this.options.theme = modal.querySelector('#r-theme').value;
       
-      modal.remove();
+      closeRconf();
       callback();
     });
   }
@@ -31959,13 +31857,15 @@ if (CFG.persist) {
   };
 }
 
-// Global hotkeys Ctrl+Z/Ctrl+Y
+// Global hotkeys Ctrl+Z/Ctrl+Y (never hijack native typing undo inside inputs)
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+  const t = e.target;
+  if (t && (t.matches?.('input,textarea,select,[contenteditable="true"],[contenteditable=""]') || t.isContentEditable)) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
     e.preventDefault();
     UNDO.undo();
   }
-  if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+  if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
     e.preventDefault();
     UNDO.redo();
   }
@@ -32035,13 +31935,20 @@ PIN.render = function() {
   
   container.innerHTML = `
     <div style="border-top:1px solid var(--bdr); margin-top:14px; padding-top:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
         <span style="font-size: 12px; font-weight:bold; color:var(--amber); display:flex; align-items:center; gap:5px;"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span> Bookmark Groups</span>
-        <button class="btn btn-xs" id="btn-pin-new-group" style="padding:2px 4px;">+ Group</button>
+        <button class="btn btn-xs" id="btn-pin-new-group" style="padding:2px 6px;">+ Group</button>
+      </div>
+      <div id="pin-new-group-row" style="display:none;gap:4px;margin-bottom:6px;">
+        <input class="inp" id="pin-new-group-inp" type="text" placeholder="Group name…" style="flex:1;height:24px;font-size:11px;padding:2px 6px;"/>
+        <button class="btn btn-p btn-xs" id="btn-pin-new-group-ok" type="button">Add</button>
       </div>
       <div id="pin-groups-list">${html}</div>
     </div>
   `;
+  const totalPins = Object.values(this.groups).reduce((s, g) => s + Object.keys(g).length, 0);
+  const cntEl = $('pin-count');
+  if (cntEl) cntEl.textContent = String(totalPins);
   
   // Wire group clicks and delete buttons
   container.querySelectorAll('.pin-item').forEach(item => {
@@ -32051,6 +31958,7 @@ PIN.render = function() {
         const id = item.dataset.id;
         const gName = item.dataset.g;
         delete this.groups[gName][id];
+        if (S.pins && !Object.values(this.groups).some(g => g[id])) delete S.pins[id];
         this.render();
         UI.rv();
         return;
@@ -32075,11 +31983,23 @@ PIN.render = function() {
   });
   
   container.querySelector('#btn-pin-new-group').addEventListener('click', () => {
-    const name = prompt('Enter new bookmark group name:');
-    if (name && name.trim()) {
-      this.groups[name.trim()] = {};
+    const row = container.querySelector('#pin-new-group-row');
+    const inp = container.querySelector('#pin-new-group-inp');
+    if (row) row.style.display = row.style.display === 'flex' ? 'none' : 'flex';
+    if (row?.style.display === 'flex' && inp) inp.focus();
+  });
+  const submitGroup = () => {
+    const inp = container.querySelector('#pin-new-group-inp');
+    const name = inp?.value.trim();
+    if (name) {
+      if (!this.groups[name]) this.groups[name] = {};
       this.render();
     }
+  };
+  container.querySelector('#btn-pin-new-group-ok')?.addEventListener('click', submitGroup);
+  container.querySelector('#pin-new-group-inp')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); submitGroup(); }
+    else if (e.key === 'Escape') { const row = container.querySelector('#pin-new-group-row'); if (row) row.style.display = 'none'; }
   });
 };
 
@@ -32522,9 +32442,15 @@ const ONBOARD = (() => {
      * loadDemo — bundles the sample config + log text,
      * feeds them through the normal parse pipeline, then dismisses.
      */
-    async loadDemo() {
+    async loadDemo(triggerBtn) {
       const loadingEl = _loading();
       const featuresEl = _features();
+      const empBtn = triggerBtn || $('btn-emp-demo');
+      const prevEmpHtml = empBtn ? empBtn.innerHTML : null;
+      if (empBtn && _ov()?.classList.contains('hidden')) {
+        empBtn.disabled = true;
+        empBtn.textContent = 'Loading…';
+      }
 
       // Guard flag prevents CFG.load auto-dismiss from firing during demo sequence
       this._demoInProgress = true;
@@ -32534,8 +32460,6 @@ const ONBOARD = (() => {
       if (loadingEl) loadingEl.classList.add('vis');
       this._setLoadingText('Loading demo config…');
 
-      await this._delay(220);
-
       // Step 1: load the demo config through the normal CFG pipeline
       try {
         CFG.load(JSON.parse(JSON.stringify(DEMO_CFG)));
@@ -32543,11 +32467,11 @@ const ONBOARD = (() => {
       } catch (e) {
         toast('Demo config error: ' + e.message, 'error');
         this._resetLoading();
+        if (empBtn && prevEmpHtml != null) { empBtn.disabled = false; empBtn.innerHTML = prevEmpHtml; }
         return;
       }
 
       this._setLoadingText('Parsing demo log…');
-      await this._delay(200);
 
       // Step 2: create a synthetic File object from the demo log text
       const demoLogContent = getSampleLogLines();
@@ -32566,7 +32490,6 @@ const ONBOARD = (() => {
       }
 
       this._setLoadingText('Building timeline…');
-      await this._delay(180);
 
       // Step 4: dismiss the overlay so the user sees the app immediately
       this._demoInProgress = false;
@@ -32632,6 +32555,7 @@ const ONBOARD = (() => {
         const btnParse = $('btn-parse'), btnAbort = $('btn-abort');
         if (btnParse) btnParse.disabled = false;
         if (btnAbort) btnAbort.disabled = true;
+        if (empBtn && prevEmpHtml != null) { empBtn.disabled = false; empBtn.innerHTML = prevEmpHtml; }
         UI.ub();
       }
     },
@@ -32966,29 +32890,43 @@ const HTIP = (() => {
   const menu = document.getElementById('hdr-overflow-menu');
   if (!moreBtn || !menu) return;
 
-  /* Populate overflow menu with state chip items */
+  /* Populate overflow menu with all real views for narrow/mobile viewports */
   function buildMenu() {
     menu.innerHTML = '';
-    const chips = document.querySelectorAll('.hdr-slot-chips .badge');
-    chips.forEach(chip => {
-      const item = document.createElement('div');
-      item.className = 'hdr-overflow-item';
-      item.textContent = chip.textContent;
-      item.title = chip.title;
+    const views = [
+      ['split', 'Split'],
+      ['gantt', 'Timeline'],
+      ['tree',  'Tree'],
+      ['trace', 'Traces'],
+      null,
+      ['stats', 'Stats'],
+      ['graph', 'Graph'],
+      ['3d',    '3D View'],
+      ['query', 'Query'],
+      ['diff',  'Diff'],
+      null,
+      ['cfg',   'Settings'],
+      ['hlp',   'Help'],
+    ];
+    views.forEach(entry => {
+      if (!entry) {
+        const sep = document.createElement('div');
+        sep.style.cssText = 'height:1px;background:var(--bdr);margin:4px 0';
+        menu.appendChild(sep);
+        return;
+      }
+      const [vid, label] = entry;
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'hdr-overflow-item' + (S.viewMode === vid ? ' active' : '');
+      item.style.cssText = 'width:100%;text-align:left;background:none;border:none;color:inherit;cursor:pointer;';
+      item.textContent = label;
+      item.addEventListener('click', () => {
+        UI.svm(vid);
+        closeMenu();
+      });
       menu.appendChild(item);
     });
-    // Also offer Help
-    const sep = document.createElement('div');
-    sep.style.cssText = 'height:1px;background:var(--bdr);margin:4px 0';
-    menu.appendChild(sep);
-    const helpItem = document.createElement('div');
-    helpItem.className = 'hdr-overflow-item';
-    helpItem.innerHTML = '<span style="font-size:13px;margin-right:4px">?</span> Open Help';
-    helpItem.addEventListener('click', () => {
-      UI.svm('hlp');
-      closeMenu();
-    });
-    menu.appendChild(helpItem);
   }
 
   function openMenu() {
@@ -33495,13 +33433,13 @@ UI.svm(S.viewMode);
         const txt = sysStatus.querySelector('.status-txt');
         if (state === 'parsing') {
           if (dot) { dot.style.background = 'var(--amber)'; dot.style.boxShadow = '0 0 8px var(--amber)'; dot.style.animation = 'pulse-amber 1s infinite'; }
-          if (txt) txt.textContent = 'SYS_STATUS // PARSING_LOG';
+          if (txt) txt.textContent = 'Parsing…';
         } else if (state === 'done') {
           if (dot) { dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 8px var(--green)'; dot.style.animation = 'pulse-green 2s infinite'; }
-          if (txt) txt.textContent = 'SYS_STATUS // LOG_LOADED';
+          if (txt) txt.textContent = 'Loaded';
         } else if (state === 'error') {
           if (dot) { dot.style.background = 'var(--red)'; dot.style.boxShadow = '0 0 8px var(--red)'; dot.style.animation = 'pulse-red 1s infinite'; }
-          if (txt) txt.textContent = 'SYS_STATUS // ERROR';
+          if (txt) txt.textContent = 'Error';
           setTimeout(() => this.resetStatus(), 2000);
         }
       }
@@ -33517,10 +33455,10 @@ UI.svm(S.viewMode);
         const hasFile = !!(S && S.logFile);
         if (hasFile) {
           if (dot) { dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 8px var(--green)'; dot.style.animation = 'pulse-green 2s infinite'; }
-          if (txt) txt.textContent = 'SYS_STATUS // LOG_LOADED';
+          if (txt) txt.textContent = 'Loaded';
         } else {
           if (dot) { dot.style.background = 'var(--red)'; dot.style.boxShadow = 'none'; dot.style.animation = 'none'; }
-          if (txt) txt.textContent = 'SYS_STATUS // IDLE';
+          if (txt) txt.textContent = 'Ready';
         }
       }
     }
@@ -33729,14 +33667,13 @@ UI.svm(S.viewMode);
       fill.style.width = '100%';
       fill.style.background = 'var(--green)';
     }
-    setTimeout(() => {
-      originalUiHprog();
-      setTimeout(() => {
-        if (fill) fill.style.background = '';
-        const details = $('prog-details');
-        if (details) details.textContent = '';
-      }, 350);
-    }, 450);
+    clearTimeout(UI._hpT2);
+    UI._hpT2 = setTimeout(() => {
+      $('prog')?.classList.add('hidden');
+      if (fill) { fill.style.width = '0%'; fill.style.background = ''; }
+      const details = $('prog-details');
+      if (details) details.textContent = '';
+    }, 300);
   };
 
   // 18. Wrap WIZ.test backdrop highlights
@@ -34076,7 +34013,7 @@ UI.svm(S.viewMode);
       
       <div class="summary-card coverage-card">
         <div class="summary-card-header">
-          <div class="summary-card-title">Rules Coverage</div>
+          <div class="summary-card-title">Rules Matched</div>
           <div class="summary-card-icon">${coverageSvg}</div>
         </div>
         <div class="summary-card-body">
@@ -34119,16 +34056,19 @@ UI.svm(S.viewMode);
       }
     }
     
+    const _wasRendered = container._llRendered;
     container.innerHTML = gridHtml;
-    
-    setTimeout(() => {
-      container.querySelectorAll('.summary-card-value-animate').forEach(el => {
-        const val = parseInt(el.dataset.val, 10) || 0;
-        const suffix = el.dataset.suffix || '';
-        el.textContent = '0' + suffix;
-        countUp(el, val, suffix);
-      });
-    }, 50);
+    container._llRendered = true;
+    if (!_wasRendered) {
+      setTimeout(() => {
+        container.querySelectorAll('.summary-card-value-animate').forEach(el => {
+          const val = parseInt(el.dataset.val, 10) || 0;
+          const suffix = el.dataset.suffix || '';
+          el.textContent = '0' + suffix;
+          countUp(el, val, suffix);
+        });
+      }, 50);
+    }
   };
 
   // Hook UI.rv to refresh summary cards after rendering

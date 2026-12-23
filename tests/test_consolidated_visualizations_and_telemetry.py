@@ -134,10 +134,10 @@ async def test_event_inspector_auto_close_conditions(page_with_data):
     assert_no_critical_errors(page)
 @pytest.mark.asyncio
 async def test_trace_explorer_navigation_metrics_and_search(blank_page):
-    """Alt+7 navigates to Trace view, renders 4 metric cards and 2 trace rows, and filters via search."""
+    """Alt+4 navigates to Trace view, renders 4 metric cards and 2 trace rows, and filters via search."""
     page = blank_page
     await page.evaluate(INJECT_TRACE_JS, TRACE_TREES)
-    await page.keyboard.press('Alt+7')
+    await page.keyboard.press('Alt+4')
 
     active = page.locator('.vt.active')
     await expect(active).to_have_attribute('data-v', 'trace')
@@ -166,7 +166,7 @@ async def test_trace_explorer_sorting_chips_and_view_jumping(blank_page):
     """Trace view supports quick filter chips, column header sorting, and direct Timeline/Tree view jumps."""
     page = blank_page
     await page.evaluate(INJECT_TRACE_JS, TRACE_TREES)
-    await page.keyboard.press('Alt+7')
+    await page.keyboard.press('Alt+4')
 
     # Quick filter chips
     chips = page.locator('.trace-chip')
@@ -202,7 +202,7 @@ async def test_trace_explorer_selection_inspector_and_clear(blank_page):
     """Selecting a trace row marks it active, auto-opens Event Inspector with slowest event, and clears cleanly."""
     page = blank_page
     await page.evaluate(INJECT_TRACE_JS, TRACE_TREES)
-    await page.keyboard.press('Alt+7')
+    await page.keyboard.press('Alt+4')
 
     row = page.locator('.trace-row-item:has-text("TX-998877")')
     await row.click()

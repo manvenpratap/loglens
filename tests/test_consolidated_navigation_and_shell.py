@@ -903,10 +903,11 @@ async def test_hero_onboarding_and_open_log_user_journey(blank_page):
     view_mode = await page.evaluate("() => S.viewMode")
     assert view_mode == 'split', f"Expected default viewMode to be 'split', got '{view_mode}'"
 
-    # 2. Verify onboarding quickstart text
-    quickstart_text = await page.locator('#ob-ov').text_content()
-    assert "Drop log or select file" in quickstart_text
-    assert "Explore views" in quickstart_text
+    # 2. Verify onboarding copy & primary actions
+    onboarding_text = await page.locator('#ob-ov').text_content()
+    assert "Local Log Timeline" in onboarding_text
+    assert "Try Demo" in onboarding_text
+    assert "Open Log File" in onboarding_text
 
     # 3. Skipping onboarding reveals #emp (empty state dropzone), not settings
     skip_btn = page.locator('#ob-skip')
