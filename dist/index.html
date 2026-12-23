@@ -9374,6 +9374,259 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   flex-wrap: wrap;
 }
 
+/* ============================================================
+   CSS §31 · CLEAN CONSOLE TOP BAR REDESIGN (macOS-calibrated)
+   ============================================================ */
+header.hdr {
+  height: 50px !important;
+  padding: 0 14px !important;
+  gap: 10px !important;
+  background: var(--bg-1) !important;
+  border-bottom: 1px solid var(--bdr) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+header.hdr .logo {
+  font-size: 16px !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+header.hdr .logo-ico {
+  width: 26px !important;
+  height: 26px !important;
+}
+/* Flat, sleek segmented control — strictly inside the 50px header */
+header.hdr .vtabs.on {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
+  height: 32px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  background: var(--bg-2) !important;
+  border: 1px solid var(--bdr-d) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+header.hdr .vt-core-group {
+  height: 100% !important;
+  gap: 2px !important;
+  align-items: center !important;
+}
+header.hdr .vtabs .vt,
+header.hdr .analysis-btn {
+  height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--t2) !important;
+  gap: 5px !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  line-height: 24px !important;
+  transition: color 0.14s ease !important;
+}
+header.hdr .vtabs .vt:hover,
+header.hdr .analysis-btn:hover {
+  color: var(--t0) !important;
+}
+header.hdr .vtabs .vt.active,
+header.hdr .analysis-btn.has-active {
+  color: var(--amber) !important;
+  font-weight: 600 !important;
+}
+header.hdr .vtabs .vt .ico svg,
+header.hdr .analysis-btn .ico svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+header.hdr .analysis-dropdown {
+  height: 100% !important;
+  margin-left: 0 !important;
+  padding-left: 3px !important;
+  border-left: 1px solid var(--bdr-d) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+#vtabs-pill {
+  top: 3px !important;
+  bottom: 3px !important;
+  background: var(--bg-1) !important;
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--bdr)) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+}
+[data-theme-type="light"] #vtabs-pill {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+/* Right side — unified baseline, calm flat chips, quiet utilities */
+header.hdr .hr {
+  margin-left: 0 !important;
+  gap: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+header.hdr .hdr-slot-badges {
+  gap: 6px !important;
+}
+header.hdr .hdr-slot-badges .badge {
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.02em !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+  animation: none !important;
+  border: 1px solid transparent !important;
+}
+header.hdr .hdr-slot-badges .badge.b-red {
+  background: color-mix(in srgb, var(--red) 13%, var(--bg-1)) !important;
+  border-color: color-mix(in srgb, var(--red) 32%, var(--bdr)) !important;
+  color: var(--red) !important;
+}
+header.hdr .hdr-slot-badges .badge.b-amber {
+  background: color-mix(in srgb, var(--amber) 13%, var(--bg-1)) !important;
+  border-color: color-mix(in srgb, var(--amber) 32%, var(--bdr)) !important;
+  color: var(--amber) !important;
+}
+header.hdr .hdr-slot-badges .badge .ico svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+header.hdr .hdr-slot-actions {
+  gap: 6px !important;
+}
+header.hdr #btn-exp-menu,
+header.hdr #btn-theme {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  background: var(--bg-2) !important;
+  border: 1px solid var(--bdr-d) !important;
+  color: var(--t1) !important;
+  font-family: var(--ui) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  gap: 6px !important;
+}
+header.hdr #btn-exp-menu:hover:not(:disabled),
+header.hdr #btn-theme:hover {
+  background: var(--bg-3) !important;
+  border-color: var(--bdr-h) !important;
+}
+header.hdr #theme-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+header.hdr #btn-theme .th-lbl {
+  font-family: var(--ui) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  color: var(--t1) !important;
+  letter-spacing: 0 !important;
+}
+header.hdr .hdr-util-group {
+  gap: 2px !important;
+  padding-left: 8px !important;
+  margin-left: 2px !important;
+  border-left: 1px solid var(--bdr-d) !important;
+  height: 20px !important;
+}
+header.hdr .hdr-util-btn {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--t3) !important;
+  box-shadow: none !important;
+}
+header.hdr .hdr-util-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+header.hdr .hdr-util-btn:hover {
+  background: var(--bg-2) !important;
+  color: var(--t0) !important;
+  border-color: transparent !important;
+}
+header.hdr .hdr-util-btn.active {
+  background: color-mix(in srgb, var(--amber) 14%, var(--bg-1)) !important;
+  color: var(--amber) !important;
+  border-color: color-mix(in srgb, var(--amber) 40%, var(--bdr)) !important;
+}
+/* Clean mobile 375px header — zero clipping, Settings/Help live inside ⋯ */
+@media (max-width: 1180px) {
+  header.hdr .hdr-slot-badges .txt {
+    white-space: nowrap;
+  }
+  header.hdr .vtabs .vt,
+  header.hdr .analysis-btn {
+    padding: 0 8px !important;
+  }
+}
+@media (max-width: 768px) {
+  header.hdr .hr {
+    margin-left: auto !important;
+  }
+  header.hdr .hdr-slot-badges {
+    display: none !important;
+  }
+}
+@media (max-width: 480px) {
+  header.hdr {
+    height: 48px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+  }
+  header.hdr .hr {
+    gap: 5px !important;
+  }
+  header.hdr .hdr-util-group {
+    display: none !important;
+  }
+  header.hdr #btn-exp-menu,
+  header.hdr #btn-theme,
+  header.hdr #hdr-more-btn {
+    min-width: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 7px !important;
+    background: var(--bg-2) !important;
+    border: 1px solid var(--bdr-d) !important;
+  }
+  header.hdr #btn-exp-menu .hdr-exp-caret,
+  header.hdr #btn-theme > span:last-child {
+    display: none !important;
+  }
+  header.hdr #mob-view-badge {
+    height: 26px !important;
+    padding: 0 9px !important;
+    font-size: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -34024,7 +34277,7 @@ UI.svm(S.viewMode);
     if (!pill) {
       pill = document.createElement('div');
       pill.id = 'vtabs-pill';
-      pill.style.cssText = 'position:absolute; background:var(--amber-d) !important; border:1px solid var(--amber) !important; border-radius:var(--rounded-md); transition:left 0.22s var(--ease-spring), width 0.22s var(--ease-spring), opacity 0.18s ease; z-index:0; pointer-events:none; top:4px; bottom:4px;';
+      pill.style.cssText = 'position:absolute; background:var(--bg-1); border:1px solid color-mix(in srgb, var(--amber) 45%, var(--bdr)); border-radius:6px; transition:left 0.2s var(--ease-snap), width 0.2s var(--ease-snap), opacity 0.16s ease; z-index:0; pointer-events:none; top:3px; bottom:3px;';
       container.appendChild(pill);
     }
 
