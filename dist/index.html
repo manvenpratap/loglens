@@ -826,7 +826,7 @@ html,body{
   margin-left: auto !important;
   flex-shrink: 0 !important;
 }
-.hdr .vt {
+.hdr .vt-core-group .vt {
   height: 100%;
   display: inline-flex;
   align-items: center;
@@ -836,7 +836,7 @@ html,body{
   position: relative !important;
   z-index: 1 !important;
 }
-.hdr .vt.active {
+.hdr .vt-core-group .vt.active {
   border-bottom: none !important;
   border-bottom-color: transparent !important;
   color: var(--amber) !important;
@@ -9345,7 +9345,7 @@ button.trace-metric-card, button.trace-chip {
   .hdr-search-wrap, #hdr-search-container {
     min-width: 0;
   }
-  .hdr .btn, .hdr .vt {
+  .hdr .btn, .hdr .vt-core-group .vt {
     padding-left: 8px;
     padding-right: 8px;
     min-height: 36px;
@@ -9419,7 +9419,7 @@ header.hdr .vt-core-group {
   gap: 2px !important;
   align-items: center !important;
 }
-header.hdr .vtabs .vt,
+header.hdr .vt-core-group .vt,
 header.hdr .analysis-btn {
   height: 24px !important;
   padding: 0 10px !important;
@@ -9434,19 +9434,34 @@ header.hdr .analysis-btn {
   line-height: 24px !important;
   transition: color 0.14s ease !important;
 }
-header.hdr .vtabs .vt:hover,
+header.hdr .vt-core-group .vt:hover,
 header.hdr .analysis-btn:hover {
   color: var(--t0) !important;
 }
-header.hdr .vtabs .vt.active,
+header.hdr .vt-core-group .vt.active,
 header.hdr .analysis-btn.has-active {
   color: var(--amber) !important;
   font-weight: 600 !important;
 }
-header.hdr .vtabs .vt .ico svg,
+header.hdr .vt-core-group .vt .ico svg,
 header.hdr .analysis-btn .ico svg {
   width: 13px !important;
   height: 13px !important;
+}
+/* Protect two-line Analysis menu items from top-bar single-line tab height */
+header.hdr .analysis-menu {
+  padding: 6px !important;
+  gap: 4px !important;
+  min-width: 304px !important;
+}
+header.hdr .analysis-menu .analysis-item {
+  height: auto !important;
+  min-height: 48px !important;
+  line-height: normal !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
 }
 header.hdr .analysis-dropdown {
   height: 100% !important;
@@ -9546,7 +9561,7 @@ header.hdr .hdr-util-group {
   padding-left: 8px !important;
   margin-left: 2px !important;
   border-left: 1px solid var(--bdr-d) !important;
-  height: 20px !important;
+  height: 30px !important;
 }
 header.hdr .hdr-util-btn {
   width: 30px !important;
@@ -9576,7 +9591,7 @@ header.hdr .hdr-util-btn.active {
   header.hdr .hdr-slot-badges .txt {
     white-space: nowrap;
   }
-  header.hdr .vtabs .vt,
+  header.hdr .vt-core-group .vt,
   header.hdr .analysis-btn {
     padding: 0 8px !important;
   }

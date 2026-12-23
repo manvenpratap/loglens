@@ -947,3 +947,81 @@ async def test_hero_onboarding_and_open_log_user_journey(blank_page):
     assert_no_critical_errors(page)
 
 
+@pytest.mark.asyncio
+async def test_dropdown_menus_no_child_clip_or_overlap(page_with_data):
+    """Ensure open dropdowns, menus, and header controls have zero sibling overlap or child vertical clipping."""
+    page = page_with_data
+    scan_js = """(sel) => {
+        const root = document.querySelector(sel);
+        if (!root) return { sel, missing: true, clips: [], overlaps: [] };
+        const items = [...root.querySelectorAll('a,button,.analysis-item,.exp-mi,.ctx-mi,.cmd-item,.hdr-overflow-item,.vt,.th-swatch')]
+            .filter(e => {
+                const s = getComputedStyle(e);
+                return s.display !== 'none' && s.visibility !== 'hidden' && e.getBoundingClientRect().height > 0;
+            });
+        const clips = [];
+        for (const it of items) {
+            const ir = it.getBoundingClientRect();
+            for (const ch of it.querySelectorAll('*')) {
+                if (getComputedStyle(ch).display === 'none') continue;
+                const cr = ch.getBoundingClientRect();
+                if (cr.width === 0 || cr.height === 0) continue;
+                if (cr.top < ir.top - 1.5 || cr.bottom > ir.bottom + 1.5) {
+                    clips.push({ item: it.textContent.trim().slice(0, 24), itemH: Math.round(ir.height), childH: Math.round(cr.height) });
+                    break;
+                }
+            }
+        }
+        const overlaps = [];
+        for (let i = 0; i < items.length; i++) {
+            const a = items[i], ar = a.getBoundingClientRect();
+            for (let j = i + 1; j < items.length; j++) {
+                const b = items[j];
+                if (a.contains(b) || b.contains(a)) continue;
+                const br = b.getBoundingClientRect();
+                const ox = Math.min(ar.right, br.right) - Math.max(ar.left, br.left);
+                const oy = Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top);
+                if (ox > 1.5 && oy > 1.5) {
+                    overlaps.push({ a: a.textContent.trim().slice(0, 18), b: b.textContent.trim().slice(0, 18), ox: Math.round(ox), oy: Math.round(oy) });
+                }
+            }
+        }
+        return { sel, clips, overlaps, scrollH: root.scrollHeight, clientH: root.clientHeight };
+    }"""
+
+    for theme in ('midnight', 'ivory'):
+        await page.evaluate(f"() => Theme.apply('{theme}', false)")
+        await page.click('#btn-analysis')
+        await page.wait_for_timeout(120)
+        res = await page.evaluate(scan_js, '#analysis-menu')
+        assert not res['clips'] and not res['overlaps'], f"Analysis menu ({theme}) clip/overlap: {res}"
+        await page.click('#btn-analysis')
+
+        res_hdr = await page.evaluate(scan_js, 'header.hdr')
+        assert not res_hdr['clips'] and not res_hdr['overlaps'], f"Header ({theme}) clip/overlap: {res_hdr}"
+        util_clip = await page.evaluate("() => { const u = document.querySelector('.hdr-util-group'); return u ? u.scrollHeight - u.clientHeight : 0; }")
+        assert util_clip <= 2, f"hdr-util-group vertically clips children by {util_clip}px in {theme}"
+
+    await page.click('#btn-exp-menu')
+    await page.wait_for_timeout(100)
+    res_exp = await page.evaluate(scan_js, '#exp-menu')
+    assert not res_exp['clips'] and not res_exp['overlaps'], f"Export menu clip/overlap: {res_exp}"
+    await page.keyboard.press('Escape')
+
+    await page.click('#btn-theme')
+    await page.wait_for_timeout(100)
+    res_th = await page.evaluate(scan_js, '#theme-picker-menu')
+    assert not res_th['clips'] and not res_th['overlaps'], f"Theme menu clip/overlap: {res_th}"
+    await page.keyboard.press('Escape')
+
+    await page.set_viewport_size({'width': 375, 'height': 812})
+    await page.wait_for_timeout(150)
+    await page.click('#hdr-more-btn')
+    await page.wait_for_timeout(100)
+    res_mob = await page.evaluate(scan_js, '#hdr-overflow-menu')
+    assert not res_mob['clips'] and not res_mob['overlaps'], f"Mobile overflow menu clip/overlap: {res_mob}"
+    await page.keyboard.press('Escape')
+
+    assert_no_critical_errors(page)
+
+
