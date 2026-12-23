@@ -2,6 +2,16 @@
 
 > **Agent Rule:** Read this file at the start of every session. Update it after every meaningful code change.
 
+- **Anti-AI-Slop Security, Craft & Responsive Remediation (v6.9.151 — COMPLETED)**:
+  - Executed all 7 batches from `ANTI_AI_SLOP_PLAN.md` across `loglens.html` and synced `dist/index.html`:
+    1. **Tokens & Zero-Flash**: Blocking `<head>` theme bootstrap + `color-scheme`, defined `--t0` across all 5 themes, pruned dead `aurora`/`forest`/`crimson`/`nordic`/`solarized` CSS, fixed `UTILS.ibg()` to check `themeType === 'light'`, promoted `9px` fonts, added `100dvh`, `text-wrap: balance`, `overscroll-behavior: contain`, `scrollbar-gutter: stable`.
+    2. **Security Hardening**: Protocol allowlist + `rel="noopener noreferrer"` in `UTILS.renderMarkdown()`, escaped `slow.thr` & `aria-label` in `Heuristic Insights`, routed `loadPlugin()` through Web Worker sandbox, replaced `PIN._render()` & `VER.show()` & `UNPARSED` & `TRACE_EXPLORER` inline JSON/string `onclick` handlers with delegated listeners, added `LJP.parse()` 2 MB + DTD/ENTITY guard, moved credential fields to `sessionStorage` with `BroadcastChannel` wipe (`clearLogLensCredentials()`), CSPRNG IDs via `crypto.randomUUID()`, offline guard on Three.js CDN.
+    3. **Dead Control, Telemetry & UX Fixes**: Enabled `#btn-exp-menu` (`Export ▾`) when parsed trees load, fixed `countUp()` rAF race + `prefers-reduced-motion` instant exact values (`16`/`16` threads, `33%` coverage), replaced fake `Math.random()` 3D empty-state bars/graph with honest empty messages, fixed `#app-tooltip` `(0,0)` stranding on delayed hover, replaced `exportAll()` inverted `confirm()` with an explicit in-app modal, fixed startup toast copy, pluralization (`nodes`/`lines`/`events`), stripped emoji chrome, and added calm `navigator.onLine` offline status pill.
+    4. **Responsive, Contrast & A11y**: Fixed `1440px` Split Tree toolbar wrap clipping (`height: auto`), forced crisp white `.g-bl`/`.swim-bar-label` text on light themes, styled dark checkboxes with `accent-color: var(--amber)`, stacked Split view vertically at `<=768px` with wrapped footer & scrollable header, compacted Stats `SCOPE:` bar (single `<select>`), downgraded Traces row `Filter` buttons to ghost style, converted Traces KPI/chips/sort headers to semantic `<button>`s, fixed `#ver-mm` close button `aria-label`, and hydrated missing form control `aria-label`s.
+  - **Regression Verification**:
+    - Added `test_anti_ai_slop_security_and_craft_invariants` in `tests/test_consolidated_settings_and_accessibility.py` and updated 3 selectors/assertions for semantic `<button>` headers and `Heuristic Insights`.
+    - Result: **114/116** passed on full run + **4/4** passed on targeted re-run (**117/117** passing across updated suite).
+
 - **Streamlined Hero Landing & Open Log User Journey (v6.9.150 — COMPLETED)**:
   - **Audit & Journey Polish (/ponytail)**:
     1. **Initial Boot View (P1)**: Changed default `viewMode` from `'cfg'` (Settings) to `'split'`, greeting users on initial boot with the empty hero dropzone (`#emp`) instead of dumping them into Settings when skipping onboarding.

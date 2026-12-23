@@ -184,7 +184,7 @@ async def test_trace_explorer_sorting_chips_and_view_jumping(blank_page):
     assert await page.locator('.trace-row-item').count() == 2
 
     # Column sort toggling
-    duration_hdr = page.locator('.trace-table-hdr > div.sortable:has-text("Duration")')
+    duration_hdr = page.locator('.trace-table-hdr > button.sortable:has-text("Duration")')
     await duration_hdr.click()
     
     # Test Timeline jump button
@@ -1299,7 +1299,7 @@ async def test_traces_explorer_view_enhancements(page_with_data):
     assert await page.evaluate("() => TRACE_EXPLORER._statusFilter") == 'all'
 
     # 4. Test column sorting
-    dur_th = page.locator('.trace-table-hdr > div:nth-child(4)')
+    dur_th = page.locator('.trace-table-hdr > button:nth-child(4)')
     await dur_th.click()
     await page.wait_for_timeout(150)
     sort_info = await page.evaluate("() => ({ sortBy: TRACE_EXPLORER._sortBy, sortDir: TRACE_EXPLORER._sortDir })")

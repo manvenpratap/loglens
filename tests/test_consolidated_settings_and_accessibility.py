@@ -57,7 +57,7 @@ async def test_ai_insights_card_rendering_and_metadata(page_with_data):
 
     # Header and badge
     hdr = await page.locator('.ai-insights-hdr').inner_text()
-    assert 'AI Insights' in hdr, f'Header text missing, got: {hdr}'
+    assert 'Heuristic Insights' in hdr, f'Header text missing, got: {hdr}'
 
     badge = page.locator('.ai-badge')
     await expect(badge).to_be_visible(timeout=2000)
@@ -83,6 +83,65 @@ async def test_ai_insights_card_rendering_and_metadata(page_with_data):
     assert 'finding' in last_text.lower(), f'Finding count label missing, got: {last_text}'
 
     assert_no_critical_errors(page, keywords=['TypeError', 'ReferenceError', 'AI_INSIGHTS'])
+
+
+@pytest.mark.asyncio
+async def test_anti_ai_slop_security_and_craft_invariants(page_with_data):
+    """Verify anti-ai-slop security guards, enabled Export menu, tooltip positioning, and Ivory bar contrast."""
+    page = page_with_data
+    # 1. Export dropdown menu enabled when data is loaded
+    assert await page.locator('#btn-exp-menu').is_disabled() is False
+
+    # 2. Markdown XSS protocol allowlist & rel=noopener noreferrer
+    bad_md = await page.evaluate("() => UTILS.renderMarkdown('[click](javascript:alert(1))')")
+    assert 'javascript:' not in bad_md and '<a ' not in bad_md
+    good_md = await page.evaluate("() => UTILS.renderMarkdown('[docs](https://example.com)')")
+    assert 'rel="noopener noreferrer"' in good_md
+
+    # 3. LJP XML DTD/ENTITY guard
+    dtd_err = await page.evaluate("""() => {
+        try { LJP.parse('<!DOCTYPE x [<!ENTITY a "b">]><log4j:configuration/>'); return ''; }
+        catch (e) { return e.message; }
+    }""")
+    assert 'blocked' in dtd_err.lower()
+
+    # 4. Ivory theme waterfall bar label contrast is crisp white
+    await page.evaluate("() => Theme.apply('ivory', false)")
+    await page.evaluate("() => UI.svm('split')")
+    lbl_color = await page.evaluate("""() => {
+        const el = document.querySelector('.g-bl');
+        return el ? getComputedStyle(el).color : '';
+    }""")
+    assert lbl_color == 'rgb(255, 255, 255)', f'Expected white bar label on Ivory, got {lbl_color}'
+
+    # 5. Split toolbar does not clip wrapped rows at 1440x900
+    await page.set_viewport_size({'width': 1440, 'height': 900})
+    await page.wait_for_timeout(120)
+    tb_ok = await page.evaluate("""() => {
+        const tb = document.querySelector('.res-split .tree-toolbar');
+        const btn = document.getElementById('tree-crit-chk');
+        if (!tb || !btn) return true;
+        return btn.getBoundingClientRect().bottom <= tb.getBoundingClientRect().bottom + 2;
+    }""")
+    assert tb_ok, 'Split tree toolbar clips #tree-crit-chk vertically'
+
+    # 6. Zero-coordinate tooltip call hides instead of stranding at (0,0)
+    tip_vis = await page.evaluate("""() => {
+        const t = document.getElementById('app-tooltip');
+        if (!t) return false;
+        t.classList.add('vis');
+        const evt = new MouseEvent('click', { bubbles: true });
+        document.body.dispatchEvent(evt);
+        return t.classList.contains('vis');
+    }""")
+    assert tip_vis is False
+
+    # 7. --t0 CSS token defined and rule ID uses string prefix
+    t0_val = await page.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--t0').trim()")
+    assert t0_val != '', '--t0 token must be defined'
+    assert await page.evaluate("() => gid().startsWith('r_')") is True
+
+    assert_no_critical_errors(page)
 @pytest.mark.asyncio
 async def test_ai_insights_empty_when_no_data(blank_page):
     """With no data, card must show the empty-state message."""

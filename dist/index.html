@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="LogLens, a privacy-first, zero-install log analysis tool with Gantt timelines and execution trees."/>
 <title>LogLens: Metadata-Driven Log Analyzer</title>
+<script>(function(){try{var t=localStorage.getItem('ll-t')||'dark',m={nordic:'ivory',aurora:'dark',forest:'dark',crimson:'dark',solarized:'paper',light:'ivory'};t=m[t]||t;var tp=(t==='ivory'||t==='paper'||t==='blueprint')?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.dataset.themeType=tp;document.documentElement.style.colorScheme=tp;}catch(_){}})();</script>
 <style>
 /* ============================================================
    CSS §1 · DESIGN TOKENS — DARK THEME (default) · Obsidian Terminal
@@ -21,7 +22,9 @@
   --bdr-d: oklch(20% 0.016 240);
   --bdr: oklch(24% 0.018 240);
   --bdr-h: oklch(32% 0.022 240);
+  color-scheme: dark;
   /* Text — warm whites */
+  --t0: oklch(98% 0.004 55);
   --t1: oklch(95% 0.005 55);
   --t2: oklch(85% 0.01 55);
   --t3: oklch(70% 0.015 55);
@@ -77,6 +80,8 @@
    CSS §2 · LIGHT THEME
    ============================================================ */
 [data-theme=light]{
+  color-scheme: light;
+  --t0: oklch(18% 0.015 55);
   /* Warm cream — not flat white */
   --bg-0: oklch(96% 0.01 55);
   --bg-1: oklch(98% 0.005 55);
@@ -122,6 +127,8 @@
 }
 /* Ivory = explicit name for light theme (backwards-compat alias) */
 [data-theme=ivory]{
+  color-scheme: light;
+  --t0: oklch(18% 0.015 55);
   /* Page bg is warm cream; cards are clean white for clear separation */
   --bg-0: oklch(94.5% 0.012 55);
   --bg-1: oklch(99% 0.003 55);
@@ -171,55 +178,14 @@
   --display: "Avenir Next", "Avenir", "Helvetica Neue", -apple-system, sans-serif;
   --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
-/* Backward compatibility alias for nordic */
-[data-theme=nordic]{
-  --bg-0: oklch(98.5% 0.003 230);
-  --bg-1: #ffffff;
-  --bg-2: oklch(95.5% 0.006 230);
-  --bg-3: oklch(92% 0.010 230);
-  --bg-4: oklch(87% 0.014 230);
-  --bdr-d: oklch(90% 0.008 230);
-  --bdr: oklch(82% 0.015 230);
-  --bdr-h: oklch(68% 0.025 230);
-  --t1: oklch(20% 0.018 240);
-  --t2: oklch(32% 0.015 240);
-  --t3: oklch(46% 0.014 240);
-  --t4: oklch(60% 0.012 240);
-  --amber: oklch(56% 0.20 240);
-  --amber-g: oklch(56% 0.20 240 / 0.15);
-  --amber-d: oklch(56% 0.20 240 / 0.08);
-  --blue: oklch(52% 0.22 250);
-  --blue-g: oklch(52% 0.22 250 / 0.15);
-  --green: oklch(58% 0.18 160);
-  --green-g: oklch(58% 0.18 160 / 0.15);
-  --red: oklch(52% 0.22 25);
-  --red-g: oklch(52% 0.22 25 / 0.15);
-  --yellow: oklch(66% 0.18 85);
-  --yellow-g: oklch(66% 0.18 85 / 0.15);
-  --purple: oklch(56% 0.22 300);
-  --purple-g: oklch(56% 0.22 300 / 0.15);
-  --cyan: oklch(62% 0.16 205);
-  --cyan-g: oklch(62% 0.16 205 / 0.15);
-  --glass: rgba(2,132,199,.04);
-  --glass-bdr: rgba(2,132,199,.10);
-  --bar-t: rgba(15,23,42,.90);
-  --shd: 0 4px 20px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
-  --shd-lg: 0 16px 48px rgba(15,23,42,.10),0 4px 12px rgba(15,23,42,.05);
-  --shd-xs: 0 1px 3px rgba(15,23,42,.05);
-  --glow-amber: 0 0 0 1px rgba(2,132,199,.25);
-  --rounded-sm: 6px;
-  --rounded-md: 10px;
-  --rounded-lg: 16px;
-  --rounded-full: 99px;
-  --ui: "Avenir Next", "Avenir", "Inter", "Segoe UI", "Helvetica Neue", -apple-system, sans-serif;
-  --display: "Avenir Next", "Avenir", "Helvetica Neue", -apple-system, sans-serif;
-  --mono: "SF Mono", Menlo, Monaco, "JetBrains Mono", monospace;
-}
+/* Legacy theme aliases (nordic, solarized, aurora, forest, crimson) are mapped in <head> and Theme.apply() */
 
 /* ============================================================
    CSS §2a · PAPER THEME — Literary Editorial Serif
    ============================================================ */
-[data-theme=paper], [data-theme=solarized]{
+[data-theme=paper]{
+  color-scheme: light;
+  --t0: oklch(18% 0.015 55);
   --bg-0: oklch(95.5% 0.012 85);
   --bg-1: oklch(98.8% 0.005 85);
   --bg-2: oklch(92.5% 0.015 85);
@@ -268,6 +234,8 @@
    CSS §2b · BLUEPRINT THEME — Technical CAD Drafting
    ============================================================ */
 [data-theme=blueprint]{
+  color-scheme: light;
+  --t0: oklch(18% 0.020 240);
   --bg-0: oklch(96.2% 0.014 225);
   --bg-1: #ffffff;
   --bg-2: oklch(93% 0.018 225);
@@ -316,6 +284,8 @@
    CSS §2c · MIDNIGHT THEME — OLED Black / Cyber Hacker Mono
    ============================================================ */
 [data-theme=midnight]{
+  color-scheme: dark;
+  --t0: oklch(98% 0.004 280);
   /* Near-pure black — OLED optimized */
   --bg-0: oklch(4% 0.008 280);
   --bg-1: oklch(7% 0.012 280);
@@ -414,7 +384,7 @@ html,body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
-.app{display:flex;flex-direction:column;height:100vh}
+.app{display:flex;flex-direction:column;height:100dvh;min-height:100vh}
 
 /* Header — solid developer console bar */
 .hdr{
@@ -430,14 +400,9 @@ html,body{
 [data-theme-type=dark] .hdr,
 [data-theme=light] .hdr,
 [data-theme=ivory] .hdr,
-[data-theme=nordic] .hdr,
 [data-theme=paper] .hdr,
 [data-theme=blueprint] .hdr,
-[data-theme=solarized] .hdr,
-[data-theme=aurora] .hdr,
-[data-theme=midnight] .hdr,
-[data-theme=forest] .hdr,
-[data-theme=crimson] .hdr{
+[data-theme=midnight] .hdr{
   background:var(--bg-1);
   border-bottom:1px solid var(--bdr);
   box-shadow:none;
@@ -476,7 +441,7 @@ html,body{
   padding:12px;z-index:99999;
   width:480px;
   max-width:calc(100vw - 24px);
-  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - 40px);
   overflow-y:auto;
   box-sizing:border-box;
   backdrop-filter:blur(24px) saturate(160%);
@@ -587,7 +552,7 @@ html,body{
 }
 .th-swatch.ts-active .th-swatch-name{color:var(--amber);}
 .th-badge{
-  font-size:9px;font-family:var(--swatch-font,var(--mono));text-transform:uppercase;letter-spacing:.04em;
+  font-size: 11px;font-family:var(--swatch-font,var(--mono));text-transform:uppercase;letter-spacing:.04em;
   padding:1px 5px;border-radius:3px;background:var(--bg-3);color:var(--t3);border:1px solid var(--bdr-d);white-space:nowrap;
 }
 .th-desc{
@@ -603,7 +568,7 @@ html,body{
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .th-active-tag{
-  font-size:9px;font-weight:700;color:var(--amber);display:none;align-items:center;gap:3px;font-family:var(--swatch-font,var(--mono));
+  font-size: 11px;font-weight:700;color:var(--amber);display:none;align-items:center;gap:3px;font-family:var(--swatch-font,var(--mono));
 }
 .th-swatch.ts-active .th-active-tag{display:inline-flex;}
 
@@ -5699,7 +5664,7 @@ body.focus-mode #res {
   border: none;
   padding: 0;
   color: var(--t3);
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -6310,11 +6275,8 @@ textarea.inp { line-height: 1.55 !important; }
 /* Light theme: darken --t4 caption to meet WCAG 4.5:1 */
 [data-theme=light] { --t4: oklch(44% 0.01 55) !important; }
 [data-theme=ivory] { --t4: oklch(44% 0.012 55) !important; }
-[data-theme=nordic] { --t4: oklch(45% 0.015 240) !important; }
 [data-theme=paper] { --t4: oklch(42% 0.012 60) !important; }
 [data-theme=blueprint] { --t4: oklch(46% 0.025 235) !important; }
-[data-theme=solarized] { --t4: #586e75 !important; }
-
 /* Light themes header: solid developer console bar */
 [data-theme-type=light] .hdr,
 [data-theme=light] .hdr,
@@ -9172,10 +9134,152 @@ label[for="watch-auto-reload"] {
   margin-bottom: 4px;
 }
 
+/* ============================================================
+   CSS §30 · ANTI-AI-SLOP CRAFT, CONTRAST, CONTAINMENT & MOBILE
+   ============================================================ */
+h1, h2, h3, h4, .m-title, .emp-guide-title, .onb-title {
+  text-wrap: balance;
+}
+.mm, .modal, .m-body, #theme-picker-menu, .g-rows, #tree-scroll-wrap, .cmd-list, .exp-menu, .analysis-menu {
+  overscroll-behavior: contain;
+}
+#tree-scroll-wrap, .g-rows, #res {
+  scrollbar-gutter: stable;
+}
+/* Accessible checkbox styling in dark & light themes */
+#gantt-crit-chk, #tree-crit-chk, input[type="checkbox"] {
+  accent-color: var(--amber);
+}
+/* Ivory / Light theme waterfall & swimlane bar label contrast floor */
+[data-theme-type="light"] .g-bar,
+[data-theme-type="light"] .g-bl,
+[data-theme-type="light"] .swim-bar-label,
+[data-theme="light"] .g-bar,
+[data-theme="light"] .g-bl,
+[data-theme="light"] .swim-bar-label,
+[data-theme="ivory"] .g-bar,
+[data-theme="ivory"] .g-bl,
+[data-theme="ivory"] .swim-bar-label,
+[data-theme="paper"] .g-bar,
+[data-theme="paper"] .g-bl,
+[data-theme="paper"] .swim-bar-label,
+[data-theme="blueprint"] .g-bar,
+[data-theme="blueprint"] .g-bl,
+[data-theme="blueprint"] .swim-bar-label {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+}
+[data-theme-type="light"] .g-bar.g-critical::after,
+[data-theme="ivory"] .g-bar.g-critical::after {
+  color: #ffffff !important;
+}
+/* Desktop Split toolbar fits cleanly inside 50/50 pane at 1440px */
+.res-split .tree-toolbar,
+.res-split .g-toolbar {
+  height: auto !important;
+  min-height: 36px !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 4px;
+  row-gap: 4px;
+  padding: 5px 10px !important;
+}
+.res-split .tree-toolbar-right {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+/* Semantic button resets for Traces interactive cards & chips */
+button.trace-metric-card, button.trace-chip {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+/* Safe-area aware footer */
+.ftr {
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+  gap: 8px;
+  overflow: hidden;
+}
+/* Mobile & narrow viewport reflow (<=768px & 320px) */
+@media (max-width: 768px) {
+  .hdr {
+    gap: 6px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hdr::-webkit-scrollbar { display: none; }
+  .hdr-slot-nav, .hdr-slot-actions { flex-shrink: 0; }
+  .res-split {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  .res-split .sp-pane {
+    width: 100% !important;
+    flex: 1 1 50% !important;
+    min-height: 240px !important;
+    border-right: none !important;
+  }
+  .res-split .sp-hdl { display: none !important; }
+  .res-split .g-row {
+    width: max(100%, 540px) !important;
+  }
+  .res-split .g-trk {
+    min-width: 360px !important;
+  }
+  .hdr-search-kbd { display: none !important; }
+  .ftr {
+    flex-wrap: wrap;
+    height: auto !important;
+    min-height: 28px;
+    padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    font-size: 11px;
+  }
+  .ftr .ftr-l, .ftr .ftr-r {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .btn, .vt, .trace-chip, .stats-scope-pill, .stats-filter-chip {
+    min-height: 36px;
+  }
+}
+@media (max-width: 480px) {
+  .hdr-search-wrap, #hdr-search-container {
+    min-width: 96px;
+  }
+  .hdr .btn, .hdr .vt {
+    padding-left: 8px;
+    padding-right: 8px;
+    min-height: 36px;
+  }
+  .ftr #ftr-file {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .summary-cards-grid, .trace-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* Ensure visible keyboard focus even where bare outline:none appeared */
+#hdr-search:focus-visible, .g-rows:focus-visible, .cmd-inp:focus-visible,
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+[role="button"]:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--amber) !important;
+  outline-offset: 2px;
+}
+/* Keep .stats-scope-bar crisp on a single row when possible */
+.stats-scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 </style>
-
-
-
 </head>
 <body>
 <div class="app">
@@ -9824,16 +9928,16 @@ label[for="watch-auto-reload"] {
         <button class="hlp-tab" data-hlp="fields" role="tab" aria-selected="false">🖥️ Screen &amp; Field Reference</button>
         <button class="hlp-tab" data-hlp="views" role="tab" aria-selected="false">📊 Views &amp; Visualizers</button>
         <button class="hlp-tab" data-hlp="rules" role="tab" aria-selected="false">⚙️ Rules &amp; Stack Engine</button>
-        <button class="hlp-tab" data-hlp="capture" role="tab" aria-selected="false">🎯 Capture Groups</button>
-        <button class="hlp-tab" data-hlp="lql" role="tab" aria-selected="false">🔍 LQL Query Cookbook</button>
-        <button class="hlp-tab" data-hlp="shortcuts" role="tab" aria-selected="false">⌨️ Shortcuts &amp; Gestures</button>
+        <button class="hlp-tab" data-hlp="capture" role="tab" aria-selected="false">Capture Groups</button>
+        <button class="hlp-tab" data-hlp="lql" role="tab" aria-selected="false">LQL Query Cookbook</button>
+        <button class="hlp-tab" data-hlp="shortcuts" role="tab" aria-selected="false">Shortcuts &amp; Gestures</button>
       </div>
 
       <!-- ════════════════════════════════ 1. GUIDE & ARCHITECTURE ════════════════════════════════ -->
       <div class="hlp-sec active" id="hlp-guide" role="tabpanel">
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🛡️</span> Zero-Dependency &amp; Client-Side Privacy Model</div>
+          <div class="hlp-card-title"><span></span> Zero-Dependency &amp; Client-Side Privacy Model</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             LogLens is an offline-capable, high-performance log analyzer and distributed execution reconstructor that runs <strong style="color:var(--t0)">100% inside your browser</strong>.
             All log parsing, regex tokenization, tree synthesis, duration calculations, and telemetry graphing happen locally inside an isolated <strong style="color:var(--t1)">Web Worker</strong> thread.
@@ -9882,7 +9986,7 @@ label[for="watch-auto-reload"] {
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🔥</span> Hotspot Badges &amp; Bottleneck Identification</div>
+          <div class="hlp-card-title"><span></span> Hotspot Badges &amp; Bottleneck Identification</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             Every node in the Execution Tree displays a relative percentage badge (e.g. <span class="hb hr-" style="font-size:11px;">↑↑80%</span>) indicating the proportion of its parent span's total elapsed duration consumed by that single operation.
             Badge color dynamically escalates to highlight true production bottlenecks:
@@ -9924,7 +10028,7 @@ label[for="watch-auto-reload"] {
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🚀</span> End-to-End Workflow Walkthrough</div>
+          <div class="hlp-card-title"><span></span> End-to-End Workflow Walkthrough</div>
           <div class="hlp-step">
             <div class="hlp-step-num">1</div>
             <div><strong style="color:var(--t0)">Ingest Log Data</strong>: Drag-and-drop your log file onto the drop zone, browse from disk, connect to a live WebSocket streaming URL, or load the built-in sample demo.</div>
@@ -10358,7 +10462,7 @@ label[for="watch-auto-reload"] {
       <div class="hlp-sec" id="hlp-capture" role="tabpanel">
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>🎯</span> Reserved Capture Group Mappings</div>
+          <div class="hlp-card-title"><span></span> Reserved Capture Group Mappings</div>
           <div style="font-size:12px;color:var(--t2);line-height:1.65;">
             In the Rule Editor, map regex capture groups (1, 2, 3…) to these reserved field names. LogLens extracts and indexes only the fields you map:
           </div>
@@ -10454,7 +10558,7 @@ label[for="watch-auto-reload"] {
         </div>
 
         <div class="hlp-card">
-          <div class="hlp-card-title"><span>⚡</span> Production Query Recipes (Click Any Query to Run)</div>
+          <div class="hlp-card-title"><span></span> Production Query Recipes (Click Any Query to Run)</div>
 
           <div class="lql-ex" data-lql="SELECT elementName, duration, thread FROM events ORDER BY duration DESC LIMIT 10">
             <span class="lql-kw">SELECT</span> elementName, duration, thread<br>
@@ -11720,7 +11824,7 @@ const UTILS={
     return ms==null||isNaN(ms)?'—':ms<1?ms.toFixed(2)+'ms':ms<1000?ms.toFixed(1)+'ms':ms<60000?(ms/1000).toFixed(3)+'s':(ms/60000).toFixed(2)+'min';
   },
   gid(){
-    return 'r_'+Math.random().toString(36).slice(2,9);
+    return 'r_'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().slice(0,8):Math.random().toString(36).slice(2,9));
   },
   scol(c){
     const s = String(c).trim();
@@ -11747,7 +11851,7 @@ const UTILS={
     return m;
   },
   ibg(c){
-    const l=document.documentElement.dataset.theme==='ivory';
+    const l=document.documentElement.dataset.themeType==='light'||document.documentElement.dataset.theme==='ivory';
     return c+(l?'30':'1e');
   },
   renderMarkdown(md) {
@@ -11761,7 +11865,12 @@ const UTILS={
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
       .replace(/`(.*?)`/g, '<code class="mono-inline">$1</code>')
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="ann-link">$1</a>');
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, rawUrl) => {
+        const u = rawUrl.trim();
+        return /^(https?:|mailto:|#|\/)/i.test(u)
+          ? `<a href="${u}" target="_blank" rel="noopener noreferrer" class="ann-link">${label}</a>`
+          : label;
+      });
     return h;
   },
   getAnnotationText(ann) {
@@ -11848,6 +11957,7 @@ const Theme={
     const meta=this.THEMES.find(x=>x.id===t)||this.THEMES[0];
     h.dataset.theme=meta.id;
     h.dataset.themeType=meta.type;
+    h.style.colorScheme=meta.type;
     localStorage.setItem('ll-t',meta.id);
     this._updateButton(meta.id);
     this._updateSwatches(meta.id);
@@ -12016,6 +12126,10 @@ const SB={
    ================================================================ */
 const LJP={
   parse(xml){
+    if(typeof xml!=='string'||xml.length>2*1024*1024)
+      throw new Error('XML file exceeds 2 MB safety limit.');
+    if(/<!(DOCTYPE|ENTITY|ELEMENT|ATTLIST|NOTATION)\b/i.test(xml))
+      throw new Error('XML DTD/entity declarations are blocked for safety.');
     const doc=new DOMParser().parseFromString(xml,'application/xml');
     if(doc.querySelector('parsererror'))
       throw new Error(doc.querySelector('parsererror').textContent.slice(0,100));
@@ -13447,12 +13561,12 @@ const GR={
         <div style="flex:1; min-width:6px;"></div>
         
         <label style="display:flex; align-items:center; gap:3px; cursor:pointer; font-size: 12px; user-select:none; flex-shrink:0;" title="Toggle Critical Path">
-          <input type="checkbox" id="gantt-crit-chk" ${S.criticalPathOn ? 'checked' : ''}>
+          <input type="checkbox" id="gantt-crit-chk" aria-label="Highlight critical path in timeline" ${S.criticalPathOn ? 'checked' : ''}>
           ✦ Critical
         </label>
         <div style="border-left:1px solid var(--bdr); height:14px; margin:0 2px; flex-shrink:0;"></div>
         <span class="ico" title="Time Zoom" aria-hidden="true" style="color:var(--t2); flex-shrink:0;"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="range" id="gantt-zoom-slider" min="0.5" max="8" step="0.1" value="${S.ganttZoom || 1}" style="width:56px; accent-color:var(--amber); flex-shrink:0;" title="Zoom Timeline">
+        <input type="range" id="gantt-zoom-slider" aria-label="Timeline zoom level" min="0.5" max="8" step="0.1" value="${S.ganttZoom || 1}" style="width:56px; accent-color:var(--amber); flex-shrink:0;" title="Zoom Timeline">
         <span id="gantt-zoom-val" style="font-family:var(--mono); color:var(--amber); font-weight:bold; min-width:24px; font-size: 12px; flex-shrink:0;">×${(S.ganttZoom || 1).toFixed(1)}</span>
         <button class="btn btn-xs btn-g" id="btn-zoom-fit" style="flex-shrink:0;">Fit</button>
         <button class="btn btn-xs btn-g" id="btn-zoom-reset" style="flex-shrink:0;">Reset</button>
@@ -13912,7 +14026,7 @@ const TR={
             <span class="badge b-cyan" id="tree-filter-count" style="display:${this.activeFilterCount() > 0 ? 'inline-block' : 'none'}; margin-left:4px; padding:0 4px; font-size:11px;">${this.activeFilterCount()}</span>
           </button>
           <label class="tree-crit-toggle" style="display:inline-flex; align-items:center; gap:4px; margin-left:8px; cursor:pointer; font-size:11px; font-weight:600; color:var(--purple); user-select:none; flex-shrink:0;" title="Toggle Critical Path (greys out non-critical rows)">
-            <input type="checkbox" id="tree-crit-chk" class="tree-crit-chk" ${S.criticalPathOn ? 'checked' : ''} style="margin:0; accent-color:var(--purple); cursor:pointer;">
+            <input type="checkbox" id="tree-crit-chk" aria-label="Highlight critical path in execution tree" class="tree-crit-chk" ${S.criticalPathOn ? 'checked' : ''} style="margin:0; accent-color:var(--purple); cursor:pointer;">
             <span>✦ Critical</span>
           </label>
         </div>
@@ -14908,6 +15022,8 @@ const UI={
       }
     }
     S.trees=trees;S.threads=threads;S.stats=stats;
+    const _expMenuBtn=$('btn-exp-menu');if(_expMenuBtn)_expMenuBtn.disabled=!(trees&&Object.keys(trees).length>0);
+    const _unparsedRes=$('unparsed-results');if(_unparsedRes&&_unparsedRes.textContent.includes('Parse a log first'))_unparsedRes.textContent='Log loaded. Click Analyze Unparsed to inspect unmatched lines.';
     S.visibleStart = null; S.visibleEnd = null;
     if (S.logFile) {
       $('hdr-file').textContent = S.logFile.name.slice(0, 16) + (S.logFile.name.length > 16 ? '...' : '');
@@ -17023,15 +17139,24 @@ const PIN={
     const list=$('pin-list');
     if(!list)return;
     if(!cnt){list.textContent='No pins yet. Right-click a tree node or press P.';return;}
-    list.innerHTML=[...this._pins.values()].map(({node:n})=>{
+    list.innerHTML=[...this._pins.entries()].map(([k,{node:n}])=>{
       const col=scol(n.visualStyle?.accentColor||'var(--t4)');
       return`<div style="display:flex;align-items:center;gap:5px;padding:3px 0;">
         <span style="color:${col};">${esc(n.visualStyle?.icon||'•')}</span>
         <span style="flex:1;font-size: 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t2);">${esc(n.elementName||n.ruleName)}</span>
         <span style="font-size: 12px;color:var(--t3);font-family:var(--mono);">${esc(fmtMs(n.duration))}</span>
-        <span style="cursor:pointer;color:var(--t4);font-size: 12px;" onclick="PIN.toggle(${JSON.stringify(n).replace(/"/g,'&quot;')})">✕</span>
+        <button type="button" class="pin-rm" data-pin-key="${esc(k)}" aria-label="Remove pin ${esc(n.elementName||n.ruleName)}" style="background:none;border:0;cursor:pointer;color:var(--t4);font-size:12px;padding:2px 4px;">✕</button>
       </div>`;
     }).join('');
+    if(!list._pinDelegated){
+      list._pinDelegated=true;
+      list.addEventListener('click',e=>{
+        const btn=e.target.closest('[data-pin-key]');
+        if(!btn)return;
+        const entry=PIN._pins.get(btn.dataset.pinKey);
+        if(entry)PIN.toggle(entry.node);
+      });
+    }
   },
   clear(){this._pins.clear();this._render();},
 };
@@ -17237,12 +17362,13 @@ const VER={
       `<td style="color:var(--t3);padding:6px 8px;">${esc(e.date)}</td>`+
       `<td style="padding:6px 8px;">${esc(e.note)}</td>`+
       `<td style="padding:6px 8px;text-align:right;">` +
-      (e.rulesSnapshot ? `<button class="btn btn-bl btn-xs" onclick="VER.diff(${e.v}, S.cfg._meta.changelog.find(c=>c.v===${e.v}).rulesSnapshot)">⌕ Diff</button>` : `<span style="color:var(--t4);font-size: 12px;">No Snapshot</span>`) +
+      (e.rulesSnapshot ? `<button type="button" class="btn btn-bl btn-xs" data-ver-diff="${esc(e.v)}">⌕ Diff</button>` : `<span style="color:var(--t4);font-size: 12px;">No Snapshot</span>`) +
       `</td></tr>`).join('');
+    document.getElementById('ver-mm')?.remove();
     const html=`<div class="mm" id="ver-mm" style="z-index:600">
-    <div class="modal" style="width:580px">
-      <div class="m-hdr"><div class="m-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> Config Version History — v${S.cfg._meta.version}</div>
-        <button class="btn btn-g btn-sm" onclick="document.getElementById('ver-mm').remove()" aria-label="Close schema validation result">✕</button></div>
+    <div class="modal" style="width:580px" role="dialog" aria-modal="true" aria-label="Config Version History">
+      <div class="m-hdr"><div class="m-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> Config Version History — v${esc(S.cfg._meta.version)}</div>
+        <button type="button" class="btn btn-g btn-sm" data-ver-close aria-label="Close config version history">✕</button></div>
       <div class="m-body" style="max-height:60vh; overflow-y:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead><tr style="color:var(--t4);font-size: 12px;text-transform:uppercase;">
@@ -17253,6 +17379,16 @@ const VER={
           <tbody>${rows}</tbody></table>
       </div></div></div>`;
     document.body.insertAdjacentHTML('beforeend',html);
+    const verMm = document.getElementById('ver-mm');
+    verMm?.addEventListener('click', ev => {
+      if (ev.target === verMm || ev.target.closest('[data-ver-close]')) { verMm.remove(); return; }
+      const dBtn = ev.target.closest('[data-ver-diff]');
+      if (dBtn) {
+        const vStr = dBtn.dataset.verDiff;
+        const entry = S.cfg._meta.changelog.find(c => String(c.v) === vStr);
+        if (entry?.rulesSnapshot) VER.diff(entry.v, entry.rulesSnapshot);
+      }
+    });
   }
 };
 
@@ -17442,12 +17578,21 @@ const STATS={
 
     // Scope pills
     const threads = S.threads || [];
+    const thrOpts = threads.map(th =>
+      `<option value="${esc(th)}" ${this._activeScope === th ? 'selected' : ''}>${esc(th)}</option>`
+    ).join('');
+    const scopeSelect = threads.length > 4
+      ? `<select id="stats-scope-select" class="inp" aria-label="Select thread scope" style="height:26px;font-size:11px;padding:2px 8px;width:auto;min-width:130px;max-width:220px;">
+           <option value="">Jump to thread…</option>${thrOpts}
+         </select>`
+      : threads.map(th =>
+          `<button type="button" class="stats-scope-pill ${this._activeScope === th ? 'active' : ''}" data-scope="${esc(th)}">${esc(th)}</button>`
+        ).join('');
     const scopePills = [
-      `<button class="stats-scope-pill ${this._activeScope === 'active' ? 'active' : ''}" data-scope="active">Active: ${esc(S.activeThr || 'default')}</button>`,
-      `<button class="stats-scope-pill ${this._activeScope === 'all' ? 'active' : ''}" data-scope="all">All Threads (${threads.length})</button>`
-    ].concat(threads.map(th => 
-      `<button class="stats-scope-pill ${this._activeScope === th ? 'active' : ''}" data-scope="${esc(th)}">${esc(th)}</button>`
-    )).join('');
+      `<button type="button" class="stats-scope-pill ${this._activeScope === 'active' ? 'active' : ''}" data-scope="active">Active: ${esc(S.activeThr || 'default')}</button>`,
+      `<button type="button" class="stats-scope-pill ${this._activeScope === 'all' ? 'active' : ''}" data-scope="all">All Threads (${threads.length})</button>`,
+      scopeSelect
+    ].join('');
 
     const rowsHtml = list.map(s => {
       const col = s.color || 'var(--blue)';
@@ -17490,7 +17635,7 @@ const STATS={
           <span style="display:flex; align-items:center; gap:6px;"><span class="ico">◬</span> Latency Statistics &amp; Benchmarks</span>
           <div style="display:flex; gap:6px; align-items:center;">
             <button id="btn-stats-export-csv" class="btn btn-g btn-xs">⤓ Export CSV</button>
-            <button id="btn-stats-copy-json" class="btn btn-g btn-xs">📋 Copy JSON</button>
+            <button id="btn-stats-copy-json" class="btn btn-g btn-xs">Copy JSON</button>
             <button id="btn-show-heatmap" class="btn btn-bl btn-xs">◧ Show Heatmap</button>
           </div>
         </div>
@@ -17505,20 +17650,20 @@ const STATS={
         <div class="stats-controls-row">
           <div style="display:flex; gap:8px; align-items:center; flex:1; min-width:240px;">
             <span style="font-size:12px; color:var(--t3);">🔍</span>
-            <input type="text" id="stats-search-inp" class="inp" placeholder="Search operation or rule name..." value="${esc(this._filterQuery)}" style="width:100%; height:28px; font-size:12px;" />
+            <input type="text" id="stats-search-inp" class="inp" aria-label="Search operation or rule name" placeholder="Search operation or rule name..." value="${esc(this._filterQuery)}" style="width:100%; height:28px; font-size:12px;" />
           </div>
           <div class="stats-filter-chips">
             <button class="stats-filter-chip ${this._filterStatus === 'all' ? 'active' : ''}" data-filter="all">All (${totalCnt})</button>
             <button class="stats-filter-chip ${this._filterStatus === 'outliers' ? 'active' : ''}" data-filter="outliers">⚠ Outliers (${outCnt})</button>
-            <button class="stats-filter-chip ${this._filterStatus === 'sla' ? 'active' : ''}" data-filter="sla">🔴 SLA Breached (${slaCnt})</button>
-            <button class="stats-filter-chip ${this._filterStatus === 'volume' ? 'active' : ''}" data-filter="volume">⚡ High Volume (${volCnt})</button>
+            <button class="stats-filter-chip ${this._filterStatus === 'sla' ? 'active' : ''}" data-filter="sla">SLA Breached (${slaCnt})</button>
+            <button class="stats-filter-chip ${this._filterStatus === 'volume' ? 'active' : ''}" data-filter="volume">High Volume (${volCnt})</button>
           </div>
         </div>
 
         <!-- Comparison Bar -->
         <div style="background:var(--bg-2); border:1px solid var(--bdr); border-radius:6px; padding:10px 12px; margin-bottom:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <span style="font-size:12px; font-weight:bold; color:var(--t2);">⌕ Compare with previous run:</span>
-          <select id="comp-session-sel" class="inp" style="width:280px; font-size:12px; padding:4px 8px;">${opts}</select>
+          <select id="comp-session-sel" class="inp" aria-label="Compare with previous run" style="width:280px; font-size:12px; padding:4px 8px;">${opts}</select>
           <button id="btn-clear-comp" class="btn btn-g btn-sm hidden">Clear Comparison</button>
         </div>
 
@@ -17569,6 +17714,15 @@ const STATS={
         this.render(tree, container);
       });
     });
+    const scopeSel = container.querySelector('#stats-scope-select');
+    if (scopeSel) {
+      scopeSel.addEventListener('change', (e) => {
+        if (e.target.value) {
+          this._activeScope = e.target.value;
+          this.render(tree, container);
+        }
+      });
+    }
 
     // Wire Search input
     const searchInp = container.querySelector('#stats-search-inp');
@@ -19066,7 +19220,7 @@ const UNPARSED = {
               <span style="font-size:13px;">✓</span> All log lines successfully parsed! 100% rule coverage.
             </div>
             <div style="font-size: 12px; color:var(--t3);">
-              Zero unparsed lines detected in ${totalLines} processed line(s). Every log event matches an active rule.
+              Zero unparsed lines detected in ${totalLines} processed ${stats?.linesProcessed === 1 ? 'line' : 'lines'}. Every log event matches an active rule.
             </div>
           </div>
         `;
@@ -19084,11 +19238,18 @@ const UNPARSED = {
             <span>${c.count} occurrence${c.count!==1?'s':''}</span>
           </div>
           <div style="font-family:var(--mono); word-break:break-all; margin-bottom:4px;">${escSig}</div>
-          <button class="btn btn-xs btn-bl" onclick="UNPARSED.createRuleFromIndex(${idx})" style="padding:2px 4px; font-size: 12px;">+ Create Rule</button>
+          <button type="button" class="btn btn-xs btn-bl" data-unparsed-idx="${idx}" style="padding:2px 4px; font-size: 12px;">+ Create Rule</button>
         </div>
       `;
     });
     el.innerHTML = html;
+    if (!el._unparsedDelegated) {
+      el._unparsedDelegated = true;
+      el.addEventListener('click', ev => {
+        const btn = ev.target.closest('[data-unparsed-idx]');
+        if (btn) UNPARSED.createRuleFromIndex(Number(btn.dataset.unparsedIdx));
+      });
+    }
   }
 };
 
@@ -20079,7 +20240,7 @@ viewIn(mode, nodeName) {
         <span class="badge b-blue" id="graph-link-count-badge">${data.links.length} Links</span>
         ${crossLinksCount ? `<span class="badge b-red" id="graph-cross-count-badge">⑂ ${crossLinksCount} Cross-Thread</span>` : ''}
       </div>
-      <div id="d3-graph-canvas-container" style="position:relative; width:100%; height:calc(100vh - 210px); min-height:600px; background:var(--bg-1); border:1px solid var(--bdr); border-radius:6px; overflow:hidden;">
+      <div id="d3-graph-canvas-container" style="position:relative; width:100%; height:calc(100dvh - 210px); min-height:600px; background:var(--bg-1); border:1px solid var(--bdr); border-radius:6px; overflow:hidden;">
         <!-- HUD Toolbar -->
         <div class="graph-hud-toolbar" style="position:absolute; top:12px; left:12px; z-index:15; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; background:var(--bg-2); border:1px solid var(--bdr); border-radius:var(--radius-md); padding:3px 8px; gap:6px; box-shadow:var(--shd);">
@@ -20089,7 +20250,7 @@ viewIn(mode, nodeName) {
           <div style="display:flex; align-items:center; gap:4px;">
             <button class="graph-hud-chip active" id="graph-chip-all" data-filter="all">All (${data.nodes.length})</button>
             ${crossLinksCount ? `<button class="graph-hud-chip" id="graph-chip-cross" data-filter="cross" title="Filter to cross-thread links">⑂ Cross-Thread (${crossLinksCount})</button>` : ''}
-            ${hotspotLinksCount ? `<button class="graph-hud-chip" id="graph-chip-hotspots" data-filter="hotspots" title="Highlight bottleneck links (>150ms)">⚡ Hotspots (${hotspotLinksCount})</button>` : ''}
+            ${hotspotLinksCount ? `<button class="graph-hud-chip" id="graph-chip-hotspots" data-filter="hotspots" title="Highlight bottleneck links (>150ms)">Hotspots (${hotspotLinksCount})</button>` : ''}
           </div>
           <div style="display:flex; align-items:center; background:var(--bg-2); border:1px solid var(--bdr); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shd);">
             <button id="graph-btn-highvis" class="btn btn-sm btn-g" style="border:none; border-radius:0; padding:4px 9px; font-size:11px;" title="Toggle High-Contrast Glow Connectors">☀ High-Vis</button>
@@ -22898,7 +23059,7 @@ const PLUGINS = {
     const code = $('plugin-code').value.trim();
     if (!code) return toast('Please write plugin code first.', 'warn');
     
-    const id = 'pl_' + Math.random().toString(36).slice(2, 9);
+    const id = 'pl_' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 9));
     const p = { id, code, status: 'active', lastRun: null, lastDuration: null, errorCount: 0, disabled: false };
     this._list.push(p);
     this._save();
@@ -23121,8 +23282,10 @@ const LANDSCAPE3D = {
   _loadThreeJS() {
     if (window.THREE) return Promise.resolve();
     return new Promise((resolve, reject) => {
+      if (!navigator.onLine) return reject(new Error('Offline: 3D renderer requires Three.js CDN.'));
       const s = document.createElement('script');
       s.src = 'https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js';
+      s.crossOrigin = 'anonymous';
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -23265,7 +23428,7 @@ const LANDSCAPE3D = {
     // Update node count indicator
     const nodeCount = this._bars.length;
     const countEl = document.getElementById('ld3-node-count');
-    if (countEl) countEl.textContent = `${nodeCount} node(s) rendered`;
+    if (countEl) countEl.textContent = `${nodeCount} ${nodeCount === 1 ? 'node' : 'nodes'} rendered`;
   },
 
   /* ── Mode 1: Log Forest (Waterfall) ─────────────────────── */
@@ -23276,22 +23439,9 @@ const LANDSCAPE3D = {
     const count = Math.min(flat.length > 0 ? flat.length : 60, 300);
 
     if (flat.length === 0) {
-      // Demo log forest
-      for (let i = 0; i < 60; i++) {
-        const h = Math.random() * 12 + 2;
-        const geo = new THREE.BoxGeometry(0.65, h, 0.65);
-        const mat = new THREE.MeshPhongMaterial({
-          color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-          transparent: true, opacity: 0.82, shininess: 120
-        });
-        const mesh = new THREE.Mesh(geo, mat);
-        const angle = (i / 60) * Math.PI * 2;
-        const r = 5 + Math.random() * 16;
-        mesh.position.set(Math.cos(angle) * r, h / 2 - 6, Math.sin(angle) * r);
-        mesh.rotation.y = Math.random() * Math.PI;
-        mesh.userData = { baseH: h, idx: i, mode: 'forest' };
-        this._forest.add(mesh);
-      }
+      const countEl = document.getElementById('ld3-node-count');
+      if (countEl) countEl.textContent = 'Load a log file to render 3D telemetry';
+      return;
     } else {
       let minT = Infinity, maxT = -Infinity;
       for (const { node: n } of flat) {
@@ -23472,17 +23622,11 @@ const LANDSCAPE3D = {
     const data = GRAPHIFY.buildGraph(S.trees);
 
     if (!data.nodes.length) {
-      // Decorative demo graph
-      const demoNodes = [];
-      for (let i = 0; i < 24; i++) {
-        demoNodes.push({ id: `Op-${i}`, color: '#ff9500', selfTime: Math.random() * 800, count: 1 });
-      }
-      const demoLinks = [];
-      for (let i = 1; i < 24; i++) {
-        demoLinks.push({ source: `Op-${Math.floor(Math.random() * i)}`, target: `Op-${i}`, value: 120 });
-      }
-      this._graphNodes = demoNodes;
-      this._graphLinks = demoLinks;
+      this._graphNodes = [];
+      this._graphLinks = [];
+      const countEl = document.getElementById('ld3-node-count');
+      if (countEl) countEl.textContent = 'No transaction nodes yet — load a log file';
+      return;
     } else {
       this._graphNodes = data.nodes;
       this._graphLinks = data.links;
@@ -24213,10 +24357,42 @@ $('watch-auto-reload').checked = localStorage.getItem('ll-watch-auto-reload') ==
 $('git-url').value = localStorage.getItem('ll-git-url') || '';
 $('git-token').value = localStorage.getItem('ll-git-token') || '';
 
-// Event listeners to save immediately on input/change
+// Non-sensitive settings persist in localStorage; credential fields stay in sessionStorage by default
+const _LL_SECRET_IDS = new Set(['jira-webhook', 'ds-auth', 'ds-aws-key', 'ds-aws-secret', 'git-token']);
+const _llCredChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('loglens-creds') : null;
+window.clearLogLensCredentials = function() {
+  _LL_SECRET_IDS.forEach(id => {
+    sessionStorage.removeItem('ll-' + id);
+    localStorage.removeItem('ll-' + id);
+    const el = $(id);
+    if (el) el.value = '';
+  });
+  _llCredChan?.postMessage('clear');
+  toast('Saved credentials cleared across tabs.', 'info');
+};
+_llCredChan?.addEventListener('message', e => {
+  if (e.data === 'clear') {
+    _LL_SECRET_IDS.forEach(id => {
+      sessionStorage.removeItem('ll-' + id);
+      const el = $(id);
+      if (el) el.value = '';
+    });
+  }
+});
+_LL_SECRET_IDS.forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  const legacy = localStorage.getItem('ll-' + id);
+  if (legacy && !sessionStorage.getItem('ll-' + id)) {
+    sessionStorage.setItem('ll-' + id, legacy);
+    localStorage.removeItem('ll-' + id);
+  }
+  el.value = sessionStorage.getItem('ll-' + id) || '';
+});
 ['jira-url', 'jira-webhook', 'ds-type', 'ds-url', 'ds-auth', 'ds-query', 'ds-aws-region', 'ds-aws-key', 'ds-aws-secret', 'ds-aws-group', 'git-url', 'git-token'].forEach(id => {
-  $(id).addEventListener('change', e => {
-    localStorage.setItem('ll-' + id, e.target.value.trim());
+  $(id)?.addEventListener('change', e => {
+    const store = _LL_SECRET_IDS.has(id) ? sessionStorage : localStorage;
+    store.setItem('ll-' + id, e.target.value.trim());
   });
 });
 
@@ -24314,7 +24490,34 @@ $('btn-plugin-add').addEventListener('click', () => PLUGINS.add());
 console.log('%c[LogLens]%c Ready | Phase 5 | Theme: %s | FS API: %s',
   'color:#f0883e;font-weight:bold','color:#8b949e',
   document.documentElement.dataset.theme,S.fsOk);
-toast('LogLens ready — connect a config or click "New" to start.','info',4200);
+toast('LogLens ready. Open a log file or try the demo to start.','info',4200);
+(function initOfflineIndicator(){
+  const upd=()=>{
+    let pill=document.getElementById('ll-offline-pill');
+    if(navigator.onLine){if(pill)pill.remove();return;}
+    if(!pill){
+      pill=document.createElement('div');
+      pill.id='ll-offline-pill';
+      pill.setAttribute('role','status');
+      pill.setAttribute('aria-live','polite');
+      pill.textContent='Offline — local log parsing remains active';
+      pill.style.cssText='position:fixed;bottom:34px;left:12px;z-index:800;padding:4px 10px;border-radius:99px;background:var(--bg-3);border:1px solid var(--bdr-h);color:var(--t1);font-size:11px;font-weight:600;box-shadow:var(--shd-xs);';
+      document.body.appendChild(pill);
+    }
+  };
+  window.addEventListener('online',upd);
+  window.addEventListener('offline',upd);
+  upd();
+})();
+// Ensure every form control has an accessible name from its label/title/placeholder
+(function initControlAriaLabels(){
+  document.querySelectorAll('input,select,textarea').forEach(el=>{
+    if(el.type==='hidden'||el.hasAttribute('aria-label')||el.hasAttribute('aria-labelledby'))return;
+    if(el.id&&document.querySelector(`label[for="${CSS.escape(el.id)}"]`))return;
+    const hint=el.getAttribute('title')||el.getAttribute('placeholder')||el.closest('label')?.textContent?.trim();
+    if(hint)el.setAttribute('aria-label',hint.slice(0,80));
+  });
+})();
 
 /* ================================================================
    §JS-CMD COMMAND PALETTE
@@ -25372,12 +25575,34 @@ const SETTINGS_IO = {
    * Export all settings: S.cfg + S.appPrefs + datasource fields +
    * JIRA/Git/watcher settings + theme → single JSON file.
    */
-  exportAll() {
-    const incSec = confirm(
-      "Include sensitive credentials (Git Tokens, AWS Keys, Jira Webhooks, and Auth Tokens) in this export?\n\n" +
-      "• Click OK to export WITH credentials.\n" +
-      "• Click Cancel to export SAFELY without credentials."
-    );
+  exportAll(forceIncSec) {
+    if (typeof forceIncSec !== 'boolean') {
+      document.getElementById('exp-sec-modal')?.remove();
+      const m = document.createElement('div');
+      m.className = 'mm';
+      m.id = 'exp-sec-modal';
+      m.style.zIndex = '700';
+      m.innerHTML = `<div class="modal" style="width:440px" role="dialog" aria-modal="true" aria-labelledby="exp-sec-title">
+        <div class="m-hdr"><div class="m-title" id="exp-sec-title">Export Settings</div>
+        <button type="button" class="btn btn-g btn-sm" data-exp-act="cancel" aria-label="Close export dialog">✕</button></div>
+        <div class="m-body" style="font-size:12px;color:var(--t2);line-height:1.55;">
+          Choose whether to strip sensitive credentials (Git tokens, AWS keys, Jira webhooks, and auth tokens) before saving the JSON file.
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-g btn-sm" data-exp-act="cancel">Cancel</button>
+            <button type="button" class="btn btn-g btn-sm" data-exp-act="with-secrets">Include Credentials</button>
+            <button type="button" class="btn btn-p btn-sm" data-exp-act="safe">Export Safely (No Secrets)</button>
+          </div>
+        </div></div>`;
+      m.addEventListener('click', e => {
+        const act = e.target.closest('[data-exp-act]')?.dataset.expAct;
+        if (act === 'cancel' || e.target === m) { m.remove(); return; }
+        if (act === 'safe') { m.remove(); SETTINGS_IO.exportAll(false); return; }
+        if (act === 'with-secrets') { m.remove(); SETTINGS_IO.exportAll(true); }
+      });
+      document.body.appendChild(m);
+      return;
+    }
+    const incSec = forceIncSec;
     const payload = {
       _type: 'loglens-settings',
       _version: '1.0',
@@ -25972,38 +26197,38 @@ const TRACE_EXPLORER = (function() {
 
     const metricsHtml = `
       <div class="trace-metrics-grid">
-        <div class="trace-metric-card ${_statusFilter === 'all' ? 'active-metric-filter' : ''}" onclick="TRACE_EXPLORER.setStatusFilter('all')" title="Click to view all traces">
+        <button type="button" class="trace-metric-card ${_statusFilter === 'all' ? 'active-metric-filter' : ''}" data-trace-filter="all" title="Click to view all traces" style="text-align:left;">
           <div class="trace-metric-val">${totalTraces}</div>
           <div class="trace-metric-lbl">Total Traces</div>
-        </div>
+        </button>
         <div class="trace-metric-card" title="Total events across all traces">
           <div class="trace-metric-val">${totalEvents}</div>
           <div class="trace-metric-lbl">Traced Events</div>
         </div>
         <div class="trace-metric-card" title="95th Percentile Duration across traces">
           <div class="trace-metric-val">${fmtMs(p95Duration)}</div>
-          <div class="trace-metric-lbl">P95 Latency <span style="font-size:10px; opacity:0.8;">(Max: ${fmtMs(maxDuration)})</span></div>
+          <div class="trace-metric-lbl">P95 Latency <span style="font-size:11px; opacity:0.8;">(Max: ${fmtMs(maxDuration)})</span></div>
         </div>
-        <div class="trace-metric-card ${_statusFilter === 'sla' ? 'active-metric-filter' : ''}" onclick="TRACE_EXPLORER.setStatusFilter('sla')" style="${totalBreaches > 0 ? 'border-color:var(--red);' : ''}" title="Click to filter by SLA Breaches">
+        <button type="button" class="trace-metric-card ${_statusFilter === 'sla' ? 'active-metric-filter' : ''}" data-trace-filter="sla" style="text-align:left;${totalBreaches > 0 ? 'border-color:var(--red);' : ''}" title="Click to filter by SLA Breaches">
           <div class="trace-metric-val" style="${totalBreaches > 0 ? 'color:var(--red);' : ''}">${totalBreaches} (${breachRate})</div>
           <div class="trace-metric-lbl">SLA Breaches</div>
-        </div>
+        </button>
       </div>
     `;
 
     const filterChipsHtml = `
       <div class="trace-chips-bar">
-        <span class="trace-chip ${_statusFilter === 'all' ? 'active-chip' : ''}" data-filter="all" onclick="TRACE_EXPLORER.setStatusFilter('all')">All (${totalTraces})</span>
-        <span class="trace-chip ${_statusFilter === 'sla' ? 'active-chip' : ''}" data-filter="sla" onclick="TRACE_EXPLORER.setStatusFilter('sla')">⚠ SLA Breaches (${list.filter(t => t.slaBreaches > 0).length})</span>
-        <span class="trace-chip ${_statusFilter === 'multi' ? 'active-chip' : ''}" data-filter="multi" onclick="TRACE_EXPLORER.setStatusFilter('multi')">⑂ Multi-Thread (${multiThreadCount})</span>
-        <span class="trace-chip ${_statusFilter === 'healthy' ? 'active-chip' : ''}" data-filter="healthy" onclick="TRACE_EXPLORER.setStatusFilter('healthy')">✔ Healthy (${list.filter(t => t.slaBreaches === 0).length})</span>
+        <button type="button" class="trace-chip ${_statusFilter === 'all' ? 'active-chip' : ''}" data-filter="all" data-trace-filter="all">All (${totalTraces})</button>
+        <button type="button" class="trace-chip ${_statusFilter === 'sla' ? 'active-chip' : ''}" data-filter="sla" data-trace-filter="sla">⚠ SLA Breaches (${list.filter(t => t.slaBreaches > 0).length})</button>
+        <button type="button" class="trace-chip ${_statusFilter === 'multi' ? 'active-chip' : ''}" data-filter="multi" data-trace-filter="multi">⑂ Multi-Thread (${multiThreadCount})</button>
+        <button type="button" class="trace-chip ${_statusFilter === 'healthy' ? 'active-chip' : ''}" data-filter="healthy" data-trace-filter="healthy">✔ Healthy (${list.filter(t => t.slaBreaches === 0).length})</button>
       </div>
     `;
 
     const searchHtml = `
       <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
         <div style="flex:1; min-width:240px; position:relative;">
-          <input type="text" id="trace-search-input" class="inp" placeholder="Search Trace ID, thread name, or slowest operation..." value="${esc(_filterQuery)}" style="width:100%; height:32px; font-size:12px; box-sizing:border-box;" />
+          <input type="text" id="trace-search-input" class="inp" aria-label="Search traces" placeholder="Search Trace ID, thread name, or slowest operation..." value="${esc(_filterQuery)}" style="width:100%; height:32px; font-size:12px; box-sizing:border-box;" />
         </div>
         ${filterChipsHtml}
         ${S.activeTraceId ? `<button class="btn btn-sm btn-bl" onclick="TRACE_EXPLORER.clearFilter()">Clear Active Filter (${esc(S.activeTraceId)})</button>` : ''}
@@ -26030,7 +26255,7 @@ const TRACE_EXPLORER = (function() {
       const barColor = t.slaBreaches > 0 ? 'var(--red)' : 'var(--blue)';
       
       rowsHtml += `
-        <div class="trace-row-item ${isActive ? 'active-trace' : ''}" onclick="TRACE_EXPLORER.selectTrace('${esc(t.id)}')">
+        <div class="trace-row-item ${isActive ? 'active-trace' : ''}" data-trace-id="${esc(t.id)}">
           <div class="trace-id-col" title="${esc(t.id)}">
             <div style="font-weight:700; color:var(--t1); overflow:hidden; text-overflow:ellipsis;">${esc(t.id)}</div>
             ${slowestHtml}
@@ -26048,9 +26273,9 @@ const TRACE_EXPLORER = (function() {
           <div class="trace-sla-col">${slaBadge}</div>
           <div class="trace-act-col">
             <div class="trace-actions-group">
-              <button class="btn btn-xs btn-g" title="View Trace in Timeline" onclick="event.stopPropagation(); TRACE_EXPLORER.viewIn('gantt', '${esc(t.id)}')">Timeline</button>
-              <button class="btn btn-xs btn-g" title="View Trace in Tree" onclick="event.stopPropagation(); TRACE_EXPLORER.viewIn('tree', '${esc(t.id)}')">Tree</button>
-              <button class="btn btn-xs ${isActive ? 'btn-bl' : 'btn-p'}" title="Filter application to Trace #${esc(t.id)}">${isActive ? 'Active' : 'Filter'}</button>
+              <button type="button" class="btn btn-xs btn-g" data-trace-view="gantt" data-trace-id="${esc(t.id)}" title="View Trace in Timeline">Timeline</button>
+              <button type="button" class="btn btn-xs btn-g" data-trace-view="tree" data-trace-id="${esc(t.id)}" title="View Trace in Tree">Tree</button>
+              <button type="button" class="btn btn-xs ${isActive ? 'btn-bl' : 'btn-g'}" data-trace-select="${esc(t.id)}" title="Filter application to Trace #${esc(t.id)}">${isActive ? 'Active' : 'Filter'}</button>
             </div>
           </div>
         </div>
@@ -26060,11 +26285,11 @@ const TRACE_EXPLORER = (function() {
     const tableHtml = `
       <div class="trace-table-card" style="margin-top:14px;">
         <div class="trace-table-hdr">
-          <div class="sortable" onclick="TRACE_EXPLORER.setSort('id')">Trace ID${sortIcon('id')}</div>
-          <div class="sortable" onclick="TRACE_EXPLORER.setSort('count')">Spans${sortIcon('count')}</div>
-          <div class="sortable" onclick="TRACE_EXPLORER.setSort('threads')">Threads${sortIcon('threads')}</div>
-          <div class="sortable" onclick="TRACE_EXPLORER.setSort('duration')">Duration${sortIcon('duration')}</div>
-          <div class="sortable" onclick="TRACE_EXPLORER.setSort('sla')">SLA Status${sortIcon('sla')}</div>
+          <button type="button" class="sortable" data-trace-sort="id" style="background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;">Trace ID${sortIcon('id')}</button>
+          <button type="button" class="sortable" data-trace-sort="count" style="background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;">Spans${sortIcon('count')}</button>
+          <button type="button" class="sortable" data-trace-sort="threads" style="background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;">Threads${sortIcon('threads')}</button>
+          <button type="button" class="sortable" data-trace-sort="duration" style="background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;">Duration${sortIcon('duration')}</button>
+          <button type="button" class="sortable" data-trace-sort="sla" style="background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;">SLA Status${sortIcon('sla')}</button>
           <div style="justify-content:flex-end;">Actions</div>
         </div>
         <div class="trace-rows-list">
@@ -26086,6 +26311,24 @@ const TRACE_EXPLORER = (function() {
         render(el);
       });
     }
+    wrap.addEventListener('click', e => {
+      const filterBtn = e.target.closest('[data-trace-filter]');
+      if (filterBtn) { e.stopPropagation(); setStatusFilter(filterBtn.dataset.traceFilter); return; }
+      const sortBtn = e.target.closest('[data-trace-sort]');
+      if (sortBtn) { e.stopPropagation(); setSort(sortBtn.dataset.traceSort); return; }
+      const viewBtn = e.target.closest('[data-trace-view]');
+      if (viewBtn) { e.stopPropagation(); viewIn(viewBtn.dataset.traceView, viewBtn.dataset.traceId); return; }
+      const selBtn = e.target.closest('[data-trace-select]');
+      if (selBtn) { e.stopPropagation(); selectTrace(selBtn.dataset.traceSelect); return; }
+      const row = e.target.closest('.trace-row-item[data-trace-id]');
+      if (row) selectTrace(row.dataset.traceId);
+    });
+    wrap.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.trace-row-item[data-trace-id]')) {
+        e.preventDefault();
+        selectTrace(e.target.dataset.traceId);
+      }
+    });
   }
 
   function selectTrace(traceId) {
@@ -26952,9 +27195,9 @@ const AI_INSIGHTS = (() => {
     if (slow) {
       const isSlow = slow.avg > 500;
       insights.push({
-        ico: isSlow ? '⚠️' : '✅',
+        ico: isSlow ? '!' : '✓',
         sev: isSlow ? 'warn' : 'ok',
-        title: `Slowest thread: ${slow.thr}`,
+        title: `Slowest thread: ${esc(slow.thr)}`,
         desc: `Average event duration ${fmtMs(Math.round(slow.avg))}. Longest single event: ${esc(slow.maxNode?.elementName || 'unknown')} (${fmtMs(slow.max)}).`
       });
     }
@@ -26963,14 +27206,14 @@ const AI_INSIGHTS = (() => {
     const errHot = _findErrorHotspot(events);
     if (errHot) {
       insights.push({
-        ico: '🔴',
+        ico: '●',
         sev: 'error',
         title: `Error hotspot: ${esc(errHot.rule)}`,
         desc: `${errHot.count} error/warn events matched this rule out of ${errHot.total} total errors. Investigate log lines matching this rule first.`
       });
     } else {
       insights.push({
-        ico: '✅',
+        ico: '✓',
         sev: 'ok',
         title: 'No error hotspots detected',
         desc: 'All parsed events are at INFO level or below. No critical failures found.'
@@ -26981,7 +27224,7 @@ const AI_INSIGHTS = (() => {
     const sla = _slaBreaches(events);
     if (sla) {
       insights.push({
-        ico: '🟡',
+        ico: '●',
         sev: 'warn',
         title: `${sla.count} SLA breach${sla.count > 1 ? 'es' : ''} detected`,
         desc: `Worst breach: ${esc(sla.worst?.elementName || 'unknown')} (${fmtMs(sla.worst?.duration || 0)}) on thread "${esc(sla.worst?._thread || '?')}". SLA threshold may need review.`
@@ -26992,7 +27235,7 @@ const AI_INSIGHTS = (() => {
     const out = _findOutliers(events);
     if (out) {
       insights.push({
-        ico: '📊',
+        ico: '▲',
         sev: 'warn',
         title: `${out.count} statistical duration outlier${out.count > 1 ? 's' : ''}`,
         desc: `Events with duration > ${fmtMs(Math.round(out.threshold))} (2.5σ above mean). Worst: ${esc(out.worst?.elementName || 'unknown')} at ${fmtMs(out.worst?.duration || 0)}.`
@@ -27003,10 +27246,10 @@ const AI_INSIGHTS = (() => {
     const par = _parallelism(trees);
     if (par.threadCount > 1) {
       insights.push({
-        ico: '🔀',
+        ico: '⑂',
         sev: 'info',
         title: `${par.threadCount} concurrent thread${par.threadCount > 1 ? 's' : ''} detected`,
-        desc: `${par.total} total events across ${par.threadCount} threads. Average ${Math.round(par.avgPerThread)} events/thread. Consider Swimlane view for concurrency analysis.`
+        desc: `${par.total} total ${par.total === 1 ? 'event' : 'events'} across ${par.threadCount} ${par.threadCount === 1 ? 'thread' : 'threads'}. Average ${Math.round(par.avgPerThread)} ${Math.round(par.avgPerThread) === 1 ? 'event' : 'events'}/thread. Consider Swimlane view for concurrency analysis.`
       });
     }
 
@@ -27022,19 +27265,19 @@ const AI_INSIGHTS = (() => {
     const card = document.createElement('div');
     card.className = 'ai-insights-card';
     card.setAttribute('role', 'region');
-    card.setAttribute('aria-label', 'AI Insights');
+    card.setAttribute('aria-label', 'Heuristic Insights');
 
     card.innerHTML = `
       <div class="ai-insights-hdr">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2"/><path d="M12 8v4l3 3"/></svg>
-        AI Insights
-        <span class="ai-badge">⚡ Heuristic</span>
+        Heuristic Insights
+        <span class="ai-badge">Heuristic</span>
         <span style="margin-left:auto;font-size: 12px;color:var(--t4);font-weight:400;font-family:var(--mono);">${insights.length} finding${insights.length !== 1 ? 's' : ''}</span>
       </div>
       ${insights.length ? `
       <div class="ai-insights-body" role="list">
         ${insights.map(ins => `
-          <div class="ai-insight-item sev-${ins.sev}" role="listitem" tabindex="0" aria-label="${ins.title}">
+          <div class="ai-insight-item sev-${ins.sev}" role="listitem" tabindex="0" aria-label="${esc(ins.title.replace(/<[^>]*>/g,''))}">
             <span class="ai-insight-ico" aria-hidden="true">${ins.ico}</span>
             <div class="ai-insight-text">
               <strong>${ins.title}</strong>
@@ -27837,13 +28080,13 @@ const LQL = {
   _inResultFilter: '',
   
   presets: [
-    { label: '⚡ Slowest Spans (Top 20)', q: 'SELECT elementName, duration, thread FROM events ORDER BY duration DESC LIMIT 20' },
-    { label: '🚨 All SLA Breaches', q: 'SELECT elementName, duration, thread, correlationId FROM events WHERE sla_breach = true ORDER BY duration DESC' },
-    { label: '⚠️ Errors & Failures', q: 'SELECT elementName, ruleName, thread, payload FROM events WHERE level = "ERROR" OR ruleName CONTAINS "error"' },
-    { label: '🧵 Events by Thread', q: 'SELECT thread, COUNT(*) FROM events GROUP BY thread ORDER BY COUNT DESC' },
-    { label: '⏱️ Avg Duration by Rule', q: 'SELECT ruleName, COUNT(*), avg(duration), max(duration) FROM events GROUP BY ruleName ORDER BY max DESC' },
-    { label: '🔍 Outliers & Anomalies', q: 'SELECT elementName, duration, thread FROM events WHERE anomaly = true ORDER BY duration DESC' },
-    { label: '🔗 Multi-Thread Traces', q: 'SELECT correlationId, COUNT(*), max(duration) FROM events WHERE correlationId != "" GROUP BY correlationId ORDER BY COUNT DESC LIMIT 15' }
+    { label: 'Slowest Spans (Top 20)', q: 'SELECT elementName, duration, thread FROM events ORDER BY duration DESC LIMIT 20' },
+    { label: 'All SLA Breaches', q: 'SELECT elementName, duration, thread, correlationId FROM events WHERE sla_breach = true ORDER BY duration DESC' },
+    { label: 'Errors & Failures', q: 'SELECT elementName, ruleName, thread, payload FROM events WHERE level = "ERROR" OR ruleName CONTAINS "error"' },
+    { label: 'Events by Thread', q: 'SELECT thread, COUNT(*) FROM events GROUP BY thread ORDER BY COUNT DESC' },
+    { label: 'Avg Duration by Rule', q: 'SELECT ruleName, COUNT(*), avg(duration), max(duration) FROM events GROUP BY ruleName ORDER BY max DESC' },
+    { label: 'Outliers & Anomalies', q: 'SELECT elementName, duration, thread FROM events WHERE anomaly = true ORDER BY duration DESC' },
+    { label: 'Multi-Thread Traces', q: 'SELECT correlationId, COUNT(*), max(duration) FROM events WHERE correlationId != "" GROUP BY correlationId ORDER BY COUNT DESC LIMIT 15' }
   ],
 
   tokens: [
@@ -28197,7 +28440,7 @@ const LQL = {
           <div style="display:flex; gap:6px; align-items:center;">
             <button class="btn btn-g btn-xs" id="btn-lql-copy-q" title="Copy current query SQL to clipboard">📋 Copy Query</button>
             ${totalCount ? `
-              <button class="btn btn-g btn-xs" id="btn-lql-json" title="Copy results as JSON to clipboard">📋 Copy JSON</button>
+              <button class="btn btn-g btn-xs" id="btn-lql-json" title="Copy results as JSON to clipboard">Copy JSON</button>
               <button class="btn btn-g btn-xs" id="btn-lql-csv" title="Download query results as CSV">⤓ Export CSV</button>
             ` : ''}
           </div>
@@ -30582,20 +30825,17 @@ const PLUG = {
   
   loadPlugin(code) {
     try {
-      const pluginFn = new Function(code);
-      const plugin = pluginFn();
-      if (!plugin || !plugin.name) throw new Error('Plugin must return an object with a name.');
-      
-      this.loadedPlugins.push(plugin);
-      
-      // Register hooks
-      if (plugin.onParseDone) this.hooks.onParseDone.push(plugin.onParseDone);
-      if (plugin.onNodeClick) this.hooks.onNodeClick.push(plugin.onNodeClick);
-      if (plugin.onContextMenu) this.hooks.onContextMenu.push(plugin.onContextMenu);
-      
-      toast(`Loaded plugin: ${plugin.name} v${plugin.version || '1.0.0'}`);
-      this.renderLoaded();
-      if (S.trees) this.onParseDone();
+      if (typeof PLUGINS !== 'undefined' && typeof PLUGINS.initWorker === 'function') {
+        const id = 'pl_' + (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10));
+        const p = { id, code, status: 'active', lastRun: null, lastDuration: null, errorCount: 0, disabled: false };
+        PLUGINS._list.push(p);
+        PLUGINS._save();
+        PLUGINS.initWorker(p);
+        PLUGINS._renderList();
+        toast('Plugin loaded inside isolated Web Worker sandbox.', 'success');
+      } else {
+        throw new Error('Web Worker plugin sandbox unavailable.');
+      }
     } catch(err) {
       toast('Failed to load plugin: ' + err.message, 'error');
     }
@@ -32881,10 +33121,11 @@ UI.svm(S.viewMode);
       document.addEventListener('mouseover', e => {
         const target = e.target.closest('[data-tip]');
         if (!target) return;
+        const mx = e.clientX, my = e.clientY;
         clearTimeout(this.timer);
         this.timer = setTimeout(() => {
           if (target && target.isConnected && target.matches(':hover')) {
-            this.show(target);
+            this.show(target, mx, my);
           }
         }, 120);
       });
@@ -32912,10 +33153,14 @@ UI.svm(S.viewMode);
         clearTimeout(this.timer);
         this.hide();
       });
+      document.addEventListener('pointerdown', () => {
+        clearTimeout(this.timer);
+        this.hide();
+      }, true);
       document.addEventListener('click', () => {
         clearTimeout(this.timer);
         this.hide();
-      });
+      }, true);
       document.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
           const sh = e.target.closest('.sh[onclick]');
@@ -32926,9 +33171,16 @@ UI.svm(S.viewMode);
         }
       });
     },
-    show(target) {
+    show(target, x, y) {
       if (!this.el) return;
       this.el.textContent = target.dataset.tip;
+      if (Number.isFinite(x) && Number.isFinite(y) && (x > 0 || y > 0)) {
+        this.position(x, y);
+      } else {
+        const r = target.getBoundingClientRect();
+        if (r.width <= 0 && r.height <= 0) return;
+        this.position(r.left + r.width / 2, r.bottom);
+      }
       this.el.classList.add('vis');
       this.el.setAttribute('aria-hidden', 'false');
     },
@@ -32940,41 +33192,50 @@ UI.svm(S.viewMode);
     },
     position(x, y) {
       if (!this.el) return;
+      if (!Number.isFinite(x) || !Number.isFinite(y) || (x <= 0 && y <= 0)) {
+        this.hide();
+        return;
+      }
       const offset = 12;
-      let left = x + offset;
-      let top = y + offset;
+      let left = Math.max(8, x + offset);
+      let top = Math.max(8, y + offset);
       const rect = this.el.getBoundingClientRect();
-      if (left + rect.width > window.innerWidth) left = x - rect.width - offset;
-      if (top + rect.height > window.innerHeight) top = y - rect.height - offset;
+      if (left + rect.width > window.innerWidth - 8) left = Math.max(8, x - rect.width - offset);
+      if (top + rect.height > window.innerHeight - 8) top = Math.max(8, y - rect.height - offset);
       this.el.style.left = left + 'px';
       this.el.style.top = top + 'px';
     }
   };
   TIP.init();
 
-  // 2. CountUp Animation
+  // 2. CountUp Animation (cancel-safe + reduced-motion instant exact value)
+  const _countUpFrames = new WeakMap();
   window.countUp = function(el, target, suffix = '') {
     if (!el) return;
+    const prevRaf = _countUpFrames.get(el);
+    if (prevRaf) cancelAnimationFrame(prevRaf);
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = parseInt(el.textContent, 10) || 0;
-    if (start === target) {
+    if (reduced || start === target) {
       el.textContent = target.toLocaleString() + suffix;
       return;
     }
-    const duration = 800;
+    const duration = 380;
     const startTime = performance.now();
     function update(currentTime) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const ease = progress * (2 - progress);
-      const current = Math.floor(start + (target - start) * ease);
+      const current = Math.round(start + (target - start) * ease);
       el.textContent = current.toLocaleString() + suffix;
       if (progress < 1) {
-        requestAnimationFrame(update);
+        _countUpFrames.set(el, requestAnimationFrame(update));
       } else {
+        _countUpFrames.delete(el);
         el.textContent = target.toLocaleString() + suffix;
       }
     }
-    requestAnimationFrame(update);
+    _countUpFrames.set(el, requestAnimationFrame(update));
   };
 
   // Wrap countUp on header count updates

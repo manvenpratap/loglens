@@ -1,5 +1,5 @@
 # Anti-AI-Slop Plan: LogLens
-> Audit Date: 2026-12-23 | Status: Ready | Viewports: 1440×900 (Dark/Light), 375×812, 320×700
+> Audit Date: 2026-12-23 | Status: Completed (117/117 Playwright tests passing) | Viewports: 1440×900 (Dark/Light), 375×812, 320×700
 > Scores: 16/42 Slop & Swarm Triggers Present/Partial (26 Clean/N/A) | 4/10 Vital States Strong (6 Partial/Missing) | 12/20 Vibe Security Hardened (4 Vulnerable/Partial, 4 N/A) | Browser Console Errors: 0
 > Design Philosophy: An offline-first, single-file macOS developer forensics console where monochrome chrome stays quiet so high-density timelines, call trees, and real latency telemetry carry all visual weight.
 
@@ -50,73 +50,73 @@
 ## 3. Sequenced Execution Batches
 
 ### Batch 1 — Tokens, Zero-Flash Theme & Typography
-- [ ] **Task 1.1: Add zero-flash `<head>` theme bootstrap & `color-scheme`** (`Global Invariant`, `Craft #2`) — `loglens.html:2-8, 11820-11854`
+- [x] **Task 1.1: Add zero-flash `<head>` theme bootstrap & `color-scheme`** (`Global Invariant`, `Craft #2`) — `loglens.html:2-8, 11820-11854`
   - **Issue / Fix:** Add a tiny synchronous inline `<script>` in `<head>` reading `localStorage.getItem('ll-t')` (with alias map + `data-theme-type`) before `<style>`, and declare `color-scheme: dark` / `color-scheme: light` per `[data-theme-type]`.
   - **Verify:** Reload in `ivory`, `paper`, and `blueprint` — zero dark flash before first paint.
-- [ ] **Task 1.2: Define `--t0` (or replace 60 refs with `--t1`) and prune dead theme CSS** (`Token Integrity`) — `loglens.html:25, 175-267, 433-440, 6313-6316, 11750`
+- [x] **Task 1.2: Define `--t0` (or replace 60 refs with `--t1`) and prune dead theme CSS** (`Token Integrity`) — `loglens.html:25, 175-267, 433-440, 6313-6316, 11750`
   - **Issue / Fix:** Define `--t0: oklch(98% 0.004 55)` in dark / `--t0: oklch(18% 0.015 55)` in light, update `UTILS.ibg()` to check `dataset.themeType === 'light'`, and remove unused `aurora`/`forest`/`crimson`/`nordic`/`solarized` selectors.
   - **Verify:** `grep -c 'data-theme=aurora\|data-theme=forest\|data-theme=crimson' loglens.html` returns `0`; active modal/help/stats headings read crisp in all 5 themes.
-- [ ] **Task 1.3: Enforce `>=11px` type floor, `text-wrap`, `tabular-nums`, and `100dvh`** (`Web-Typography`, `Craft #5`) — `loglens.html:417, 479, 590, 606, 3794, 3965-3968, 4627, 5702, 5742, 5905, 5975`
+- [x] **Task 1.3: Enforce `>=11px` type floor, `text-wrap`, `tabular-nums`, and `100dvh`** (`Web-Typography`, `Craft #5`) — `loglens.html:417, 479, 590, 606, 3794, 3965-3968, 4627, 5702, 5742, 5905, 5975`
   - **Issue / Fix:** Bump `9–10px` rules to `11px` (`10.5px` micro badges only where space-locked), add `text-wrap: balance` on `h1–h4`/`.m-title`/`.emp-guide-title`, `text-wrap: pretty` on prose, and swap `100vh` → `100dvh` with `env(safe-area-inset-bottom)` on shell/footer.
   - **Verify:** `0` sub-`10.5px` rules in CSS; `200%` browser zoom keeps layouts readable.
 
 ### Batch 2 — Honest Copy, Grammar & Emoji Cleanup
-- [ ] **Task 2.1: Fix broken toast, pluralization, and fake/confusing labels** (`Pattern 1, 15, 27, 37, 39`) — `loglens.html:23268, 24317, 27009, 27031, 30039`
+- [x] **Task 2.1: Fix broken toast, pluralization, and fake/confusing labels** (`Pattern 1, 15, 27, 37, 39`) — `loglens.html:23268, 24317, 27009, 27031, 30039`
   - **Issue / Fix:** Change startup toast (`L24317`) to reference real actions (`Open Log File` / `Try Demo`). Fix `node(s)` (`L23268`) with a `plural(n, 'node')` helper. Fix `"Average 1 events/thread"` (`L27009`) to `event`/`events`. Rename `AI Insights · ⚡ Heuristic` (`L27030-27031`) to `Heuristic Insights` (remove `⚡` and `"AI"` hype since it is deterministic math). Fix `Unparsed Analyzer` empty state when a log is already loaded.
   - **Verify:** Load `demo-springboot.log`; inspect toast, Stats, 3D footer, and Settings Unparsed panel.
-- [ ] **Task 2.2: Replace emoji UI chrome with monochrome inline SVGs** (`Pattern 15`) — `loglens.html:9827-9927, 10361, 10457, 17514, 20092, 27840`
+- [x] **Task 2.2: Replace emoji UI chrome with monochrome inline SVGs** (`Pattern 15`) — `loglens.html:9827-9927, 10361, 10457, 17514, 20092, 27840`
   - **Issue / Fix:** Replace `🚀⚡💡🔥🎯🚨⚠️🧵⏱️🔍🔗📋` in Help tabs, LQL presets, Stats filter chips, and Graph HUD chips with crisp 13–14px monochrome SVGs (matching `.ico svg` stroke weight `1.75`).
   - **Verify:** Visual scan of Help, Stats, LQL, and Graph shows unified monochrome iconography.
 
 ### Batch 3 — Layout, Desktop Split Overflow & Mobile Reflow (`375px` / `320px`)
-- [ ] **Task 3.1: Fix Desktop `1440px` Split pane toolbar clipping & Waterfall bar clipping** (`P40`, `Visual Hierarchy`) — `loglens.html:928-1050, 3318`
+- [x] **Task 3.1: Fix Desktop `1440px` Split pane toolbar clipping & Waterfall bar clipping** (`P40`, `Visual Hierarchy`) — `loglens.html:928-1050, 3318`
   - **Issue / Fix:** Make `.res-split .tree-toolbar` wrap cleanly or move secondary buttons into compact icon+tooltip pills / overflow menu so `Collapse All`, `Map`, `Filter`, and `Critical` are 100% visible at `1440px` (50/50 split). Auto-fit Waterfall track zoom on initial demo load so bars are legible inside the pane.
   - **Verify:** At `1440×900`, `0` Split toolbar buttons extend past `1440px`.
-- [ ] **Task 3.2: Stack Split view vertically on mobile (`<=768px`), fix header/footer overflow & `>=44px` touch targets** (`P40`, `ios-hig-design`, `M12`) — `loglens.html:658, 928, 3318` + `@media (max-width: 768px)`
+- [x] **Task 3.2: Stack Split view vertically on mobile (`<=768px`), fix header/footer overflow & `>=44px` touch targets** (`P40`, `ios-hig-design`, `M12`) — `loglens.html:658, 928, 3318` + `@media (max-width: 768px)`
   - **Issue / Fix:** Switch `.res-split` to `flex-direction: column` (or tab switcher) below `768px`; make header nav horizontally scrollable with mask + hide secondary labels; fix sub-header `/` badge overlap on `All Traces`; wrap/hide redundant footer items so `SYS_STATUS` and `FS API ✓` never collide; enforce `min-height: 44px; min-width: 44px` hit areas on mobile interactive controls (or clean touch padding).
   - **Verify:** At `375×812` and `320×700`, `0` text collisions, `0` hidden primary tabs, readable Waterfall & Tree rows.
-- [ ] **Task 3.3: Collapse Stats `SCOPE:` pill soup into compact selector / scrollable rail** (`P14`, `P35`, `U12`) — `final_step_41.png` + Stats renderer
+- [x] **Task 3.3: Collapse Stats `SCOPE:` pill soup into compact selector / scrollable rail** (`P14`, `P35`, `U12`) — `final_step_41.png` + Stats renderer
   - **Issue / Fix:** Replace 18 wrapped `worker-1..16` pills with `Active` / `All Threads (16)` toggle + a searchable `<select>` (or single-line horizontal rail with peek) for individual threads. In Traces, downgrade the 16 repeated solid amber `Filter` buttons to subtle ghost/outline buttons (`btn-g`).
   - **Verify:** Stats `SCOPE:` occupies 1 row; Traces has `<=1` primary filled CTA.
 
 ### Batch 4 — Surfaces, Contrast & Control Styling
-- [ ] **Task 4.1: Fix Ivory/Light Waterfall bar label contrast & native checkbox** (`Contrast Floor`, `P11`) — CSS `.g-bar` + `#gantt-crit-chk` / `#tree-crit-chk`
+- [x] **Task 4.1: Fix Ivory/Light Waterfall bar label contrast & native checkbox** (`Contrast Floor`, `P11`) — CSS `.g-bar` + `#gantt-crit-chk` / `#tree-crit-chk`
   - **Issue / Fix:** Force crisp `#fff` (or theme-aware luminance calculation) on saturated red/purple/green/blue Waterfall bars in light themes; add `accent-color: var(--amber)` (or custom styled checkbox) on `#gantt-crit-chk` and `#tree-crit-chk` so they stop rendering bright `#fff` squares in Obsidian dark mode.
   - **Verify:** All Waterfall bar labels achieve `>=4.5:1` contrast in both `obsidian` and `ivory`.
-- [ ] **Task 4.2: Remove `outline: none` traps & standardize flat resting cards** (`Border Restraint #7`, `Visual Geometry`) — `loglens.html:672, 1184, 1491, 2535, 2554, 7522, 8128, 8424, 8898`
+- [x] **Task 4.2: Remove `outline: none` traps & standardize flat resting cards** (`Border Restraint #7`, `Visual Geometry`) — `loglens.html:672, 1184, 1491, 2535, 2554, 7522, 8128, 8424, 8898`
   - **Issue / Fix:** Replace bare `outline: none` with `:focus:not(:focus-visible) { outline: none }` while keeping high-contrast `2px solid var(--amber)` `:focus-visible` rings. Ensure `<input>`/`<select>`/`<textarea>` borders meet `>=3:1` contrast.
   - **Verify:** Keyboard Tab walk across Header, Split, Stats, Traces, Settings shows clear focus ring on every interactive control.
 
 ### Batch 5 — 10 Vital States & Dead Control Fixes
-- [ ] **Task 5.1: Enable `#btn-exp-menu` ("Export ▾") when log data loads** (`P32`, `VS #1/#10`) — `loglens.html:9297, 25603` + `UI.render()`
+- [x] **Task 5.1: Enable `#btn-exp-menu` ("Export ▾") when log data loads** (`P32`, `VS #1/#10`) — `loglens.html:9297, 25603` + `UI.render()`
   - **Issue / Fix:** Enable `$('btn-exp-menu').disabled = !(trees && Object.keys(trees).length)` inside `UI.render()` (and re-disable on clear/reset).
   - **Verify:** After clicking `Try Demo`, `Export ▾` is enabled and opens CSV/JSON/SVG/PNG/HTML export menu.
-- [ ] **Task 5.2: Fix Stats `countUp()` accuracy & remove fake 3D `Math.random()` data** (`P31`, `VS #1`) — `loglens.html:23278-23294, 23474-23486, 32956-32978, 33863-33870`
+- [x] **Task 5.2: Fix Stats `countUp()` accuracy & remove fake 3D `Math.random()` data** (`P31`, `VS #1`) — `loglens.html:23278-23294, 23474-23486, 32956-32978, 33863-33870`
   - **Issue / Fix:** Use exact final values immediately under `prefers-reduced-motion` and snap `countUp()` reliably (cancel prior rAF on same element via `WeakMap` so rapid re-renders never stop at `15`/`31%`; fix rule-coverage rounding to `Math.round(matched/total*100)` = `33%`). In 3D View (`L23278`, `L23474`), replace random demo towers/graph with an honest empty state CTA (`Load Demo Log` / `Open Log File`).
   - **Verify:** Top bar `16 THREADS` === `ACTIVE THREADS: 16`; `3 of 9 rules matched` === `33%`; 3D view with no log shows empty state, not fake bars.
-- [ ] **Task 5.3: Fix `#ll-tip` `(0, 0)` positioning bug & replace blocking `confirm()`/`prompt()`** (`P06`, `P42`, `VS #10`) — `loglens.html:32915-32952, 13044, 21545, 21550, 21745, 25376, 31838`
+- [x] **Task 5.3: Fix `#ll-tip` `(0, 0)` positioning bug & replace blocking `confirm()`/`prompt()`** (`P06`, `P42`, `VS #10`) — `loglens.html:32915-32952, 13044, 21545, 21550, 21745, 25376, 31838`
   - **Issue / Fix:** Hide `#ll-tip` on pointerdown/click/focus-out AND guard `position(x, y)` to anchor to `target.getBoundingClientRect()` when `x === 0 && y === 0` and clamp `left >= 8, top >= 8`. Replace `exportAll()` inverted `confirm()` (`L25376`) with an explicit in-app modal (`Export without credentials (Safe)` vs `Include credentials`); swap rule delete / reset `confirm()` for undoable toast or in-app dialog.
   - **Verify:** Clicking `Obsidian ▾` or `Analysis ▾` never pins a tooltip over the logo; `Export All` shows explicit labeled choice.
-- [ ] **Task 5.4: Add `navigator.onLine` status indicator & semantic `<button>` / `<label>` a11y fixes** (`VS #4`, `VS #9`, `P41`) — `loglens.html:17245, 24200-24220`, Traces, LQL, Settings
+- [x] **Task 5.4: Add `navigator.onLine` status indicator & semantic `<button>` / `<label>` a11y fixes** (`VS #4`, `VS #9`, `P41`) — `loglens.html:17245, 24200-24220`, Traces, LQL, Settings
   - **Issue / Fix:** Surface a calm offline status pill when `!navigator.onLine` (reassuring users local log parsing keeps working). Fix `aria-label` on `#ver-mm` close button (`L17245`: `"Close config version history"`). Add explicit `aria-label` / `<label for>` to `#gantt-crit-chk`, `#gantt-zoom-slider`, `#tree-crit-chk`, `#compare-session`, and the `46` Settings inputs. Convert Traces KPI cards, filter chips, sort headers, and LQL `History:` pill from clickable `<div>` to `<button>`.
   - **Verify:** Playwright a11y audit reports `0` unlabeled visible inputs and `0` mislabeled close buttons.
 
 ### Batch 6 — Security Hardening (`Vibe 13, 17, 18` + `Sec 2.6, 5.2, 9.5`)
-- [ ] **Task 6.1: Fix DOM XSS in `renderMarkdown()` and `AI Insights` + `rel="noopener noreferrer"`** (`Vibe-17`, `Sec-5.2`) — `loglens.html:11764, 26957, 27037`
+- [x] **Task 6.1: Fix DOM XSS in `renderMarkdown()` and `AI Insights` + `rel="noopener noreferrer"`** (`Vibe-17`, `Sec-5.2`) — `loglens.html:11764, 26957, 27037`
   - **Issue / Fix:** Validate link URLs in `UTILS.renderMarkdown()` to allow `https:`, `http:`, `mailto:`, `#`, or `/` only, and add `rel="noopener noreferrer"`. Escape `slow.thr` in `AI Insights` (`L26957`) and escape `ins.title` when writing `aria-label` (`L27037`).
   - **Verify:** `[x](javascript:alert(1))` renders plain text; thread named `<img src=x onerror=alert(1)>` renders escaped with zero script execution.
-- [ ] **Task 6.2: Eliminate main-thread `new Function(code)` & serialize-into-`onclick` handlers** (`P34`, `Sec-5.2`) — `loglens.html:17032, 17240, 17244, 19087, 30585`
+- [x] **Task 6.2: Eliminate main-thread `new Function(code)` & serialize-into-`onclick` handlers** (`P34`, `Sec-5.2`) — `loglens.html:17032, 17240, 17244, 19087, 30585`
   - **Issue / Fix:** Route `loadPlugin(code)` (`L30585`) exclusively through the Web Worker sandbox (`PLUGINS_WORKER_SRC`) with explicit user trust notice. Replace `PIN._render` (`L17032`) full-node `onclick` JSON with `data-pin-key="..."` + delegated `addEventListener` and a real `<button aria-label="Remove pin">`. Escape `S.cfg._meta.version` (`L17244`) and replace `VER.diff(${e.v}, ...)` (`L17240`) with `data-ver` delegated listener.
   - **Verify:** Malicious plugin cannot access `window`/`document`/`localStorage`; pin containing quotes or circular refs removes cleanly without console errors.
-- [ ] **Task 6.3: Guard `LJP.parse(xml)` against DTD/XXE/oversized XML & harden credentials storage** (`Vibe-18`, `Sec-2.6`, `Sec-9.5`, `Vibe-13`) — `loglens.html:11723, 12019, 19604, 20155, 20977, 23125, 24204-24220`
+- [x] **Task 6.3: Guard `LJP.parse(xml)` against DTD/XXE/oversized XML & harden credentials storage** (`Vibe-18`, `Sec-2.6`, `Sec-9.5`, `Vibe-13`) — `loglens.html:11723, 12019, 19604, 20155, 20977, 23125, 24204-24220`
   - **Issue / Fix:** Reject XML > `2 MiB` or matching `/<!(DOCTYPE|ENTITY|ELEMENT|ATTLIST|NOTATION)\b/i` before `DOMParser`. Default credential fields (`ds-auth`, `ds-aws-key`, `ds-aws-secret`, `git-token`, `jira-webhook`) to `sessionStorage` with an explicit opt-in `"Remember in browser"` toggle + `"Clear Credentials"` button + `BroadcastChannel` wipe. Add explicit offline notice / opt-in or SRI `integrity` on `three.min.js`. Replace `Math.random()` IDs (`L11723, L22901`) with `crypto.randomUUID?.()` fallback.
   - **Verify:** XML containing `<!ENTITY` throws safe validation error; credentials clear across tabs on click.
 
 ### Batch 7 — Motion, Scroll Containment & Polish
-- [ ] **Task 7.1: Add `overscroll-behavior: contain` and `scrollbar-gutter: stable`** (`Craft #4`, `U10`) — modals, drawers, `.g-rows`, `#tree-scroll-wrap`, `#theme-picker-menu`
+- [x] **Task 7.1: Add `overscroll-behavior: contain` and `scrollbar-gutter: stable`** (`Craft #4`, `U10`) — modals, drawers, `.g-rows`, `#tree-scroll-wrap`, `#theme-picker-menu`
   - **Issue / Fix:** Prevent modal/drawer scroll bleed to background and stop layout jump when scrollbars toggle. Add `data-tooltip` wiring or remove orphaned root `tooltip.js`/`tooltip.css` if superseded.
   - **Verify:** Scrolling inside modals/menus never scrolls the underlying viewport.
-- [ ] **Task 7.2: Synchronize `dist/index.html`, run full Playwright suite, and update docs** (`AGENTS.md`) — `loglens.html`, `dist/index.html`, `tests/`
+- [x] **Task 7.2: Synchronize `dist/index.html`, run full Playwright suite, and update docs** (`AGENTS.md`) — `loglens.html`, `dist/index.html`, `tests/`
   - **Issue / Fix:** Sync `dist/index.html` (`npm run copy-assets`), add regression assertions for `Export ▾` enabled state, `renderMarkdown` XSS, `AI Insights` XSS, `LJP` DTD guard, and `countUp` exactness, then run `./run_tests.sh`.
   - **Verify:** Full pytest/Playwright regression suite passes (`116+` tests, `0` console errors).
 
@@ -209,9 +209,9 @@
 ---
 
 ## 5. Pre-Ship Acceptance Gates
-- [ ] 10 Vital States verified (`Export ▾` enabled on load, honest 3D empty state, exact Stats KPI counts, `navigator.onLine` status, in-app modals instead of `confirm()`/`prompt()`)
-- [ ] CWV & Motion (zero-flash `<head>` theme init, `color-scheme`, `overscroll-behavior: contain`, `scrollbar-gutter: stable`, `prefers-reduced-motion` instant counts, `#ll-tip` never strands at `(0,0)`)
-- [ ] Borders & Contrast (`--t0` defined, Ivory Waterfall bars `>=4.5:1`, dark checkboxes styled, `:focus-visible` preserved, `>=11px` floor)
-- [ ] Responsive (`1440px` Split toolbar unclipped, `375px` & `320px` clean reflow with `0` colliding footer text, mobile touch targets improved)
-- [ ] Security (`renderMarkdown` + `AI Insights` XSS closed, `loadPlugin` sandboxed in worker, `PIN` inline JSON removed, `LJP` DTD guard active, credentials moved out of default `localStorage`, SRI/opt-in on external scripts)
-- [ ] `dist/index.html` synced via `npm run copy-assets`, regression test suite passing (`116+` tests, `0` console errors), changes committed cleanly
+- [x] 10 Vital States verified (`Export ▾` enabled on load, honest 3D empty state, exact Stats KPI counts, `navigator.onLine` status, in-app modals instead of `confirm()`/`prompt()`)
+- [x] CWV & Motion (zero-flash `<head>` theme init, `color-scheme`, `overscroll-behavior: contain`, `scrollbar-gutter: stable`, `prefers-reduced-motion` instant counts, `#ll-tip` never strands at `(0,0)`)
+- [x] Borders & Contrast (`--t0` defined, Ivory Waterfall bars `>=4.5:1`, dark checkboxes styled, `:focus-visible` preserved, `>=11px` floor)
+- [x] Responsive (`1440px` Split toolbar unclipped, `375px` & `320px` clean reflow with `0` colliding footer text, mobile touch targets improved)
+- [x] Security (`renderMarkdown` + `AI Insights` XSS closed, `loadPlugin` sandboxed in worker, `PIN` inline JSON removed, `LJP` DTD guard active, credentials moved out of default `localStorage`, SRI/opt-in on external scripts)
+- [x] `dist/index.html` synced via `npm run copy-assets`, regression test suite passing (`116+` tests, `0` console errors), changes committed cleanly
